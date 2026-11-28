@@ -20,7 +20,7 @@ Cut order, had the slice run late: generation ships regardless; assists retreat 
 
 Dated items of the canonical file, read on 2026-11-28:
 
-- 2026-11-30, LibreOffice 26.2 end of life, move to 26.8: not done. `apps/api/Dockerfile` still pins `LIBREOFFICE_VERSION=26.2.6`, and no row for it was found in `deferred-work.md`.
+- 2026-11-30, LibreOffice 26.2 end of life, move to 26.8: done on 2026-11-28 (chore L1, `_bmad-output/planning-artifacts/sprint-change-proposals/sprint-change-proposal-2026-11-28.md`). `apps/api/Dockerfile` and `Dockerfile.prod` pin `LIBREOFFICE_VERSION=26.8.3`.
 - Before 2027-06-01: a grounding measurement sheet (NR-10 10.15.3), section 5 text switching to 10.13.1 (seven steps), an action plan with priority, deadline and owner (10.7.11). Partly built since: the Malha de aterramento is a seeded library type from seed v13 (Story 23.21), and a point of attention carries a priority and a deadline (Story 28.5). Check the rest against `SPEC.md` § Non-goals before planning it.
 - After the first real job: a 50/51 relay sheet, vision proposing NC rows, "Revisar em sequência".
 - The canonical file also dates competitor re-checks; read them there (competitor material is cited by path only).

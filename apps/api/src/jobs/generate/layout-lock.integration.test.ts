@@ -175,7 +175,14 @@ describe('30.3-INT-001 (28.2-INT-001, 27.8-INT-LOCK, e25s-INT-LOCK, 25.5-INT-LOC
       expect(job.status, job.error ?? '').toBe('done');
       const pdf = await call(`/api/relatorios/${fixture.relatorioId}/preview.pdf?v=${job.result_file_id}`, { headers: { cookie } });
       expect(pdf.status).toBe(200);
-      const pages = await pageTexts(Buffer.from(await pdf.arrayBuffer()));
+      const bytes = Buffer.from(await pdf.arrayBuffer());
+      // LAYOUT_LOCK_SAVE_DIR keeps each PDF, so two LibreOffice versions can be compared page by page (chore L1, 2026-11-28).
+      const saveDir = process.env.LAYOUT_LOCK_SAVE_DIR;
+      if (saveDir !== undefined && saveDir !== '') {
+        mkdirSync(saveDir, { recursive: true });
+        writeFileSync(resolve(saveDir, `${golden}.pdf`), bytes);
+      }
+      const pages = await pageTexts(bytes);
       const file = resolve(GOLDEN_DIR, golden, 'pdf-text.json');
       const text = `${JSON.stringify(pages, null, 2)}\n`;
       if (process.env.GOLDEN_UPDATE === '1') {

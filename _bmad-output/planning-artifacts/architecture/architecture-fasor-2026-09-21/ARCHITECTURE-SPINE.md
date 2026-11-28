@@ -533,4 +533,4 @@ Decisions the sources must absorb so builders reading them do not build the wron
 - **"Salvar como template" carry list** (PRD Q5) and the **rich text editor** (FR-12): post-slice.
 - **Cost fallback model** for readings: a config change once the per-reading cost log has real numbers.
 - **OCR sidecar** (`services/ocr`): built when FR-36 "Ler visor" enters, after a spike on real megôhmetro display photos; its contract is `packages/domain/contract/ocr` from day one so the reading job never changes shape.
-- **TypeScript 7** once typescript-eslint supports it; **LibreOffice 26.8** when 26.2 reaches end of life (2026-11-30).
+- **TypeScript 7** once typescript-eslint supports it; **LibreOffice 26.8** when 26.2 reaches end of life (2026-11-30). *(2026-11-28, chore L1, `sprint-change-proposal-2026-11-28.md`: done, the api images pin LibreOffice 26.8.3; the 14 layout-lock PDFs compared equal on 26.2.6 and 26.8.3, page count, page text and page image.)*
