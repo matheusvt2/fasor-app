@@ -47,7 +47,7 @@ A relatório is composed from the seeded Template, filled with the Porto Seguro 
 | --- | --- |
 | 2026-10-01 | Re-check GroundPRO "Checklists Online" |
 | 2026-11-01 | Re-check Mesh Labs terms and its Bluetooth integration |
-| 2026-11-30 | LibreOffice 26.2 end of life; move to 26.8 |
+| 2026-11-30 | LibreOffice 26.2 end of life; move to 26.8 *(2026-11-28, chore L1: done, the api images pin 26.8.3)* |
 | 2026-12-01 | Re-check Mesh, Minipa and GroundPRO prices and features; re-verify NR-10 |
 | 2027-03-01 | Re-check Mesh Labs traction |
 | before 2027-06-01 | Dedicated grounding measurement sheet (NR-10 10.15.3); section 5 text switches to 10.13.1 (seven steps); structured action plan with priority, deadline, owner and table for 10.7.11 (FR-50, FR-52); re-verify NR-10 |

@@ -1,13 +1,13 @@
 # Pinned by digest (security review 2026-09-30, O-7/I-9); bump tag and digest together.
 FROM node:24-bookworm-slim@sha256:0e0ff40c39bc087845bfb27465a0df4ea419520094bc35842ff83dd8cbe6f9b6
 
-ARG LIBREOFFICE_VERSION=26.2.6
+ARG LIBREOFFICE_VERSION=26.8.3
 # The sha256 sums The Document Foundation publishes beside each tarball (`<file>.sha256`); bump them with the version.
 # TARGETARCH picks the x86-64 or aarch64 build, as in Dockerfile.prod, so the image also builds natively on
 # Apple silicon; without BuildKit TARGETARCH is empty and the base image's own architecture decides.
 ARG TARGETARCH
-ARG LIBREOFFICE_SHA256_AMD64=fd0e8f8f2408dd2e5b90286e60f3f97cf566ba441cd48cfc5bcc68067303e0bc
-ARG LIBREOFFICE_SHA256_ARM64=f8e8b1d30abde0d530d727ce1b26909ccbedc3d76bcf75d93b3dd5fcd5b8d278
+ARG LIBREOFFICE_SHA256_AMD64=e7cd3538e85818ff9dd9bb65386769fde927011242aace5a144989f4000dcabf
+ARG LIBREOFFICE_SHA256_ARM64=378a0766e4a815a5a96fb7473f346d072e23e3cc28606bdc8cd6f834cfaa14db
 
 # LibreOffice from The Document Foundation (Debian apt ships an older release) plus fonts, and
 # poppler-utils for `pdftoppm` (section 11 rasterizes certificate PDFs with it).
