@@ -646,7 +646,7 @@ describe('33.1-UNIT the release number (infra/bin/release.sh and infra/bin/deplo
     git('tag', '-a', 'v0.18.0', '-m', 'v0.18.0', released);
     expect(check(released, released).ok).toBe(true);
     // The recorded commit is another one (a rollback), the tag says this commit was released.
-    expect(check(released, git('rev-parse', 'v0.17.1^{commit}'))).toEqual({ ok: true, out: 'version 0.18.0: the tag v0.18.0 is on this commit, deployed again' });
+    expect(check(released, git('rev-parse', 'v0.17.1^{commit}'))).toEqual({ ok: true, out: 'version 0.18.0: the tag v0.18.0 is on this commit, so the step and the contract are not checked' });
   });
 
   it('refuses without a baseline: no v* tag says git fetch --tags, an unknown recorded commit says git fetch, an unreadable one says so', () => {
@@ -779,14 +779,34 @@ describe('33.1-UNIT the release number (infra/bin/release.sh and infra/bin/deplo
     expect(older.out).toContain(`version the suite checks: none (${old} has no version in this clone)`);
   });
 
-  it('a green run ends with the two git commands and runs neither; a red smoke or --skip-smoke prints none', () => {
+  it('a green run ends with the two git commands and runs neither; a red smoke and --skip-smoke print them too, so an untagged number is never reused', () => {
     commit({ tag: 'v0.17.1' });
     const sha = commit({ version: '0.18.0' });
     const green = deployHere(['--dry-run']);
     expect(green.out.trimEnd().split('\n').slice(-3)).toEqual(['to tag this release:', `git tag -a v0.18.0 -m "v0.18.0" ${sha}`, 'git push origin v0.18.0']);
     expect(git('tag', '--list')).toBe('v0.17.1');
-    expect(deployHere(['--dry-run'], { DEPLOY_DRY_RUN_SMOKE_EXIT: '1' }).out).not.toContain('git tag -a');
-    expect(deployHere(['--dry-run', '--skip-smoke']).out).not.toContain('git tag -a');
+    const commands = `git tag -a v0.18.0 -m "v0.18.0" ${sha}\ngit push origin v0.18.0\n`;
+    const red = deployHere(['--dry-run'], { DEPLOY_DRY_RUN_SMOKE_EXIT: '1' });
+    expect(red.status, red.out).toBe(1);
+    expect(red.out).toContain(`deploy: tag it first, so its number is never reused; a fix takes the next PATCH:\n${commands}`);
+    const skipped = deployHere(['--dry-run', '--skip-smoke']);
+    expect(skipped.status, skipped.out).toBe(0);
+    expect(skipped.out).toContain(`to tag this release (before any rollback or other deploy):\n${commands}`);
+    expect(git('tag', '--list')).toBe('v0.17.1');
+  });
+
+  it('a red release rolled back: its tag makes the next PATCH the one accepted, and its number refused', () => {
+    const before = commit({ tag: 'v0.17.1' });
+    const red = commit({ version: '0.18.0' });
+    git('tag', 'v0.18.0', red);
+    expect(check(commit({ version: '0.18.1' }), before).ok).toBe(true);
+    expect(check(commit({ version: '0.18.0' }), before).ok).toBe(false);
+  });
+
+  it('bash 3.2, the operator host, cannot parse a case inside $( ): the scripts of the deploy have none', () => {
+    for (const name of ['deploy', 'lib.sh', 'release.sh']) {
+      expect(readFileSync(resolve(root, 'infra/bin', name), 'utf8').replace(/^\s*#.*$/gm, ''), name).not.toMatch(/\$\(\s*case\b/);
+    }
   });
 
   it('the check runs with git and sed alone: no Node and no jq', () => {

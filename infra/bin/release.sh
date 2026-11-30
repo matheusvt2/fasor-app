@@ -81,7 +81,7 @@ release_check() {
   if release_is_version "$version"; then
     tagged="$(release_commit "$root" "refs/tags/v$version")" || tagged=""
     if [ "$tagged" = "$commit" ]; then
-      echo "version $version: the tag v$version is on this commit, deployed again"
+      echo "version $version: the tag v$version is on this commit, so the step and the contract are not checked"
       return 0
     fi
   fi
@@ -146,7 +146,13 @@ release_check() {
     echo "package.json has $version, a PATCH step, but $change; that is a MINOR step: $(release_next minor "$last")"
     return 1
   fi
-  echo "version $version: one $(case "$step" in patch) echo PATCH ;; minor) echo MINOR ;; major) echo MAJOR ;; esac) step above the last release $last"
+  # No `case` inside $( ): bash 3.2 (the operator's Mac) cannot parse it there.
+  case "$step" in
+    patch) name=PATCH ;;
+    minor) name=MINOR ;;
+    major) name=MAJOR ;;
+  esac
+  echo "version $version: one $name step above the last release $last"
 }
 
 # release_tag_commands <root> <commit>: the two commands that tag a deployed commit; nothing when it

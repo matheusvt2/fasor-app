@@ -432,6 +432,16 @@ previous_tag="$(capture fedcba9876543210fedcba9876543210fedcba98 aws_retry "${aw
   --query Parameter.Value --output text)" || previous_tag=""
 run aws_retry "${aws[@]}" ssm put-parameter --name "$image_tag_parameter" --value "$tag" --overwrite
 
+# Story 33.1: the deploy creates no tag and no release; it prints the commands, unless the tag exists.
+# A red or skipped smoke prints them too: after a rollback the recorded commit is the older one, so an
+# untagged number that reached production would be forgotten, the next PATCH refused and the number
+# offered again to another commit (review of 2026-11-30).
+print_tag_commands() {
+  local commands
+  commands="$(release_tag_commands "$root" "$tag")"
+  [ -z "$commands" ] || printf '%s\n%s\n' "$1" "$commands"
+}
+
 # --- smoke ---------------------------------------------------------------------------
 # Story 14.10 part 6. The suite signs in as the smoke user (smoke.tf) and writes only into
 # that company; the smoke-seed task resets it before and cleans it up after, always, also
@@ -448,6 +458,7 @@ if [ "$skip_smoke" = 1 ]; then
   done
   finished=1
   printf '\ndeployed %s to %s (smoke skipped by --skip-smoke)\n' "$tag" "$health_url"
+  print_tag_commands "to tag this release (before any rollback or other deploy):"
   exit 0
 fi
 
@@ -625,11 +636,10 @@ if [ -n "$smoke_failed" ] || [ "$cleanup_failed" = 1 ]; then
     else
       echo "deploy: no earlier tag was recorded to roll back to; fix forward" >&2
     fi
+    print_tag_commands "deploy: tag it first, so its number is never reused; a fix takes the next PATCH:" >&2
   fi
   exit 1
 fi
 
 printf '\ndeployed %s to %s; production smoke passed\n' "$tag" "$health_url"
-# Story 33.1: the deploy creates no tag and no release; it prints the commands, unless the tag exists.
-tag_commands="$(release_tag_commands "$root" "$tag")"
-[ -z "$tag_commands" ] || printf 'to tag this release:\n%s\n' "$tag_commands"
+print_tag_commands "to tag this release:"

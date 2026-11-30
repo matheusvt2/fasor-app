@@ -31,7 +31,7 @@ A higher step sets the lower numbers to 0. The number never carries a `v` (only 
 
 **Where the number is raised.** In the wave's pull request, the one its full gate runs on, so the number is reviewed with the work. A deploy that went to production red and is followed by a fix takes the next PATCH.
 
-**What enforces it.** `test:unit` refuses a missing or malformed number. `infra/bin/deploy` (`infra/bin/release.sh`), before any build, takes as the last release the higher of the highest `v*` tag reachable from HEAD and the version of the commit recorded in production. It refuses, naming both versions and the step expected: a version that is not exactly one step above it; a PATCH when a contract number changed; from 1.0.0 on, a raised `MIN_CONTRACT_VERSION` that is not a MAJOR; a version that production recorded, or a tag names, on another commit. It also refuses without the tags (`git fetch --tags`), without the recorded commit in the clone (`git fetch`), or when it cannot read the recorded commit. The same commit again, `--resume` and `--skip-build` are not checked. After a rollback the recorded commit is the older one, so a version that reached production and was never tagged is known only to you: tag it, or take the number after it.
+**What enforces it.** `test:unit` refuses a missing or malformed number. `infra/bin/deploy` (`infra/bin/release.sh`), before any build, takes as the last release the higher of the highest `v*` tag reachable from HEAD and the version of the commit recorded in production. It refuses, naming both versions and the step expected: a version that is not exactly one step above it; a PATCH when a contract number changed; from 1.0.0 on, a raised `MIN_CONTRACT_VERSION` that is not a MAJOR; a version that production recorded, or a tag names, on another commit. It also refuses without the tags (`git fetch --tags`), without the recorded commit in the clone (`git fetch`), or when it cannot read the recorded commit. The same commit again, `--resume` and `--skip-build` are not checked. After a rollback the recorded commit is the older one, so a version that reached production and was never tagged would be forgotten, and its number offered to another commit: tag it before rolling back or deploying the fix (a red or skipped smoke prints the commands too). Tag only a commit that was deployed: a tag on the commit skips the checks of the step and the contract.
 
 ## Every publish
 
@@ -80,7 +80,7 @@ Read the plan. A budget or an IAM change is expected there; a replacement of the
 infra/bin/deploy --dry-run
 ```
 
-It prints every command the real run would execute, with placeholder outputs, and touches nothing. To see what Terraform would change in production, also run:
+It prints every command the real run would execute, with placeholder outputs, and touches nothing. Its version check assumes nothing is recorded in production; `DEPLOY_DRY_RUN_RECORDED_TAG=<recorded sha> infra/bin/deploy --dry-run` checks against the recorded commit. To see what Terraform would change in production, also run:
 
 ```sh
 infra/bin/tf production plan
@@ -117,7 +117,7 @@ infra/bin/aws logs tail /fasor/production/api --since 15m
 
 ### 8. Tag the release
 
-A deploy whose smoke passed ends by printing the exact `git tag` and `git push` commands for the version and the commit (nothing when the tag exists); it creates no tag and no release by itself. Run the two commands, then publish the release:
+A deploy ends by printing the exact `git tag` and `git push` commands for the version and the commit (nothing when the tag exists); it creates no tag and no release by itself. Run the two commands, then publish the release:
 
 ```sh
 git tag -a v<version> -m "v<version>" <sha>
