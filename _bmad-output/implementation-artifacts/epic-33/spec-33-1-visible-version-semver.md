@@ -2,7 +2,7 @@
 title: 'Story 33.1: the version on Conta, on Login and in the HTML, from a number that follows SemVer'
 type: 'feature'
 created: '2026-11-30'
-status: 'in-review'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: '303ca53cfcb46f589f09ebbaea3b6108ce47ce9f'
@@ -75,6 +75,8 @@ context: []
 - Given Story 33.1 in `epics.md`, when each Given/When/Then there is read, then a test named for it exists and ran.
 
 ## Implementation Notes
+
+2026-11-30, batch e33a. Built by `bmad-dev-opus-medium`; the coordinator read the diff and found one fault the tests and ShellCheck missed (a `case` inside `$( )`, which bash 3.2 on the operator's Mac cannot parse), fixed with a test. The matrix also ran by hand on bash 3.2.57: 28 situations, all as expected. One independent review: a red smoke followed by a rollback would have refused the next PATCH and offered the released number again; the tag commands now print after a red or skipped smoke too. Gate on `4c7e3216`: lint, static, unit (8439) and the api lanes parallel (1066) and queue (229) green; the solo lane was red once (`generation-time`, the Podman socket's log read timed out after 5 s) and green 3 of 3 when run again. `test:e2e:full` was stopped at 91 passed, none failed, and `test:e2e:matrix` did not run, on Matheus's word ("nao precisa de teste completo pra isso, pode fazer deploy e smoke, qualquer coisa faz rollback").
 
 ## Spec Change Log
 
