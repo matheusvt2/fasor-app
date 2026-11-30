@@ -9,7 +9,7 @@ timestamp: 2026-11-28T00:00:00Z
 
 Format: Google Open Knowledge Format v0.1 (OKF). One concept per file, YAML front matter with `type`, Markdown links between concepts, an `index.md` per directory. Paths starting with `/` are relative to this directory (`docs/kbs`). Canonical documents stay where they are; every concept names them in `sources:` and in its body.
 
-Conforme (codename fasor, earlier working name Releng) is a tablet-first, offline-first web app that captures medium-voltage substation test sheets and generates the FO.SERV-03 relatório as DOCX and PDF. It is in production: v0.17.0 (commit `c06428e0`, 2026-11-28), Epics 1 to 32 delivered. The repository is public (see [rules](/project/rules.md)).
+Conforme (codename fasor, earlier working name Releng) is a tablet-first, offline-first web app that captures medium-voltage substation test sheets and generates the FO.SERV-03 relatório as DOCX and PDF. It is in production: v0.18.0 (commit `6968b8da`, 2026-11-30), Epics 1 to 33 delivered. The repository is public (see [rules](/project/rules.md)).
 
 ## How to read this KB (token budget)
 
