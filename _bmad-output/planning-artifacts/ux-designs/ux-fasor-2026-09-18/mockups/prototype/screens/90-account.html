@@ -6,6 +6,8 @@
 [data-route="/account"] .account-name p { font-size: var(--t-body-size); color: var(--ink-secondary); }
 [data-route="/account"] .sign-out { display: flex; flex-direction: column; gap: var(--sp-2); align-items: flex-start; }
 .frame-phone [data-route="/account"] .sign-out .btn { width: 100%; }
+/* 2026-11-30, Story 33.1: the version the device runs, the last line of the screen */
+[data-route="/account"] .app-version { margin-top: var(--sp-6); font-size: var(--t-meta-size); line-height: var(--t-meta-lh); color: var(--ink-secondary); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; user-select: text; }
 [data-route="/account"] .storage-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1) var(--sp-3); }
 /* D2 — Registro profissional: Conselho segmented swaps the number label and the printed title (data-set-text); prefills the responsável of a new relatório */
 [data-route="/account"] .reg-grid { display: grid; grid-template-columns: 1fr; gap: var(--sp-4); max-width: 560px; }
@@ -153,6 +155,9 @@
         <span class="btn-reason" id="acc-sair-note">31 fotos e 3 fichas aguardando envio. Sair antes do envio pede confirmação; nada é apagado deste aparelho.</span>
       </div>
     </section>
+
+    <!-- 2026-11-30, Story 33.1 (the number and the commit are samples) -->
+    <p class="app-version">Conforme 0.18.0 · 1a2b3c4d</p>
 
   </div><!-- /content -->
 
