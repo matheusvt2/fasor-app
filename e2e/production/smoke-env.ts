@@ -13,6 +13,9 @@ export interface SmokeEnv {
   baseURL: string;
   email: string;
   password: string;
+  /** Story 33.1: the version and the commit just deployed; both empty for a commit older than that story. */
+  appVersion: string;
+  appCommit: string;
 }
 
 /** The variables of `SMOKE_VARIABLES` that are unset or blank in `env`. */
@@ -26,7 +29,7 @@ export function readSmokeEnv(env: Record<string, string | undefined>): SmokeEnv 
   if (missing.length > 0) {
     throw new Error(`production smoke: missing ${missing.join(', ')} (infra/bin/deploy sets them; see infra/PUBLISHING.md)`);
   }
-  return { baseURL: env.SMOKE_BASE_URL!.trim().replace(/\/+$/, ''), email: env.SMOKE_EMAIL!.trim(), password: env.SMOKE_PASSWORD! };
+  return { baseURL: env.SMOKE_BASE_URL!.trim().replace(/\/+$/, ''), email: env.SMOKE_EMAIL!.trim(), password: env.SMOKE_PASSWORD!, appVersion: (env.SMOKE_APP_VERSION ?? '').trim(), appCommit: (env.SMOKE_APP_COMMIT ?? '').trim() };
 }
 
 /** Where the run writes: the JSON report, the progress file, the traces of a failure. */

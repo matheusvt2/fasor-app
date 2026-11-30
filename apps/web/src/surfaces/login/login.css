@@ -28,6 +28,17 @@
   color: var(--ink-secondary);
 }
 
+/* Story 33.1: the version the device runs, under the foot line (`10-login.html`, `12-login-pausada.html`). */
+.login-form .app-version {
+  text-align: center;
+  font-size: var(--t-meta-size);
+  line-height: var(--t-meta-lh);
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
 .login-form .btn-reason {
   text-align: center;
 }

@@ -1,8 +1,8 @@
 import { spawnSync } from 'node:child_process';
-import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { dirname, join, resolve } from 'node:path';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
 /*
  * Story 11.8: the gates of `infra/bin/deploy`, exercised through its dry run, which touches
@@ -15,6 +15,20 @@ const root = resolve(import.meta.dirname, '..');
 const deploy = resolve(root, 'infra/bin/deploy');
 const HEAD = '0123456789abcdef0123456789abcdef01234567';
 
+/**
+ * `git status --porcelain` prints DEPLOY_TEST_DIRTY and `rev-parse HEAD` HEAD. Story 33.1: the release
+ * check sees the tag v0.17.1 on another commit, version 0.18.0 at every commit and an unchanged contract.
+ */
+const GIT_STUB = `case "$*" in
+  *status*) printf '%s' "\${DEPLOY_TEST_DIRTY:-}" ;;
+  *"tag --merged"*) echo v0.17.1 ;;
+  *package.json*) printf '{\\n  "version": "0.18.0"\\n}\\n' ;;
+  *version.ts*) printf 'export const CONTRACT_VERSION = 62;\\nexport const MIN_CONTRACT_VERSION = 62;\\n' ;;
+  *refs/tags/v0.17.1*) echo c06428e0c06428e0c06428e0c06428e0c06428e0 ;;
+  *refs/tags/*) exit 1 ;;
+  *) echo ${HEAD} ;;
+esac`;
+
 let stubs: string;
 
 beforeAll(() => {
@@ -24,8 +38,7 @@ beforeAll(() => {
     writeFileSync(file, `#!/usr/bin/env bash\n${body}\n`);
     chmodSync(file, 0o755);
   };
-  // `git status --porcelain` prints DEPLOY_TEST_DIRTY; everything else is HEAD.
-  stub('git', `case "$*" in *status*) printf '%s' "\${DEPLOY_TEST_DIRTY:-}" ;; *) echo ${HEAD} ;; esac`);
+  stub('git', GIT_STUB);
   stub('docker', 'echo "docker stub must not run in a dry run" >&2; exit 97');
   stub('curl', 'echo "curl stub must not run in a dry run" >&2; exit 97');
 });
@@ -79,7 +92,7 @@ describe('Story 11.8 infra/bin/deploy --dry-run', () => {
     try {
       for (const name of ['git', 'curl', 'podman']) {
         const file = join(podmanStubs, name);
-        const body = name === 'git' ? `case "$*" in *status*) printf '' ;; *) echo ${HEAD} ;; esac` : 'echo "stub must not run in a dry run" >&2; exit 97';
+        const body = name === 'git' ? GIT_STUB : 'echo "stub must not run in a dry run" >&2; exit 97';
         writeFileSync(file, `#!/usr/bin/env bash\n${body}\n`);
         chmodSync(file, 0o755);
       }
@@ -162,7 +175,7 @@ describe('2026-11-30 infra/bin/deploy --dry-run, the disk of the instance', () =
 
 describe('Story 14.10 part 6 infra/bin/deploy --dry-run, the production smoke', () => {
   const SMOKE_STEPS = ['smoke: reset the test company', 'smoke: run the production suite', 'smoke: check the usage events', 'smoke: clean up the test company'];
-  const SUITE = /^DRY-RUN: (?:(?:lockf|flock) -[tw] 1800 \/tmp\/fasor-verify\.lock )?docker compose --profile tools run --rm --no-deps -e SMOKE_BASE_URL -e SMOKE_EMAIL -e SMOKE_PASSWORD tools pnpm smoke:production$/m;
+  const SUITE = /^DRY-RUN: (?:(?:lockf|flock) -[tw] 1800 \/tmp\/fasor-verify\.lock )?docker compose --profile tools run --rm --no-deps -e SMOKE_BASE_URL -e SMOKE_EMAIL -e SMOKE_PASSWORD -e SMOKE_APP_VERSION -e SMOKE_APP_COMMIT tools pnpm smoke:production$/m;
   /** The lines between one step header and the next. */
   const section = (out: string, title: string) => out.split(/^==> \d+\. /m).find((part) => part.startsWith(title)) ?? '';
 
@@ -459,5 +472,324 @@ describe('E18-A2 infra/bin/deploy --dry-run, the usage-events check', () => {
     const summary = out.slice(out.indexOf(`deploy: smoke failed at step: ${STEP}`));
     expect(summary).not.toContain('its log: group /fasor/production/smoke');
     expect(summary).toContain('deploy: the logs it read: group /fasor/production/ux-events (session_start) and group /fasor/production/api (ux_event_sink_failed)');
+  });
+});
+
+/*
+ * Story 33.1: the release number follows SemVer 2.0.0 and the deploy refuses one that does not, before
+ * any build. The rules (`infra/bin/release.sh`) run over a throwaway repository and the real git, so
+ * tags, reachability and file contents are what they are in a clone.
+ */
+interface Release {
+  version?: string | null;
+  contract?: number;
+  min?: number;
+  tag?: string;
+}
+
+const BARE_ENV = { PATH: '/usr/bin:/bin', HOME: tmpdir(), GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' };
+
+describe('33.1-UNIT the release number (infra/bin/release.sh and infra/bin/deploy)', () => {
+  const script = resolve(root, 'infra/bin/release.sh');
+  let repo: string;
+  let dirs: string[] = [];
+
+  beforeEach(() => {
+    repo = mkdtempSync(join(tmpdir(), 'release-test-'));
+    dirs = [repo];
+    git('init', '-q', '-b', 'main');
+  });
+  afterEach(() => dirs.forEach((dir) => rmSync(dir, { recursive: true, force: true })));
+
+  function git(...args: string[]): string {
+    const result = spawnSync('git', ['-C', repo, '-c', 'user.name=t', '-c', 'user.email=t@example.com', ...args], { encoding: 'utf8', env: BARE_ENV });
+    if (result.status !== 0) throw new Error(`git ${args.join(' ')}: ${result.stderr}`);
+    return result.stdout.trim();
+  }
+
+  function put(path: string, content: string): void {
+    mkdirSync(dirname(join(repo, path)), { recursive: true });
+    writeFileSync(join(repo, path), content);
+  }
+
+  /** A commit with that version (null: no `version` field) and contract, tagged (annotated) when asked. */
+  function commit({ version = null, contract = 62, min = 62, tag }: Release): string {
+    const named = version === null ? {} : { version };
+    // A nested "version" must never be read as the product's.
+    put('package.json', `${JSON.stringify({ name: 'x', ...named, nested: { version: '9.9.9' } }, null, 2)}\n`);
+    put('packages/domain/src/contract/version.ts', `export const CONTRACT_VERSION = ${contract};\nexport const MIN_CONTRACT_VERSION = ${min};\nexport const MARK_AWARE_CONTRACT_VERSION = 12;\n`);
+    git('add', '-A');
+    git('commit', '-q', '--allow-empty', '-m', 'c');
+    const sha = git('rev-parse', 'HEAD');
+    if (tag !== undefined) git('tag', '-a', tag, '-m', tag, sha);
+    return sha;
+  }
+
+  function call(name: string, ...args: string[]) {
+    const result = spawnSync('bash', ['-c', 'set -euo pipefail; . "$1"; shift; "$@"', 'release', script, name, ...args], { encoding: 'utf8', env: BARE_ENV });
+    expect(result.stderr).toBe('');
+    return { ok: result.status === 0, out: result.stdout.trim() };
+  }
+  const check = (sha: string, recorded = 'none') => call('release_check', repo, sha, recorded);
+
+  it.each([
+    ['0.17.1', '0.17.2', 'PATCH'],
+    ['0.17.1', '0.18.0', 'MINOR'],
+    ['0.17.1', '1.0.0', 'MAJOR'],
+    ['0.9.9', '0.9.10', 'PATCH'],
+    ['1.2.3', '1.2.4', 'PATCH'],
+    ['1.2.3', '1.3.0', 'MINOR'],
+    ['1.2.3', '2.0.0', 'MAJOR'],
+  ])('accepts one step: %s to %s (%s)', (last, next, step) => {
+    commit({ tag: `v${last}` });
+    expect(check(commit({ version: next }))).toEqual({ ok: true, out: `version ${next}: one ${step} step above the last release ${last}` });
+  });
+
+  it.each(['0.17.3', '0.19.0', '0.18.1', '0.17.0', '0.16.9', '1.0.1', '1.1.0', '2.0.0', 'v0.18.0', '0.18.0-rc.1', '0.18.0+1a2b3c4d', '00.18.0', '0.018.0', '0.18', ' 0.18.0', ''])(
+    'refuses %j after 0.17.1, naming both versions and the next valid ones',
+    (version) => {
+      commit({ tag: 'v0.17.1' });
+      const { ok, out } = check(commit({ version }));
+      expect(ok).toBe(false);
+      expect(out).toContain(version === '' ? 'no version' : version);
+      expect(out).toContain('last release');
+      expect(out).toContain('0.17.1');
+      expect(out).toContain('the next version is 0.17.2 (PATCH), 0.18.0 (MINOR) or 1.0.0 (MAJOR)');
+    },
+  );
+
+  it('refuses a package.json with no version of its own, whatever a nested field says', () => {
+    commit({ tag: 'v0.17.1' });
+    const { ok, out } = check(commit({ version: null }));
+    expect(ok).toBe(false);
+    expect(out).toContain('package.json has no version, which is not three SemVer numbers such as 1.2.3; the last release is 0.17.1 and the next version is 0.17.2');
+  });
+
+  it.each<[string, Release, Release]>([
+    ['CONTRACT_VERSION alone', { contract: 62, min: 62 }, { contract: 63, min: 62 }],
+    ['CONTRACT_VERSION and MIN_CONTRACT_VERSION', { contract: 62, min: 62 }, { contract: 63, min: 63 }],
+    ['MIN_CONTRACT_VERSION alone', { contract: 62, min: 61 }, { contract: 62, min: 62 }],
+    ['MIN_CONTRACT_VERSION lowered', { contract: 62, min: 62 }, { contract: 62, min: 61 }],
+  ])('0.y.z: refuses a PATCH that changes %s and asks for a MINOR, which passes', (_label, before, after) => {
+    commit({ ...before, tag: 'v0.17.1' });
+    const refused = check(commit({ ...after, version: '0.17.2' }));
+    expect(refused.ok).toBe(false);
+    expect(refused.out).toContain('package.json has 0.17.2, a PATCH step, but CONTRACT_VERSION went from');
+    expect(refused.out).toContain('since the last release 0.17.1; that is a MINOR step: 0.18.0');
+    expect(check(commit({ ...after, version: '0.18.0' })).ok).toBe(true);
+  });
+
+  it('from 1.0.0: a contract raised with MIN unchanged is a MINOR; MIN raised is a MAJOR', () => {
+    commit({ contract: 70, min: 70, tag: 'v1.2.0' });
+    const patch = check(commit({ version: '1.2.1', contract: 71, min: 70 }));
+    expect(patch.ok).toBe(false);
+    expect(patch.out).toContain('that is a MINOR step: 1.3.0');
+    expect(check(commit({ version: '1.3.0', contract: 71, min: 70 })).ok).toBe(true);
+    for (const version of ['1.2.1', '1.3.0']) {
+      const { ok, out } = check(commit({ version, contract: 71, min: 71 }));
+      expect(ok, version).toBe(false);
+      expect(out).toContain(`package.json has ${version}, but`);
+      expect(out).toContain('MIN_CONTRACT_VERSION from 70 to 71 since the last release 1.2.0; from 1.0.0 on that is a MAJOR step: 2.0.0');
+    }
+    expect(check(commit({ version: '2.0.0', contract: 71, min: 71 })).ok).toBe(true);
+  });
+
+  it('refuses another commit with the recorded version', () => {
+    commit({ tag: 'v0.17.1' });
+    const recorded = commit({ version: '0.18.0' });
+    const { ok, out } = check(commit({ version: '0.18.0' }), recorded);
+    expect(ok).toBe(false);
+    expect(out).toContain(`package.json has 0.18.0, but production recorded another commit (${recorded}) with the same version; the last release is 0.18.0 and the next version is 0.18.1 (PATCH)`);
+  });
+
+  it('refuses a version whose tag is on another commit, reachable from this one or not', () => {
+    commit({ tag: 'v0.17.1' });
+    const side = commit({ version: '0.18.0', tag: 'v0.18.0' });
+    const reachable = check(commit({ version: '0.18.0' }));
+    expect(reachable.ok).toBe(false);
+    expect(reachable.out).toContain(`package.json has 0.18.0, but the tag v0.18.0 is on another commit (${side}); the last release is 0.18.0`);
+    git('reset', '-q', '--hard', 'v0.17.1');
+    const unreachable = check(commit({ version: '0.18.0', contract: 63 }));
+    expect(unreachable.ok).toBe(false);
+    expect(unreachable.out).toContain(`the tag v0.18.0 is on another commit (${side}); the last release is 0.17.1`);
+  });
+
+  it('the last release is the recorded version when it is above the highest tag, with its contract', () => {
+    commit({ contract: 62, min: 62, tag: 'v0.17.1' });
+    const recorded = commit({ version: '0.18.0', contract: 63, min: 63 });
+    expect(check(commit({ version: '0.18.1', contract: 63, min: 63 }), recorded)).toEqual({ ok: true, out: 'version 0.18.1: one PATCH step above the last release 0.18.0' });
+    expect(check(commit({ version: '0.18.1', contract: 64, min: 64 }), recorded).out).toContain('MINOR step: 0.19.0');
+  });
+
+  it('the last release is the highest tag when production recorded an older version, or a commit with none', () => {
+    const before = commit({ version: null, tag: 'v0.17.1' });
+    expect(check(commit({ version: '0.18.0' }), before).ok).toBe(true);
+    const old = commit({ version: '0.18.0', tag: 'v0.18.0' });
+    commit({ version: '0.18.1', tag: 'v0.18.1' });
+    expect(check(commit({ version: '0.18.2' }), old)).toEqual({ ok: true, out: 'version 0.18.2: one PATCH step above the last release 0.18.1' });
+  });
+
+  it('the highest tag is by number, only among reachable vX.Y.Z tags', () => {
+    commit({ tag: 'v0.9.0' });
+    commit({ tag: 'v0.10.0' });
+    for (const tag of ['v1.0.0-rc.1', 'v2', 'v03.0.0', 'release-9.0.0']) git('tag', tag);
+    git('checkout', '-q', '-b', 'side');
+    commit({ tag: 'v5.0.0' });
+    git('checkout', '-q', 'main');
+    expect(check(commit({ version: '0.10.1' })).out).toBe('version 0.10.1: one PATCH step above the last release 0.10.0');
+  });
+
+  it('accepts the same commit again: the recorded one, or the one its own tag is on', () => {
+    commit({ tag: 'v0.17.1' });
+    const released = commit({ version: '0.18.0' });
+    expect(check(released, released)).toEqual({ ok: true, out: 'version 0.18.0: this commit is the one recorded in production, deployed again' });
+    git('tag', '-a', 'v0.18.0', '-m', 'v0.18.0', released);
+    expect(check(released, released).ok).toBe(true);
+    // The recorded commit is another one (a rollback), the tag says this commit was released.
+    expect(check(released, git('rev-parse', 'v0.17.1^{commit}'))).toEqual({ ok: true, out: 'version 0.18.0: the tag v0.18.0 is on this commit, deployed again' });
+  });
+
+  it('refuses without a baseline: no v* tag says git fetch --tags, an unknown recorded commit says git fetch, an unreadable one says so', () => {
+    const sha = commit({ version: '0.18.0' });
+    const tagless = check(sha);
+    expect(tagless.ok).toBe(false);
+    expect(tagless.out).toContain('package.json has 0.18.0, and no v* release tag is reachable from this commit');
+    expect(tagless.out).toMatch(/run git fetch --tags$/);
+    // A recorded version is no substitute for the tags.
+    expect(check(commit({ version: '0.18.1' }), sha).out).toMatch(/run git fetch --tags$/);
+    git('tag', 'v0.17.1', sha);
+    const next = commit({ version: '0.18.0' });
+    const absent = check(next, 'feedfacefeedfacefeedfacefeedfacefeedface');
+    expect(absent.ok).toBe(false);
+    expect(absent.out).toContain('the commit recorded in production (feedfacefeedfacefeedfacefeedfacefeedface) is not in this clone');
+    expect(absent.out).toMatch(/run git fetch$/);
+    const unreadable = check(next, '');
+    expect(unreadable.ok).toBe(false);
+    expect(unreadable.out).toContain('package.json has 0.18.0, and the commit recorded in production could not be read');
+  });
+
+  it('refuses when the contract numbers cannot be read', () => {
+    commit({ tag: 'v0.17.1' });
+    commit({ version: '0.17.2' });
+    put('packages/domain/src/contract/version.ts', 'export const CONTRACT_VERSION = BASE + 1;\n');
+    git('commit', '-q', '-a', '-m', 'c');
+    const { ok, out } = check(git('rev-parse', 'HEAD'));
+    expect(ok).toBe(false);
+    expect(out).toContain('package.json has 0.17.2 and the last release is 0.17.1, but CONTRACT_VERSION and MIN_CONTRACT_VERSION could not be read');
+  });
+
+  it('prints the two commands of the tag, and none when the tag exists or the commit has no version', () => {
+    const old = commit({ version: null, tag: 'v0.17.1' });
+    const sha = commit({ version: '0.18.0' });
+    expect(call('release_tag_commands', repo, sha)).toEqual({ ok: true, out: `git tag -a v0.18.0 -m "v0.18.0" ${sha}\ngit push origin v0.18.0` });
+    expect(call('release_tag_commands', repo, old)).toEqual({ ok: true, out: '' });
+    expect(call('release_tag_commands', repo, 'feedfacefeedfacefeedfacefeedfacefeedface')).toEqual({ ok: true, out: '' });
+    git('tag', 'v0.18.0', old);
+    expect(call('release_tag_commands', repo, sha)).toEqual({ ok: true, out: '' });
+  });
+
+  /** Runs this checkout's deploy inside the throwaway repository, its `tf` and `aws` replaced by stubs that log their calls. */
+  function deployHere(args: string[], env: Record<string, string> = {}) {
+    const dir = mkdtempSync(join(tmpdir(), 'release-deploy-'));
+    dirs.push(dir);
+    const stub = (path: string, body: string) => {
+      writeFileSync(path, `#!/usr/bin/env bash\n${body}\n`);
+      chmodSync(path, 0o755);
+    };
+    const log = join(dir, 'calls');
+    // infra/ is ignored by the throwaway repository, so its tree stays clean.
+    writeFileSync(join(repo, '.git/info/exclude'), 'infra/\n');
+    mkdirSync(join(repo, 'infra/bin'), { recursive: true });
+    for (const name of ['deploy', 'lib.sh', 'release.sh']) copyFileSync(resolve(root, 'infra/bin', name), join(repo, 'infra/bin', name));
+    stub(join(repo, 'infra/bin/tf'), `echo "tf $*" >> "${log}"\necho out`);
+    stub(join(repo, 'infra/bin/aws'), `echo "aws $*" >> "${log}"\ncase "$*" in *get-parameter*) [ -n "\${RECORDED:-}" ] || exit 254; echo "$RECORDED" ;; *) exit 254 ;; esac`);
+    for (const name of ['docker', 'curl']) stub(join(dir, name), `echo "${name} $*" >> "${log}"\nexit 97`);
+    const result = spawnSync('bash', ['-c', 'exec bash "$@" 2>&1', 'deploy', join(repo, 'infra/bin/deploy'), ...args], {
+      encoding: 'utf8',
+      env: { ...BARE_ENV, PATH: `${dir}:/usr/bin:/bin`, ...env },
+    });
+    return { status: result.status, out: result.stdout, calls: existsSync(log) ? readFileSync(log, 'utf8') : '' };
+  }
+
+  it('a real run refuses before any build, push or migration', () => {
+    commit({ tag: 'v0.17.1' });
+    commit({ version: '0.19.0' });
+    const { status, out, calls } = deployHere([], { RECORDED: 'none' });
+    expect(status).toBe(1);
+    expect(out).toContain('deploy: package.json has 0.19.0, which is not one step above the last release 0.17.1; the next version is');
+    expect(out).not.toContain('a real run would refuse here');
+    expect(headers(out).at(-1)).toBe('check the release version');
+    expect(calls).toContain('aws ssm get-parameter --name out --query Parameter.Value --output text');
+    expect(calls).not.toMatch(/docker|apply|describe-images|run-task|put-parameter/);
+  });
+
+  it.each<Record<string, string>>([{}, { RECORDED: 'None' }])('a real run refuses when the recorded commit cannot be read (%j)', (env) => {
+    commit({ tag: 'v0.17.1' });
+    commit({ version: '0.18.0' });
+    const { status, out, calls } = deployHere([], env);
+    expect(status).toBe(1);
+    expect(out).toContain('deploy: package.json has 0.18.0, and the commit recorded in production could not be read');
+    expect(calls).not.toMatch(/docker|apply|describe-images/);
+  });
+
+  it('a real run with the next version, or with the recorded commit again, goes on to the build', () => {
+    commit({ tag: 'v0.17.1' });
+    const sha = commit({ version: '0.18.0' });
+    for (const recorded of ['none', sha]) {
+      const { out, calls } = deployHere([], { RECORDED: recorded });
+      expect(out).toContain('version 0.18.0: ');
+      expect(calls).toMatch(/docker buildx build/);
+    }
+  });
+
+  it.each<[string, Release, Record<string, string>]>([
+    ['not one step', { version: '0.19.0' }, {}],
+    ['malformed', { version: 'v0.18.0' }, {}],
+    ['missing', { version: null }, {}],
+    ['a PATCH with a contract change', { version: '0.17.2', contract: 63 }, {}],
+    ['a recorded commit not in the clone', { version: '0.18.0' }, { DEPLOY_DRY_RUN_RECORDED_TAG: 'feedfacefeedfacefeedfacefeedfacefeedface' }],
+  ])('a dry run prints the reason and "a real run would refuse here", exit 0: %s', (_label, release, env) => {
+    commit({ tag: 'v0.17.1' });
+    commit(release);
+    const { status, out, calls } = deployHere(['--dry-run'], env);
+    expect(status, out).toBe(0);
+    expect(out).toMatch(/^package\.json has .*: a real run would refuse here$/m);
+    expect(out).toMatch(/production smoke passed$/m);
+    expect(calls).toBe('');
+  });
+
+  it.each([['--resume'], ['--skip-build']])('%s is not checked', (flag) => {
+    commit({ tag: 'v0.17.1' });
+    commit({ version: '0.99.0' });
+    const { status, out } = deployHere(['--dry-run', flag]);
+    expect(status, out).toBe(0);
+    expect(out).toMatch(new RegExp(`check the release version\nskipped by ${flag}$`, 'm'));
+    expect(out).not.toContain('would refuse');
+  });
+
+  it('a rollback (--skip-build --tag) is not checked, and its smoke checks the version of that commit', () => {
+    const old = commit({ version: null, tag: 'v0.17.1' });
+    const mid = commit({ version: '0.18.0', tag: 'v0.18.0' });
+    commit({ version: '0.18.1' });
+    const rollback = deployHere(['--dry-run', '--skip-build', '--tag', mid]);
+    expect(rollback.status, rollback.out).toBe(0);
+    expect(rollback.out).toMatch(/^version the suite checks: 0\.18\.0$/m);
+    expect(rollback.out).not.toContain('git tag -a');
+    const older = deployHere(['--dry-run', '--skip-build', '--tag', old]);
+    expect(older.out).toContain(`version the suite checks: none (${old} has no version in this clone)`);
+  });
+
+  it('a green run ends with the two git commands and runs neither; a red smoke or --skip-smoke prints none', () => {
+    commit({ tag: 'v0.17.1' });
+    const sha = commit({ version: '0.18.0' });
+    const green = deployHere(['--dry-run']);
+    expect(green.out.trimEnd().split('\n').slice(-3)).toEqual(['to tag this release:', `git tag -a v0.18.0 -m "v0.18.0" ${sha}`, 'git push origin v0.18.0']);
+    expect(git('tag', '--list')).toBe('v0.17.1');
+    expect(deployHere(['--dry-run'], { DEPLOY_DRY_RUN_SMOKE_EXIT: '1' }).out).not.toContain('git tag -a');
+    expect(deployHere(['--dry-run', '--skip-smoke']).out).not.toContain('git tag -a');
+  });
+
+  it('the check runs with git and sed alone: no Node and no jq', () => {
+    expect(readFileSync(script, 'utf8').replace(/^\s*#.*$/gm, '')).not.toMatch(/\b(node|jq|python3?|awk|grep|sort)\b/);
   });
 });

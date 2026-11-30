@@ -1,9 +1,11 @@
 /// <reference types="vitest/config" />
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, relative, resolve, sep } from 'node:path';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
+import { appVersionMeta } from '../../packages/domain/src/product.ts';
 
 const apiTarget = process.env.API_PROXY_TARGET ?? 'http://localhost:3000';
 
@@ -11,6 +13,39 @@ const PRECACHE_TOKEN = "'__PRECACHE_MANIFEST__'";
 const VERSION_TOKEN = "'__SHELL_VERSION__'";
 /** The version placeholder in `index.html` (`<meta name="shell-version">`). */
 const DOCUMENT_VERSION_TOKEN = '__SHELL_VERSION__';
+
+/** The release placeholder in `index.html` (`<meta name="app-version">`). */
+const APP_VERSION_TOKEN = '__APP_VERSION_META__';
+
+/** Story 33.1: the release number is the root `package.json` version and nothing else, read at build time. */
+const RELEASE_VERSION: unknown = (JSON.parse(readFileSync(resolve(import.meta.dirname, '../../package.json'), 'utf8')) as { version?: unknown }).version;
+
+/** What `src/app-version.ts` reads the release number from. */
+export const releaseDefine = { __RELEASE_VERSION__: JSON.stringify(RELEASE_VERSION ?? '') };
+
+/** `index.html` with its `app-version` meta written: the number and the commit, or `dev`. */
+export function writeAppVersionMeta(html: string, version: unknown, commit: unknown): string {
+  if (!html.includes(APP_VERSION_TOKEN)) {
+    throw new Error('index.html does not carry the app version placeholder; it changed shape');
+  }
+  return html.replaceAll(APP_VERSION_TOKEN, appVersionMeta(version, commit));
+}
+
+/**
+ * Story 33.1: writes the `app-version` meta, on the dev server and in a build, so the served HTML names
+ * its release with no script run. In a build it runs before `stampShell` digests the document, so two
+ * builds that differ only in the version or the commit have different shell versions.
+ */
+function appVersionDocument(): Plugin {
+  let commit: unknown;
+  return {
+    name: 'app-version-document',
+    configResolved(config) {
+      commit = config.env.VITE_APP_VERSION;
+    },
+    transformIndexHtml: (html) => writeAppVersionMeta(html, RELEASE_VERSION, commit),
+  };
+}
 
 /** Every file under `dir`, recursively, sorted so the hash does not depend on readdir order. */
 async function filesUnder(dir: string): Promise<string[]> {
@@ -123,7 +158,8 @@ function shellPrecache(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), shellPrecache()],
+  define: releaseDefine,
+  plugins: [react(), appVersionDocument(), shellPrecache()],
   server: {
     host: true,
     port: 5173,

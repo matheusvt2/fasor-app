@@ -17,12 +17,28 @@ Production is the only environment. There is no staging and no CI: you publish f
    Put the real addresses in them: `budget_alert_emails` (a list; the operator and the client can both receive the budget alerts) and, in production, `acme_email` (the Let's Encrypt contact). Neither has a default, so a plan without them stops.
 3. **Docker buildx** must be available (`docker buildx version`), or **Podman** where there is no `docker` (an Apple silicon Mac with Podman): `infra/bin/lib.sh` picks `docker`, else `podman`, and `CONTAINER_CLI=<name>` overrides it; with Podman the deploy uses `podman build --platform` in place of buildx. The deploy builds for the instance's platform, `linux/amd64` by default.
 
+## The version
+
+The product has one number, the `version` of the root `package.json`, and it follows [SemVer 2.0.0](https://semver.org). No other `package.json` has one. Conta, Login and the `app-version` meta of the HTML show it with the first 8 characters of the commit. SemVer asks a product to declare its public interface. Here it is what a device in the field and its user depend on: the sync contract (`CONTRACT_VERSION`, `MIN_CONTRACT_VERSION`), the data already on the device, and what the app and the document do.
+
+| Change since the last release | While 0.y.z | From 1.0.0 on |
+| --- | --- | --- |
+| A fix, a security or performance change, a dependency; no contract change, no new function | PATCH | PATCH |
+| A new function, a new seed version, `CONTRACT_VERSION` raised with `MIN_CONTRACT_VERSION` unchanged | MINOR | MINOR |
+| Incompatible: `MIN_CONTRACT_VERSION` raised (an older build stops receiving), a function removed | MINOR | MAJOR |
+
+A higher step sets the lower numbers to 0. The number never carries a `v` (only the tag does). A released version is never changed: new content is a new version. A version counts as released once the deploy records its commit in production, even before the tag exists. Several batches released together take one step, the highest any of them asks for. The product stays in 0.y.z until the contract changes less often; 1.0.0 is Matheus's word (2026-11-30).
+
+**Where the number is raised.** In the wave's pull request, the one its full gate runs on, so the number is reviewed with the work. A deploy that went to production red and is followed by a fix takes the next PATCH.
+
+**What enforces it.** `test:unit` refuses a missing or malformed number. `infra/bin/deploy` (`infra/bin/release.sh`), before any build, takes as the last release the higher of the highest `v*` tag reachable from HEAD and the version of the commit recorded in production. It refuses, naming both versions and the step expected: a version that is not exactly one step above it; a PATCH when a contract number changed; from 1.0.0 on, a raised `MIN_CONTRACT_VERSION` that is not a MAJOR; a version that production recorded, or a tag names, on another commit. It also refuses without the tags (`git fetch --tags`), without the recorded commit in the clone (`git fetch`), or when it cannot read the recorded commit. The same commit again, `--resume` and `--skip-build` are not checked. After a rollback the recorded commit is the older one, so a version that reached production and was never tagged is known only to you: tag it, or take the number after it.
+
 ## Every publish
 
 ### 1. Start from a green, clean main
 
 ```sh
-git switch main && git pull --ff-only
+git switch main && git pull --ff-only --tags
 git status --short          # must print nothing tracked
 ```
 
@@ -78,13 +94,13 @@ Stop if the plan replaces the database (`aws_db_instance.this`) or the instance 
 infra/bin/deploy
 ```
 
-In order, it builds the api, ocr and caddy images and pushes them to ECR under the commit SHA. It then has the instance remove the images no running container uses (2026-11-30: two months of deploys had filled the 30 GB disk and a pull failed with "no space left on device"; the step is a warning, never a failure, and leaves the running version, so the disk holds the new version and the one before it). It then runs the database migrations as a one-shot ECS task, applies the production stack with the new tag, so the services roll, and waits for `GET https://<public address>/api/health` to report every component up. Only then does it record the tag in SSM, so a later plain `terraform apply` keeps a tag that proved healthy.
+In order, it checks the version ("The version", above), builds the api, ocr and caddy images and pushes them to ECR under the commit SHA. It then has the instance remove the images no running container uses (2026-11-30: two months of deploys had filled the 30 GB disk and a pull failed with "no space left on device"; the step is a warning, never a failure, and leaves the running version, so the disk holds the new version and the one before it). It then runs the database migrations as a one-shot ECS task, applies the production stack with the new tag, so the services roll, and waits for `GET https://<public address>/api/health` to report every component up. Only then does it record the tag in SSM, so a later plain `terraform apply` keeps a tag that proved healthy.
 
 Expect 20 to 40 minutes. The OCR image is the largest; a first build downloads its models. A failed migration stops the deploy before any service rolls and prints its CloudWatch log stream.
 
 **First deploy after the smoke merged (Story 14.10 part 6):** the deploy reads the `smoke_*` outputs before any apply, so run `infra/bin/tf production plan` and `infra/bin/tf production apply` once first; it creates the Secrets Manager secret and its password, the `smoke-seed` task definition, the `/fasor/production/smoke` log group and the execution role's statement (5 to add, 1 to change). Without it the deploy stops at its outputs step.
 
-After the tag is recorded the deploy runs the **production smoke** (Story 14.10 part 6, README.md "Deploy"): the `smoke-seed` task resets the dedicated test company, a short Playwright suite signs in as its test user against the deployed URL (sign in, a relatório, an edit synced, a sheet photo, one plate reading, the preview, a revision, its DOCX and PDF), and the `smoke-seed` task cleans the company up again, also after a failure. The suite runs in the `tools` container of this checkout with `--no-deps`, so the checkout must already hold the tools image and its `node_modules` volumes from a gate run (`docker compose --profile tools run --rm tools pnpm verify` or any single stage); on a fresh machine run one gate stage first. It takes the host lock `/tmp/fasor-verify.lock` like the gates (waiting up to 30 minutes for a running gate). Expect 5 to 10 more minutes.
+After the tag is recorded the deploy runs the **production smoke** (Story 14.10 part 6, README.md "Deploy"): the `smoke-seed` task resets the dedicated test company, a short Playwright suite signs in as its test user against the deployed URL (sign in, a relatório, an edit synced, a sheet photo, one plate reading, the preview, a revision, its DOCX and PDF, and the version on Login, on Conta and in the HTML, a step skipped for a commit older than Story 33.1), and the `smoke-seed` task cleans the company up again, also after a failure. The suite runs in the `tools` container of this checkout with `--no-deps`, so the checkout must already hold the tools image and its `node_modules` volumes from a gate run (`docker compose --profile tools run --rm tools pnpm verify` or any single stage); on a fresh machine run one gate stage first. It takes the host lock `/tmp/fasor-verify.lock` like the gates (waiting up to 30 minutes for a running gate). Expect 5 to 10 more minutes.
 
 A red smoke exits 1 and prints the failing step, the report path (`test-results/production-smoke/`) and the rollback command with the previous tag (`--skip-build --skip-smoke --tag <previous>`: an image older than the smoke has no `smoke-seed` task). The new tag stays deployed and recorded: nothing rolls back by itself. Decide, then roll back (below) or fix forward. `--skip-smoke` deploys without the smoke, for an emergency fix when the smoke itself is broken.
 
@@ -101,15 +117,15 @@ infra/bin/aws logs tail /fasor/production/api --since 15m
 
 ### 8. Tag the release
 
-After a healthy deploy, tag the commit you published:
+A deploy whose smoke passed ends by printing the exact `git tag` and `git push` commands for the version and the commit (nothing when the tag exists); it creates no tag and no release by itself. Run the two commands, then publish the release:
 
 ```sh
-git tag -a v0.1.1 -m "v0.1.1" <sha>
-git push origin v0.1.1
-gh release create v0.1.1 --title "v0.1.1" --notes-file <notes.md>
+git tag -a v<version> -m "v<version>" <sha>
+git push origin v<version>
+gh release create v<version> --title "v<version>" --notes-file <notes.md>
 ```
 
-Versions follow semantic versioning: the minor number for a new epic or a contract change, the patch number for fixes.
+~~Versions follow semantic versioning: the minor number for a new epic or a contract change, the patch number for fixes.~~ *(2026-11-30, Story 33.1: the rules are "The version", above, and the deploy enforces them.)*
 
 ## Rolling back
 
