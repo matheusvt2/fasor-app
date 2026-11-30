@@ -8,7 +8,7 @@ sources: [_bmad-output/specs/spec-fasor/delivery-slice.md]
 ---
 # Delivery slice
 
-This is history. The slice was approved on 2026-09-21 and was due on 2026-10-03; it was delivered, everything that waited was built after it, and the product is in production (v0.17.0 on 2026-11-28, Epics 1 to 32 delivered). What is in the product today is in [epics-map](/planning/epics-map.md) and `sprint-status.yaml`, not here.
+This is history. The slice was approved on 2026-09-21 and was due on 2026-10-03; it was delivered, everything that waited was built after it, and the product is in production (v0.18.0 on 2026-11-30, Epics 1 to 33 delivered). What is in the product today is in [epics-map](/planning/epics-map.md) and `sprint-status.yaml`, not here.
 
 Principle of the slice: keep everything needed to produce the relatório; defer the rest. A build that captures and cannot generate is worth nothing.
 

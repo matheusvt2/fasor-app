@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 09-21-2026 18:00
-last_updated: 11-30-2026 16:00
+last_updated: 11-30-2026 18:00
 project: fasor
 project_key: NOKEY
 tracking_system: file-system
@@ -401,8 +401,8 @@ development_status:
   32-1-one-record-per-ai-answer-and-the-users-correction-joined-to-it: done  # 2026-11-28: deployed as c06428e0 (PR #410, smoke 8 of 8, tag v0.17.0, migration 0011, contract 62 unchanged) | was review: 2026-11-27, batch e32a
   32-2-a-rubric-for-the-ais-quality-and-a-tool-that-reads-the-records-against-it: done  # 2026-11-28: deployed as c06428e0 (PR #410, smoke 8 of 8, tag v0.17.0, migration 0011, contract 62 unchanged) | was review: 2026-11-27, batch e32a; the first report run with Matheus still owed
   epic-32-retrospective: optional
-  epic-33: in-progress  # 2026-11-30: 33.1 in build (batch e33a) | was backlog: 2026-11-30: written on Matheus's request (the version on Conta, Login and in the HTML; the number follows SemVer)
-  33-1-the-version-on-conta-on-login-and-in-the-html-from-a-number-that-follows-semver: in-progress  # 2026-11-30: batch e33a | was backlog: 2026-11-30: written (Sally's mocks, John's story); DoR: chore/deploy-prunes-old-images merged first
+  epic-33: done  # 2026-11-30: deployed as 6968b8da (PR #417, smoke 9 of 9, tag v0.18.0, contract 62 unchanged) | was in-progress: 2026-11-30: 33.1 in build (batch e33a) | was backlog: 2026-11-30: written on Matheus's request (the version on Conta, Login and in the HTML; the number follows SemVer)
+  33-1-the-version-on-conta-on-login-and-in-the-html-from-a-number-that-follows-semver: done  # 2026-11-30: deployed as 6968b8da (PR #417, smoke 9 of 9, tag v0.18.0, contract 62 unchanged) | was in-progress: 2026-11-30: batch e33a | was backlog: 2026-11-30: written (Sally's mocks, John's story); DoR: chore/deploy-prunes-old-images merged first
   epic-33-retrospective: optional
 
   # Deferred or dropped stories (not tracked as keys). No script status means "deferred" or "dropped", so these two are

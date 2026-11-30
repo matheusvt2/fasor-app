@@ -50,4 +50,4 @@ In folders:
 - `docs/concorrentes/` (competitor reading, cite by path only), `docs/archive/display-reading-spike.md`, `docs/nc-chip-phrases.md`, `docs/tablet-https-setup.md`, `docs/observability.md`, `docs/ai-quality-rubric.md`, `docs/DEVELOPMENT.md`, `docs/TESTING.md`.
 - Gitignored, absent on other machines, cite by path only: `docs/context/` (among it `docs/context/epic-25/respostas-bruno-2026-11-22.md`, the answers behind Epic 28) and `docs/media/`.
 
-Status of every epic and story is in `sprint-status.yaml` only. On 2026-11-28 Epics 1 to 32 are delivered; production runs v0.17.0 (`c06428e0`).
+Status of every epic and story is in `sprint-status.yaml` only. On 2026-11-30 Epics 1 to 33 are delivered; production runs v0.18.0 (`6968b8da`).

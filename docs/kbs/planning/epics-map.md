@@ -14,7 +14,7 @@ Where a story's text is (2026-11-28):
 - Epics 1 to 30: the same grep in `_bmad-output/planning-artifacts/epics-archive.md` (same headings, `### Story N.M:`). `epics.md` keeps only each closed epic's heading and a pointer.
 - Not sure which: grep `epics.md` first, then `epics-archive.md`. Keep the colon in the pattern, or `5.1` also matches `5.10`.
 
-Status of each: `sprint-status.yaml` only (not copied here). On 2026-11-28 Epics 1 to 32 are delivered and production runs v0.17.0. Built records: `_bmad-output/implementation-artifacts/epic-NN/` (`epic-N-context.md`, `spec-*.md`, `epic-N-retro-*.md`), one folder per epic.
+Status of each: `sprint-status.yaml` only (not copied here). On 2026-11-30 Epics 1 to 33 are delivered and production runs v0.18.0. Built records: `_bmad-output/implementation-artifacts/epic-NN/` (`epic-N-context.md`, `spec-*.md`, `epic-N-retro-*.md`), one folder per epic.
 
 1. **Sign in and work offline**: 1.1 one-command stack, 1.2 shared components from mock CSS, 1.3 sign-in and offline session, 1.4 ops applied locally first, 1.5 automatic sync, 1.6 Home and Account, 1.7 tablet over HTTPS, 1.8 no capture lost.
 2. **Registries and identity**: 2.1 instruments with calibration, 2.2 certificate files, 2.3 company identity with brand preview, 2.4 clients and sites, 2.5 manufacturers and voltage classes, 2.6 acceptance criteria.
