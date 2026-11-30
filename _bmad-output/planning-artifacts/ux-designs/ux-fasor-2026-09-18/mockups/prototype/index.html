@@ -165,6 +165,8 @@
 .frame-phone [data-route="/login"] .login-screen { align-items: flex-start; padding: var(--sp-7) var(--gutter-phone) var(--sp-6); }
 [data-route="/login"] .login-form .btn-primary { margin-top: var(--sp-2); }
 [data-route="/login"] .login-foot { margin-top: var(--sp-5); text-align: center; font-size: var(--t-meta-size); color: var(--ink-secondary); }
+/* 2026-11-30, Story 33.1: the version the device runs, under the foot line */
+[data-route="/login"] .app-version { text-align: center; font-size: var(--t-meta-size); line-height: var(--t-meta-lh); color: var(--ink-secondary); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; user-select: text; }
 /* 2026-11-21, Story 26.1 for Story 26.6: "Esqueci minha senha" under "Entrar", a Text button centred in the form */
 [data-route="/login"] .login-forgot { align-self: center; }
 </style>
@@ -192,6 +194,8 @@
       <button type="button" class="btn btn-text login-forgot" data-go="#/login/esqueci">Esqueci minha senha</button>
 
       <p class="login-foot">Acesso fornecido pela sua empresa. Sem cadastro por aqui.</p>
+      <!-- 2026-11-30, Story 33.1 (the number and the commit are samples) -->
+      <p class="app-version">Conforme 0.18.0 · 1a2b3c4d</p>
     </div>
   </div>
 </section>
@@ -248,6 +252,8 @@
 [data-route="/login/pausada"] .login-form .btn-primary { margin-top: var(--sp-2); }
 [data-route="/login/pausada"] .login-forgot { align-self: center; }
 [data-route="/login/pausada"] .login-foot { margin-top: var(--sp-5); text-align: center; font-size: var(--t-meta-size); color: var(--ink-secondary); }
+/* 2026-11-30, Story 33.1: the version the device runs, under the foot line */
+[data-route="/login/pausada"] .app-version { text-align: center; font-size: var(--t-meta-size); line-height: var(--t-meta-lh); color: var(--ink-secondary); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; user-select: text; }
 </style>
 <section class="screen" data-route="/login/pausada" data-title="Login" data-shell="bare" data-rail="false">
   <div class="login-screen">
@@ -271,6 +277,8 @@
       <button type="button" class="btn btn-text login-forgot" data-go="#/login/esqueci">Esqueci minha senha</button>
 
       <p class="login-foot">Acesso fornecido pela sua empresa. Sem cadastro por aqui.</p>
+      <!-- 2026-11-30, Story 33.1 (the number and the commit are samples) -->
+      <p class="app-version">Conforme 0.18.0 · 1a2b3c4d</p>
     </div>
   </div>
 </section>
@@ -8548,6 +8556,8 @@ Verificar simultaneidade da abertura e do fechamento das fases; verificar o esta
 [data-route="/account"] .account-name p { font-size: var(--t-body-size); color: var(--ink-secondary); }
 [data-route="/account"] .sign-out { display: flex; flex-direction: column; gap: var(--sp-2); align-items: flex-start; }
 .frame-phone [data-route="/account"] .sign-out .btn { width: 100%; }
+/* 2026-11-30, Story 33.1: the version the device runs, the last line of the screen */
+[data-route="/account"] .app-version { margin-top: var(--sp-6); font-size: var(--t-meta-size); line-height: var(--t-meta-lh); color: var(--ink-secondary); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; user-select: text; }
 [data-route="/account"] .storage-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1) var(--sp-3); }
 /* D2 — Registro profissional: Conselho segmented swaps the number label and the printed title (data-set-text); prefills the responsável of a new relatório */
 [data-route="/account"] .reg-grid { display: grid; grid-template-columns: 1fr; gap: var(--sp-4); max-width: 560px; }
@@ -8695,6 +8705,9 @@ Verificar simultaneidade da abertura e do fechamento das fases; verificar o esta
         <span class="btn-reason" id="acc-sair-note">31 fotos e 3 fichas aguardando envio. Sair antes do envio pede confirmação; nada é apagado deste aparelho.</span>
       </div>
     </section>
+
+    <!-- 2026-11-30, Story 33.1 (the number and the commit are samples) -->
+    <p class="app-version">Conforme 0.18.0 · 1a2b3c4d</p>
 
   </div><!-- /content -->
 
@@ -9468,6 +9481,8 @@ Verificar simultaneidade da abertura e do fechamento das fases; verificar o esta
 [data-route="/conta/pausada"] .account-name p { font-size: var(--t-body-size); color: var(--ink-secondary); }
 [data-route="/conta/pausada"] .sign-out { display: flex; flex-direction: column; gap: var(--sp-2); align-items: flex-start; }
 .frame-phone [data-route="/conta/pausada"] .sign-out .btn { width: 100%; }
+/* 2026-11-30, Story 33.1: the version the device runs, the last line of the screen */
+[data-route="/conta/pausada"] .app-version { margin-top: var(--sp-6); font-size: var(--t-meta-size); line-height: var(--t-meta-lh); color: var(--ink-secondary); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; user-select: text; }
 .frame-phone [data-route="/conta/pausada"] .dialog-actions .btn { flex: 1 1 100%; }
 .frame-phone [data-route="/conta/pausada"] .confirm-dialog { margin: auto var(--sp-4); }
 </style>
@@ -9505,6 +9520,9 @@ Verificar simultaneidade da abertura e do fechamento das fases; verificar o esta
         <span class="btn-reason" id="cp-sair-note">5 alterações aguardando envio. Com a conta pausada, elas só podem ser enviadas depois da reativação.</span>
       </div>
     </section>
+
+    <!-- 2026-11-30, Story 33.1 (the number and the commit are samples) -->
+    <p class="app-version">Conforme 0.18.0 · 1a2b3c4d</p>
 
   </div><!-- /content -->
 

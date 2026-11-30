@@ -1267,6 +1267,112 @@ So that the quality of each AI use is a number I can follow from one version of 
 
 *(2026-11-27, built as batch e32a with Story 32.1: the rubric `docs/ai-quality-rubric.md`, the kernel's measures and report (`packages/domain/src/ai-answers/rubric.ts`), the read-only CLI `apps/api/src/db/ai-answers-read-cli.ts` with its tests on `fake` rows (`ai-answers-read.integration.test.ts`), and the runbook entry "Read the AI answer records" in `infra/README.md`. The examples mode is refused without `--examples`, `--company` and an `--out` outside the repository, never writes over a file, and is not run on the production migrate task (its disk is thrown away; the README says so). Still owed: the first report run with Matheus and its counts in the records PR.)*
 
+## Epic 33: The user sees which version the app runs, and the number follows SemVer (Matheus, 2026-11-30)
+
+*(Asked by Matheus on 2026-11-30. Sally compared a footer on every screen, the App bar, the Conta screen, the Login screen and the HTML head, and drew them in a page Matheus looked at. His answers: shown on Conta, on Login and in the HTML; the number may come from the root `package.json`, "desde que a gente siga realmente o simVer". Not built.)*
+
+**Goal:** anyone can say which version a device runs, offline and without help, and that number means what Semantic Versioning 2.0.0 (semver.org) says it means.
+
+**What exists today:** the build knows only its commit (`VITE_APP_VERSION`, the usage events' `app_version`) and a hash of its files (`shell-version`). The release number exists only as a git tag made by hand after the deploy (`infra/PUBLISHING.md` step 8), so no build can show it. The rule written there ("the minor number for a new epic or a contract change, the patch number for fixes", since 2026-09-30) was not enforced: six patch releases changed `CONTRACT_VERSION` and `MIN_CONTRACT_VERSION` (v0.2.2, v0.2.3, v0.2.4, v0.3.3, v0.8.1, v0.9.1). Released tags are never moved or renamed; the rule is enforced from this story on.
+
+### Story 33.1: The version on Conta, on Login and in the HTML, from a number that follows SemVer
+
+**Dev model:** opus · **Effort:** medium · kernel (one text), web (two lines, one meta, the build), the deploy's checks (shell), `package.json`; one batch
+
+As a person in the field or at the office,
+I want to read which version of the app I am running,
+So that whoever helps me knows at once whether I have the fix or the problem is new.
+
+**Definition of Ready:** Matheus's answers of 2026-11-30 (above). Mocks: `mockups/prototype/screens/90-account.html`, `94-conta-pausada.html`, `10-login.html` and `12-login-pausada.html` (the `.app-version` line; `MOCK-GUIDE.md` § 2026-11-30). The branch `chore/deploy-prunes-old-images`, which edits `infra/bin/deploy` and `scripts/deploy.test.ts`, is merged first. The readings at the end are open to Matheus; none blocks the build.
+
+**The version rules (SemVer 2.0.0), written in `infra/PUBLISHING.md` by this story.** SemVer asks a product to declare its public interface. Here it is what a device in the field and its user depend on: the sync contract (`CONTRACT_VERSION`, `MIN_CONTRACT_VERSION`), the data already on the device, and what the app and the document do.
+
+| Change since the last release | While 0.y.z | From 1.0.0 on |
+| --- | --- | --- |
+| A fix, a security or performance change, a dependency; no contract change, no new function | PATCH | PATCH |
+| A new function, a new seed version, `CONTRACT_VERSION` raised with `MIN_CONTRACT_VERSION` unchanged | MINOR | MINOR |
+| Incompatible: `MIN_CONTRACT_VERSION` raised (an older build stops receiving), a function removed | MINOR | MAJOR |
+
+A higher step sets the lower numbers to 0. The number never carries a `v` (only the tag does). A released version is never changed: new content is a new version. A version counts as released once the deploy records its commit in production, even before the tag exists. Several batches released together take one step, the highest any of them asks for.
+
+**Acceptance Criteria:**
+
+*What the user sees*
+
+**Given** a build of a release (Matheus 2026-11-30; UX-DR22)
+**When** the Conta screen is open, online or offline, the account paused or not
+**Then** its last line, after "Sair" and its note, reads "Conforme ⟨version⟩ · ⟨first 8 characters of the commit⟩" ("Conforme 0.18.0 · 1a2b3c4d"), in `meta` and `ink-secondary`, selectable, not a button, with no heading
+
+**Given** the same build (Matheus 2026-11-30)
+**When** Login shows, offline, after a wrong password or for a paused account included
+**Then** the same line follows "Acesso fornecido pela sua empresa. Sem cadastro por aqui.", centred
+
+**Given** a device that keeps the old build because work is waiting to be sent (AD-8)
+**When** either line shows
+**Then** it names the build that runs on the device, never the one on the server: the line is fixed in the bundle and reads nothing from the network
+
+**Given** a build with no commit (the development stack, the tests) or a malformed one
+**When** either line shows
+**Then** it reads "Conforme · dev"
+
+**Given** widths of 390, 768 and 1280 px, light and dark
+**When** either line shows
+**Then** nothing is clipped, it wraps rather than scrolls sideways, and no other screen gains a line, a footer or an App bar item
+
+*The HTML*
+
+**Given** a built shell (Matheus 2026-11-30)
+**When** its `index.html` is read without running any script
+**Then** it carries `<meta name="app-version" content="⟨version⟩+⟨first 8 characters of the commit⟩" />` beside `shell-version` (the part after `+` is SemVer build metadata); a development build carries `content="dev"`
+
+**Given** two builds that differ only in the version or the commit
+**When** each is stamped
+**Then** their `shell-version` differs, so the service worker installs the new one (AD-8)
+
+*The number*
+
+**Given** the root `package.json`
+**When** the web bundle is built
+**Then** the version is its `version` field and nothing else, read at build time; no other `package.json` gets one, and `VITE_APP_VERSION` and the usage events' `app_version` stay the commit as today
+
+**Given** the line's text (AD-1)
+**When** it is composed
+**Then** `packages/domain` writes it from the version, the commit and `PRODUTO`; `apps/web` composes nothing
+
+*The rule is enforced*
+
+**Given** `test:unit`
+**When** the root `package.json` has no `version`, or one that is not three numbers as SemVer writes them (no `v`, no leading zero, no pre-release, no build metadata)
+**Then** it fails, saying why
+
+**Given** `infra/bin/deploy` at a commit to build
+**When** its preflight runs, before any build, push or migration
+**Then** it takes as the last release the higher of two versions, the highest `v*` SemVer tag reachable from HEAD and the `package.json` of the commit recorded in production (none before this story), compares `package.json`, `CONTRACT_VERSION` and `MIN_CONTRACT_VERSION` with that release's commit, and refuses, naming both versions and the step expected, when: the version is not exactly one PATCH, MINOR or MAJOR step above the last release; it is a PATCH and `CONTRACT_VERSION` or `MIN_CONTRACT_VERSION` changed; from 1.0.0 on, `MIN_CONTRACT_VERSION` was raised and it is not a MAJOR; the recorded commit is another commit with the same version; or a tag of that version exists on another commit
+
+**Given** the same commit deployed again, `--resume`, or a rollback with `--skip-build --tag ⟨older commit⟩`
+**When** the deploy runs
+**Then** the version checks do not refuse it, and the old image shows its own old version
+
+**Given** the git tags are not on the machine
+**When** the preflight runs
+**Then** it refuses and says to run `git fetch --tags`, rather than passing for lack of a baseline
+
+**Given** a deploy whose smoke passed
+**When** it ends
+**Then** it prints the exact `git tag` and `git push` commands for the version and the commit; it creates no tag and no release by itself
+
+**Given** the production smoke
+**When** it runs after the deploy
+**Then** it checks that Login, Conta and the `app-version` meta name the version and the commit just deployed (a rollback that runs the smoke checks the version of that commit; a commit older than this story skips the check)
+
+**Definition of Done:** kernel tests for the text (release, dev, malformed); unit tests for the meta, for the change of `shell-version`, and for a bundle built with a commit (the one place the release text can be tested before production); `scripts/deploy.test.ts` covers every refusal and every exemption above, red first; the checks run in shell, with no Node on the host, and `infra/bin/check` (ShellCheck) is green; E2E "33.1-E2E-001" (`@p0`: the line on Login and on Conta, then on Conta offline), "-002" (390, 768 and 1280 px, light and dark), "-003" (the paused account); axe clean on both screens; the production smoke step; `.app-version` in `login.css` and `account.css` as the mocks have it, `tokens.css` and `components.css` untouched; `package.json` gets its first `version`, one MINOR above the last release at that moment (0.18.0 if it is still v0.17.1); `infra/PUBLISHING.md` (the table above, where the number is raised, step 8) and a decision of record in `AGENTS.md`, with `docs/kbs`; no contract number, no seed change, no migration, no AWS cost; the line's wording listed for Bruno.
+
+**Who raises the number:** the wave's pull request, the one its full gate runs on, so the number is reviewed with the work. A deploy that went to production red and is followed by a fix takes the next PATCH.
+
+**Decided (Matheus, 2026-11-30, "ok, aceito"):** the product stays in 0.y.z until the contract changes less often; 1.0.0 is his word. From 1.0.0 on, raising `MIN_CONTRACT_VERSION`, which has followed the contract in the releases checked, is a MAJOR. (SemVer's own FAQ says software used in production should probably already be 1.0.0; this was weighed.)
+
+**Readings, open to Matheus:** (1) the "Esqueci minha senha", "Criar senha" and "atualize a página" screens do not show the line; (2) the first release that carries the line is a MINOR, since it is a new function.
+
 ## Backlog: deferred stories
 
 Stories moved out of their epic with a dated decision, so the epic can close. Each keeps its text, number and Definition of Ready where it was written; this list is where they wait. A story leaves this list when a dated line schedules it into an epic.

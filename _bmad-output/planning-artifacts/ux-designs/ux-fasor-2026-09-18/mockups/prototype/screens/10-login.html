@@ -4,6 +4,8 @@
 .frame-phone [data-route="/login"] .login-screen { align-items: flex-start; padding: var(--sp-7) var(--gutter-phone) var(--sp-6); }
 [data-route="/login"] .login-form .btn-primary { margin-top: var(--sp-2); }
 [data-route="/login"] .login-foot { margin-top: var(--sp-5); text-align: center; font-size: var(--t-meta-size); color: var(--ink-secondary); }
+/* 2026-11-30, Story 33.1: the version the device runs, under the foot line */
+[data-route="/login"] .app-version { text-align: center; font-size: var(--t-meta-size); line-height: var(--t-meta-lh); color: var(--ink-secondary); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; user-select: text; }
 /* 2026-11-21, Story 26.1 for Story 26.6: "Esqueci minha senha" under "Entrar", a Text button centred in the form */
 [data-route="/login"] .login-forgot { align-self: center; }
 </style>
@@ -31,6 +33,8 @@
       <button type="button" class="btn btn-text login-forgot" data-go="#/login/esqueci">Esqueci minha senha</button>
 
       <p class="login-foot">Acesso fornecido pela sua empresa. Sem cadastro por aqui.</p>
+      <!-- 2026-11-30, Story 33.1 (the number and the commit are samples) -->
+      <p class="app-version">Conforme 0.18.0 · 1a2b3c4d</p>
     </div>
   </div>
 </section>

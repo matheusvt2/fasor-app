@@ -10,7 +10,7 @@ sources: [_bmad-output/planning-artifacts/epics.md, _bmad-output/planning-artifa
 
 Where a story's text is (2026-11-28):
 
-- Epics 31 and 32 and the backlog: `grep -n '### Story 31.4:' _bmad-output/planning-artifacts/epics.md`, then Read 40 lines from that line.
+- Epics 31 to 33 and the backlog: `grep -n '### Story 31.4:' _bmad-output/planning-artifacts/epics.md`, then Read 40 lines from that line.
 - Epics 1 to 30: the same grep in `_bmad-output/planning-artifacts/epics-archive.md` (same headings, `### Story N.M:`). `epics.md` keeps only each closed epic's heading and a pointer.
 - Not sure which: grep `epics.md` first, then `epics-archive.md`. Keep the colon in the pattern, or `5.1` also matches `5.10`.
 
@@ -83,3 +83,4 @@ Status of each: `sprint-status.yaml` only (not copied here). On 2026-11-28 Epics
    - wave 3, e31d: 31.7 the mic on the remaining fields; 31.9 the AI control (sparkles) rewrites a field. e31e: 31.8 Amazon Transcribe in production.
    - follow-up, not built (2026-11-27): 31.10 the audio and AI controls in the field's own bar, the AI proposes before it writes, a refusal says why.
 32. **Every AI answer recorded for evaluation** (Matheus, 2026-11-27; written, not built): 32.1 one record per AI answer with the user's correction joined to it; 32.2 the quality rubric and its read-only CLI. *(2026-11-27: Matheus's answers recorded under each Definition of Ready; built as batch e32a, both stories in review, the first report run with him still owed.)*
+33. **The version the user sees** (Matheus, 2026-11-30): 33.1 the version on Conta, on Login and in the HTML head, from the root `package.json`, and a deploy that refuses a number that does not follow SemVer 2.0.0.

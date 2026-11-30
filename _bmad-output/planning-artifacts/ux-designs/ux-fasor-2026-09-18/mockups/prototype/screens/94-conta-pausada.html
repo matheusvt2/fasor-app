@@ -11,6 +11,8 @@
 [data-route="/conta/pausada"] .account-name p { font-size: var(--t-body-size); color: var(--ink-secondary); }
 [data-route="/conta/pausada"] .sign-out { display: flex; flex-direction: column; gap: var(--sp-2); align-items: flex-start; }
 .frame-phone [data-route="/conta/pausada"] .sign-out .btn { width: 100%; }
+/* 2026-11-30, Story 33.1: the version the device runs, the last line of the screen */
+[data-route="/conta/pausada"] .app-version { margin-top: var(--sp-6); font-size: var(--t-meta-size); line-height: var(--t-meta-lh); color: var(--ink-secondary); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; user-select: text; }
 .frame-phone [data-route="/conta/pausada"] .dialog-actions .btn { flex: 1 1 100%; }
 .frame-phone [data-route="/conta/pausada"] .confirm-dialog { margin: auto var(--sp-4); }
 </style>
@@ -48,6 +50,9 @@
         <span class="btn-reason" id="cp-sair-note">5 alterações aguardando envio. Com a conta pausada, elas só podem ser enviadas depois da reativação.</span>
       </div>
     </section>
+
+    <!-- 2026-11-30, Story 33.1 (the number and the commit are samples) -->
+    <p class="app-version">Conforme 0.18.0 · 1a2b3c4d</p>
 
   </div><!-- /content -->
 
