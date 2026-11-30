@@ -55,7 +55,7 @@ caddy_fallback() {
 }
 check "caddy fallback origin secret" caddy_fallback
 check "shellcheck infra/bin" "$CTR" run --rm -v "$root/bin:/bin-under-check:ro" -w /bin-under-check \
-  koalaman/shellcheck:v0.11.0 --shell=bash --severity=style --external-sources tf aws deploy check lib.sh
+  koalaman/shellcheck:v0.11.0 --shell=bash --severity=style --external-sources tf aws deploy check lib.sh release.sh
 
 printf '\n'
 if [ ${#failed[@]} -gt 0 ]; then

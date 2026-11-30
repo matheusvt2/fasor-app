@@ -201,3 +201,34 @@ describe('26.6 Login: "Esqueci minha senha" and the set-password notice', () => 
   });
 });
 
+/* Story 33.1 (`10-login.html`, `12-login-pausada.html`): the version the device runs, under the foot line. */
+describe('33.1-COMP the version line of Login', () => {
+  /** The last element of the form, right after the foot line, and no control. */
+  function expectLine(container: HTMLElement) {
+    const line = container.querySelector('.login-form > .app-version');
+    expect(line).toHaveTextContent('Conforme · dev');
+    expect(line?.tagName).toBe('P');
+    expect(line?.previousElementSibling).toHaveTextContent('Acesso fornecido pela sua empresa. Sem cadastro por aqui.');
+    expect(line?.nextElementSibling).toBeNull();
+  }
+
+  it('follows the foot line, online and offline, with no axe violation', async () => {
+    const online = render(<LoginSurface />);
+    expectLine(online.container);
+    expect(await axe(online.container)).toHaveNoViolations();
+    online.unmount();
+    session = { ...session, online: false };
+    expectLine(render(<LoginSurface />).container);
+  });
+
+  it.each([
+    ['credentials', 'E-mail ou senha incorretos.'],
+    ['inactive', 'Conta pausada. Fale com o administrador.'],
+  ] as const)('stays after a sign-in refused as %s', async (reason, message) => {
+    signIn.mockResolvedValue({ ok: false, reason, message });
+    const { container } = render(<LoginSurface />);
+    await fillAndSubmit('a@teste.local', 'errada');
+    expect(await screen.findByText(message)).toBeInTheDocument();
+    expectLine(container);
+  });
+});

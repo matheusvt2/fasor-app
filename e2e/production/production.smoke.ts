@@ -1,7 +1,7 @@
 import { appendFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { readFile } from 'node:fs/promises';
-import { CONTRACT_VERSION, CONTRACT_VERSION_HEADER, type Op } from '@app/domain';
+import { appVersionMeta, appVersionText, CONTRACT_VERSION, CONTRACT_VERSION_HEADER, type Op } from '@app/domain';
 import { expect, test, type APIRequestContext, type ConsoleMessage, type Download, type Locator, type Page } from '@playwright/test';
 import { installPlateCamera } from './camera-stream.ts';
 import { previewRequest } from './preview-tab.ts';
@@ -345,5 +345,28 @@ test('production smoke: sign in, edit and sync, a sheet photo, a plate reading, 
     expect(pdf.bytes.subarray(0, 4).toString('latin1')).toBe('%PDF');
     expect(pdf.bytes.byteLength).toBeGreaterThan(MIN_DOCUMENT_BYTES);
     console.log(`8. download DOCX and PDF: DOCX ${docx.bytes.byteLength} bytes, PDF ${pdf.bytes.byteLength} bytes`);
+  });
+
+  await step('9. the version on Login, on Conta and in the HTML', async () => {
+    if (env.appVersion === '') {
+      console.log('9. the version: the deployed commit has no version (older than Story 33.1)');
+      return SKIPPED;
+    }
+    const line = appVersionText(env.appVersion, env.appCommit);
+    const document = await page.request.get('/login');
+    expect(document.status()).toBe(200);
+    expect(await document.text()).toContain(`<meta name="app-version" content="${appVersionMeta(env.appVersion, env.appCommit)}"`);
+    await page.goto('/account');
+    await expect(page.locator('.content > .app-version')).toHaveText(line, { timeout: 30_000 });
+    // Login asks for a browser with no session: a fresh context, so this run's session is untouched.
+    const signedOut = await context.browser()!.newContext({ baseURL: env.baseURL, serviceWorkers: 'block' });
+    try {
+      const login = await signedOut.newPage();
+      await login.goto('/login');
+      await expect(login.locator('.login-form .app-version')).toHaveText(line, { timeout: 30_000 });
+    } finally {
+      await signedOut.close();
+    }
+    console.log(`9. the version: ${line}`);
   });
 });

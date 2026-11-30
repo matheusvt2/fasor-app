@@ -98,3 +98,15 @@
 .change-password-form {
   display: contents;
 }
+
+/* Story 33.1: the version the device runs, the last line of the screen (`90-account.html`,
+   `94-conta-pausada.html`). */
+.content > .app-version {
+  margin-top: var(--sp-6);
+  font-size: var(--t-meta-size);
+  line-height: var(--t-meta-lh);
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  user-select: text;
+}

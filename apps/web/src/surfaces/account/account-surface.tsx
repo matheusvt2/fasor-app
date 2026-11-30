@@ -15,6 +15,7 @@ import {
 } from '@app/domain';
 import { useEffect, useId, useState } from 'react';
 import { Link } from 'react-router';
+import { APP_VERSION_TEXT } from '../../app-version.ts';
 import { Button, ConfirmDialog, LoadingNote, SegmentedControl, TextButton, Toggle } from '../../components/index.ts';
 import { copy } from '../../copy/pt-br.ts';
 import { pendingUploads } from '../../db/file-store.ts';
@@ -549,6 +550,8 @@ export function AccountSurface() {
             )}
           </div>
         </section>
+
+        <p className="app-version">{APP_VERSION_TEXT}</p>
       </div>
 
       {changingPassword ? (

@@ -1,6 +1,7 @@
 import { PRODUTO } from '@app/domain';
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { Button as AriaButton } from 'react-aria-components';
+import { APP_VERSION_TEXT } from '../../app-version.ts';
 import { Button } from '../../components/index.ts';
 import { copy } from '../../copy/pt-br.ts';
 import type { SignInFailure } from '../../api/auth-client.ts';
@@ -205,6 +206,7 @@ export function LoginSurface({ notice = null, onForgot }: { notice?: string | nu
           )}
 
           <p className="login-foot">{copy.login.foot}</p>
+          <p className="app-version">{APP_VERSION_TEXT}</p>
         </form>
       </div>
     </main>

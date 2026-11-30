@@ -713,3 +713,26 @@ describe('Account: Uso do aplicativo (Epic 18, Story 18.2)', () => {
     );
   });
 });
+
+/* Story 33.1 (`90-account.html`, `94-conta-pausada.html`): the version the device runs, the last line of Conta. */
+describe('33.1-COMP the version line of Conta', () => {
+  afterEach(() => {
+    session = signedIn;
+  });
+
+  it.each([
+    ['online', {}],
+    ['offline', { online: false }],
+    ['with the account paused', { reAuthRequired: true, reAuthCause: 'paused' as const }],
+  ])('is the last line, after "Sair" and its note, %s', async (_label, change) => {
+    session = { ...signedIn, ...change };
+    const { container } = renderAccount(syncState('', 0));
+    const line = container.querySelector('.content > .app-version');
+    expect(line).toHaveTextContent('Conforme · dev');
+    expect(line?.tagName).toBe('P');
+    expect(line?.nextElementSibling).toBeNull();
+    expect(line?.previousElementSibling?.querySelector('.sign-out')).not.toBeNull();
+    expect(screen.getAllByText('Conforme · dev')).toHaveLength(1);
+    expect(await axe(container)).toHaveNoViolations();
+  });
+});

@@ -1373,6 +1373,8 @@ A higher step sets the lower numbers to 0. The number never carries a `v` (only 
 
 **Readings, open to Matheus:** (1) the "Esqueci minha senha", "Criar senha" and "atualize a página" screens do not show the line; (2) the first release that carries the line is a MINOR, since it is a new function.
 
+*(2026-11-30, built as batch e33a on branch `e33a-visible-version`, first version 0.18.0, no contract, seed or migration. Review fix kept in the rules: a red or skipped smoke prints the tag commands too, because a number that reached production untagged and was rolled back would be forgotten. Gate narrowed on Matheus's word of 2026-11-30: the e2e full run stopped part-way and the matrix did not run; the record is in the spec, `implementation-artifacts/epic-33/`. The line's wording is listed here for Bruno.)*
+
 ## Backlog: deferred stories
 
 Stories moved out of their epic with a dated decision, so the epic can close. Each keeps its text, number and Definition of Ready where it was written; this list is where they wait. A story leaves this list when a dated line schedules it into an epic.
