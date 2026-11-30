@@ -134,7 +134,7 @@ describe('Story 11.8 infra/bin/deploy --dry-run', () => {
  * from Secrets Manager into the deploy's environment and reaches the container by name only,
  * so no line of a run (dry or not) ever holds it; the dry run prints `<secret>` in its place.
  */
-describe('2026-11-30 infra/bin/deploy --dry-run, the instance's disk', () => {
+describe('2026-11-30 infra/bin/deploy --dry-run, the disk of the instance', () => {
   it('asks the instance, before the migration, to remove the fasor images no running container uses', () => {
     const { status, out } = run(['--dry-run']);
     expect(status, out).toBe(0);
