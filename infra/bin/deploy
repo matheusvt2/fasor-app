@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Deploys the committed HEAD to the production stack (Story 11.8): builds the api, ocr and
 # caddy images for the instance's platform, pushes them to ECR tagged with the commit SHA,
-# runs the migrations as a one-shot ECS task, rolls the services and waits for
+# has the instance remove the images no running container uses (2026-11-30, a warning, never
+# a failure), runs the migrations as a one-shot ECS task, rolls the services and waits for
 # GET /api/health over HTTPS to report every component up, records the tag, then runs the
 # production smoke (Story 14.10 part 6): the smoke-seed task resets the test company, the
 # Playwright suite under e2e/production/ runs against the deployed URL in the tools
@@ -146,6 +147,7 @@ smoke_family="$(output smoke_task_family fasor-production-smoke-seed)"
 smoke_log_group="$(output smoke_log_group /fasor/production/smoke)"
 smoke_secret_id="$(output smoke_secret_id fasor-production/smoke-user-password)"
 smoke_email="$(output smoke_user_email smoke-producao@teste.local)"
+instance_id="$(output instance_id i-0123456789abcdef0)"
 public_url="$(output public_url https://203.0.113.10)"
 # With app_domain set, Caddy holds a certificate for that name only, so a verified request to
 # the bare address fails TLS: the health check goes to app_url when there is one (2026-10-14).
@@ -278,6 +280,48 @@ run_one_shot() {
     return 1
   fi
 }
+
+# --- disk -----------------------------------------------------------------------------
+# 2026-11-30: every deploy left its images on the instance and nothing removed them; after two
+# months the 30 GB root volume was full (70 images, 4 in use) and the migrate task could not
+# pull the new api image ("no space left on device"). Before the new images are pulled, the
+# instance removes every fasor image no running container uses. What runs then is the version
+# being replaced, so after the roll the disk holds the new version and the one before it, and
+# the rollback to the previous tag pulls nothing. A warning, never a failure: a deploy with
+# room on the disk does not need it.
+read -r -d '' prune_parameters <<'JSON' || true
+{"commands":[
+"used=\"$(docker ps -q | xargs -r docker inspect --format '{{.Image}}' | sort -u)\"",
+"docker images --no-trunc --format '{{.ID}} {{.Repository}}:{{.Tag}}' | grep '/fasor/' | while read -r id ref; do echo \"$used\" | grep -q \"$id\" || docker rmi \"$ref\" >/dev/null 2>&1 || true; done",
+"echo \"fasor images kept: $(docker images | grep -c '/fasor/')\"",
+"df -h / | tail -n 1"
+]}
+JSON
+step "free the instance's disk: remove the images no running container uses"
+if [ "$resume" = 1 ]; then
+  echo "skipped by --resume"
+else
+  prune_id="$(capture 00000000-0000-0000-0000-000000000000 "${aws[@]}" ssm send-command --instance-ids "$instance_id" \
+    --document-name AWS-RunShellScript --comment "deploy: remove the images no running container uses" \
+    --parameters "$prune_parameters" --query Command.CommandId --output text)" || prune_id=""
+  if [ -z "$prune_id" ]; then
+    echo "deploy: warning: the instance did not take the clean-up command; old images stay on its disk" >&2
+  elif [ "$dry_run" = 1 ]; then
+    printf 'DRY-RUN: wait until %q ssm get-command-invocation --command-id %q --instance-id %q is no longer InProgress\n' "$bin/aws" "$prune_id" "$instance_id"
+  else
+    prune_status=Pending
+    for _ in $(seq 1 36); do
+      sleep 5
+      prune_status="$("${aws[@]}" ssm get-command-invocation --command-id "$prune_id" --instance-id "$instance_id" --query Status --output text 2>/dev/null)" || prune_status=Pending
+      case "$prune_status" in Pending|InProgress|Delayed) ;; *) break ;; esac
+    done
+    if [ "$prune_status" = Success ]; then
+      "${aws[@]}" ssm get-command-invocation --command-id "$prune_id" --instance-id "$instance_id" --query StandardOutputContent --output text || true
+    else
+      echo "deploy: warning: the clean-up command ended as '$prune_status'; old images may stay on the instance's disk" >&2
+    fi
+  fi
+fi
 
 step "migrate: one-shot ECS task on the new api image"
 if [ "$resume" = 1 ]; then

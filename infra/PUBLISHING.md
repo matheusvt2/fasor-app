@@ -78,7 +78,7 @@ Stop if the plan replaces the database (`aws_db_instance.this`) or the instance 
 infra/bin/deploy
 ```
 
-In order, it builds the api, ocr and caddy images and pushes them to ECR under the commit SHA. It then runs the database migrations as a one-shot ECS task, applies the production stack with the new tag, so the services roll, and waits for `GET https://<public address>/api/health` to report every component up. Only then does it record the tag in SSM, so a later plain `terraform apply` keeps a tag that proved healthy.
+In order, it builds the api, ocr and caddy images and pushes them to ECR under the commit SHA. It then has the instance remove the images no running container uses (2026-11-30: two months of deploys had filled the 30 GB disk and a pull failed with "no space left on device"; the step is a warning, never a failure, and leaves the running version, so the disk holds the new version and the one before it). It then runs the database migrations as a one-shot ECS task, applies the production stack with the new tag, so the services roll, and waits for `GET https://<public address>/api/health` to report every component up. Only then does it record the tag in SSM, so a later plain `terraform apply` keeps a tag that proved healthy.
 
 Expect 20 to 40 minutes. The OCR image is the largest; a first build downloads its models. A failed migration stops the deploy before any service rolls and prints its CloudWatch log stream.
 
