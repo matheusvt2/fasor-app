@@ -91,7 +91,8 @@ describe('Story 11.8 infra/bin/deploy --dry-run', () => {
       expect(out).toMatch(/^DRY-RUN: podman build --platform linux\/amd64 --target runtime -t \S*fasor\/ocr:/m);
       expect(out).toMatch(/^DRY-RUN: podman push .*fasor\/api:0123456789abcdef/m);
       expect(out).toMatch(/\| podman login --username AWS --password-stdin/);
-      expect(out).not.toMatch(/buildx|--load|docker/);
+      // The instance's own clean-up (SSM Run Command) speaks to its docker: not a command of this host.
+      expect(out.replace(/^DRY-RUN: \S+ ssm send-command .*$/gm, '')).not.toMatch(/buildx|--load|docker/);
       expect(out).not.toContain('stub must not run');
     } finally {
       rmSync(podmanStubs, { recursive: true, force: true });
@@ -144,9 +145,9 @@ describe('2026-11-30 infra/bin/deploy --dry-run, the disk of the instance', () =
     expect(free).toBe(steps.findIndex((step) => step.startsWith('migrate')) - 1);
     expect(out).toMatch(/^DRY-RUN: \S+\/infra\/bin\/aws ssm send-command --instance-ids i-0123456789abcdef0 --document-name AWS-RunShellScript /m);
     // Only images of this product, and never one a running container uses.
-    // The dry run prints the command shell-quoted.
-    expect(out).toMatch(/docker\\ ps\\ -q/);
-    expect(out).toMatch(/grep\\ \S*\/fasor\//);
+    // The dry run prints the command shell-quoted: bash 3.2 escapes the spaces, bash 5 writes $'...'.
+    expect(out).toMatch(/docker\\? ps\\? -q/);
+    expect(out).toMatch(/grep\\? \S*\/fasor\//);
     expect(out).not.toMatch(/docker (system|image) prune/);
   });
 
