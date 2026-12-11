@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 09-21-2026 18:00
-last_updated: 11-30-2026 18:00
+last_updated: 12-11-2026 18:00
 project: fasor
 project_key: NOKEY
 tracking_system: file-system
@@ -404,6 +404,26 @@ development_status:
   epic-33: done  # 2026-11-30: deployed as 6968b8da (PR #417, smoke 9 of 9, tag v0.18.0, contract 62 unchanged) | was in-progress: 2026-11-30: 33.1 in build (batch e33a) | was backlog: 2026-11-30: written on Matheus's request (the version on Conta, Login and in the HTML; the number follows SemVer)
   33-1-the-version-on-conta-on-login-and-in-the-html-from-a-number-that-follows-semver: done  # 2026-11-30: deployed as 6968b8da (PR #417, smoke 9 of 9, tag v0.18.0, contract 62 unchanged) | was in-progress: 2026-11-30: batch e33a | was backlog: 2026-11-30: written (Sally's mocks, John's story); DoR: chore/deploy-prunes-old-images merged first
   epic-33-retrospective: optional
+  epic-34: backlog  # 2026-12-11: written on Matheus's decisions of the same day (Bruno's review of production of 2026-12-07; sprint-change-proposal-2026-12-11.md); waits for Matheus's approval of the planning PR
+  34-1-the-epic-34-frames-in-the-mocks: backlog  # 2026-12-11: written, not built
+  34-2-issuing-is-refused-without-the-crea-number-the-contractors-cnpj-a-numeric-art-and-a-concluded-or-nao-ensaiado-ficha: backlog  # 2026-12-11: written, not built
+  34-3-the-dates-are-checked-the-end-is-not-before-the-start-and-the-year-is-plausible: backlog  # 2026-12-11: written, not built
+  34-4-a-reading-typed-with-a-thousands-dot-is-confirmed-in-words-and-a-reading-above-the-instruments-limit-is-offered-as-limite: backlog  # 2026-12-11: written, not built
+  34-5-the-rascunho-encontrado-offer-says-where-the-draft-belongs-and-sits-where-it-covers-nothing: backlog  # 2026-12-11: written, not built
+  34-6-a-plate-value-that-cannot-be-right-is-remarked-where-it-is-typed: backlog  # 2026-12-11: written, not built
+  34-7-a-client-and-an-obra-are-written-only-when-the-relatorio-is-created-and-a-template-with-no-blocks-cannot-start-one: backlog  # 2026-12-11: written, not built
+  34-8-the-nc-phrase-registry-learns-only-a-phrase-the-user-confirmed: backlog  # 2026-12-11: written, not built
+  34-9-three-screen-faults-the-tap-combobox-the-novo-relatorio-list-over-cancelar-and-the-page-of-criteria: backlog  # 2026-12-11: written, not built
+  34-10-instruments-say-certificado-when-they-are-not-rbc-voltage-classes-sort-by-number-and-a-device-that-has-not-synced-is-flagged: backlog  # 2026-12-11: written, not built
+  34-11-seed-v20-opens-and-the-v19-layout-is-locked: backlog  # 2026-12-11: written, not built
+  34-12-criteria-carry-their-true-source-and-rule-contact-cables-winding-the-ground-grid-thermography-and-the-ratio: backlog  # 2026-12-11: written, not built
+  34-13-the-lists-on-the-plates-and-the-checklist-words-follow-the-standards: backlog  # 2026-12-11: written, not built
+  34-14-the-tc-has-a-plate-of-its-own-and-an-insulation-row-for-its-secondary: backlog  # 2026-12-11: written, not built
+  34-15-the-disjuntor-the-seccionadora-and-the-cables-what-does-not-apply-is-not-asked-and-the-test-voltage-is-required: backlog  # 2026-12-11: written, not built
+  34-16-the-fixed-texts-follow-what-was-done-section-10-sections-2-and-6-the-grounding-paragraph-and-the-empty-section-notes: backlog  # 2026-12-11: written, not built
+  34-17-the-insulation-test-prints-a-result-on-each-row: backlog  # 2026-12-11: written, not built
+  34-18-the-suggested-conclusion-follows-the-checklist-and-the-corrected-value-and-a-reading-out-of-its-criterion-without-a-point-is-shown-before-issuing: backlog  # 2026-12-11: written, not built
+  epic-34-retrospective: optional
 
   # Deferred or dropped stories (not tracked as keys). No script status means "deferred" or "dropped", so these two are
   # comments, not keys: with a backlog key, sprint_plan.py status recommends them as the next story. The deferred stories

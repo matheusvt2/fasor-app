@@ -1375,6 +1375,651 @@ A higher step sets the lower numbers to 0. The number never carries a `v` (only 
 
 *(2026-11-30, built as batch e33a on branch `e33a-visible-version`, first version 0.18.0, no contract, seed or migration. Review fix kept in the rules: a red or skipped smoke prints the tag commands too, because a number that reached production untagged and was rolled back would be forgotten. Gate narrowed on Matheus's word of 2026-11-30: the e2e full run stopped part-way and the matrix did not run; the record is in the spec, `implementation-artifacts/epic-33/`. The line's wording is listed here for Bruno.)*
 
+## Epic 34: Bruno's review of production, 2026-12-07: nothing issues without its legal data, the values are checked where they are typed, the norm points are corrected and the document says what was done (seed v20; Bruno and Matheus, 2026-12-11)
+
+*(Planned on 2026-12-11 in `_bmad-output/planning-artifacts/sprint-change-proposals/sprint-change-proposal-2026-12-11.md`, with John (`bmad-agent-pm`). Bruno reviewed production v0.18.0 (seed v19) on 2026-12-07 with a relatório of test made from scratch, and Matheus decided the scope on 2026-12-11. The sources are gitignored and cited by item: `docs/context/epic-34/revisao-bruno-2026-12-07.md` (B, U, N, E items, the registry data, the document bullets "D1 to D9" in the order of its section "Documento gerado", the usability bullets "M1 to M6" in the order of "Melhorias de usabilidade"), `levantamento-b-docx-2026-12-11.md` and `levantamento-e-n-m-2026-12-11.md`. Not built.)*
+
+**Goal:** a relatório cannot be issued without the data the law and the client need; a value that cannot be right is caught where it is typed; the criteria Bruno found wrong carry the right source and value on every new relatório; and the document prints only what was done.
+
+**What exists today:** the app issues after one confirmation, with a CREA of "A informar", no contractor CNPJ, a non-numeric ART and 11 of 15 fichas empty (only `conclusion_stale`, `utility_name_missing` and a pending audio block today). Dates, plate voltages and readings with a thousands dot go through unchecked. Several criteria and lists differ from the norms Bruno quotes. Bruno's engine checks were all right: temperature and winding corrections, the ratio, the NETA tables 100.1 and 100.5 matched the norm.
+
+**Decisions of Matheus, 2026-12-11** (the full list is in the proposal, section "Matheus's decisions"):
+1. Scope: B1 to B7, E1 to E15, the document bullets D1 to D9, the usability bullets M1 to M6 and N1 to N7, N9 to N11. Out, to the proposal being written in parallel (the universalization): U1 to U11 and N8.
+2. B1 blocks issuing. **This reverses decision 3 of Epic 27 ("the improbable never blocks") for four things only:** the CREA number, the contractor's CNPJ, the ART number and an empty ficha. Everything else in Story 27.2 stands.
+3. Where a norm point contradicts Bruno's own earlier answer (N2 against P01, N4 against P11, N5 against P14, N6 against P08, N11 against his answer 3 of 2026-11-22, M3 against his base, N10 against the 2026-10-08 list), the December review wins. It goes in seed v20; every relatório on v19 or older keeps its rules and prints unchanged.
+4. Production data (duplicated clients, clients that are obras, missing CNPJ, instrument spellings, the profile's name and CREA, the relatórios with no fichas or 13300 kV) is fixed by hand, not by a story.
+5. B7: before anything ships, Bruno recovers the three unsaved deadlines with the no-loss recipe (a manual task, not a story).
+6. D4 (section 11 empty with three instruments ticked) is not reproducible from the code. It is an investigation item, not a story.
+
+**Standing rules for every story of this epic** (they bind the Definition of Ready and of Done below):
+- *The layout is protected.* Print changes only the asked delta. Photo grouping, order, numbering, sizes and the table structure stay. Any golden diff beyond the delta is justified in the PR or reverted. Seeds v1 to v19 print unchanged (their goldens and the v19 layout lock stay green).
+- *Seed gate.* What changes a verdict, a seeded text or a printed page applies to seed v20 only (Story 34.11 opens it). Screen and write rules apply to every seed.
+- *Doubts.* On any product doubt the story's author looks first at how the competitors solve it (`docs/concorrentes/`, cited by path; nothing of third parties is copied). On 2026-12-11 that folder holds nothing on issue validation, drafts or plate ranges, so each doubt below is an open item for Matheus or Bruno, never a guess.
+- *Public repository.* No client name, site, person, CNPJ, serial or city from the review enters a tracked file. Say "the test relatório of 2026-12-07" or "a client with two registry rows".
+- *Nothing ships untested.* Each story with a front end has Playwright specs that walk the whole feature as a human would (tablet 768 px and phone 390 px for a dialog or a bar), and the touched specs run on the matrix projects when the story changes the op fold, the commit path or a live query on the ficha.
+- *Left to the universalization proposal.* Each story that touches an item shared with U1 to U11 does the minimal fix and says in one line what is left to it.
+
+**Waves and batches** (one batch and one pull request per wave lane; the contract is main's plus one at each merge, from 63):
+
+| Wave | Batch | Stories | Contract | Seed v20 |
+| --- | --- | --- | --- | --- |
+| 0 | coordinator, `bmad-ux` | 34.1 | none | no |
+| 1 | e34a (rules lane) | 34.2, 34.4, 34.6 | yes (63 or later) | no |
+| 1 | e34b (screen lane, beside e34a) | 34.3, 34.5, 34.7, 34.8, 34.9, 34.10 | yes, for the dates guard of 34.3 | no |
+| 2 | e34c | 34.11, 34.12, 34.13, 34.15 | yes | opens |
+| 3 | e34d | 34.14 | yes | yes |
+| 3 | e34e (print, after e34c merges) | 34.16, 34.17, 34.18 | yes | yes |
+
+Wave 1 is deployed alone (data safety, no seed). Waves 2 and 3 go in one deploy, where seed v20 freezes. Each deploy is on Matheus's word. The manual tasks MT-1 (Bruno's three deadlines) before the wave 1 deploy, and MT-2 to MT-4 (the registry data) before Bruno repeats his review, are in the proposal.
+
+### Story 34.1: The Epic 34 frames in the mocks
+
+**Dev model:** opus · **Effort:** medium · mocks and two dated amendments to `EXPERIENCE.md` and `DESIGN.md`; no code
+
+As Matheus,
+I want to see each new control before it is built,
+So that the screens match the mocks (DoR 4) and the wave does not wait for a design decision.
+
+**Items:** none (it serves 34.2, 34.4, 34.5, 34.6 and 34.10).
+
+**Definition of Ready:** wave 0, before any other story of the epic. Matheus approves each frame in the browser at 390, 768 and 1280 px, light and dark.
+
+**Acceptance Criteria:**
+
+**Given** `mockups/prototype/screens/` and `MOCK-GUIDE.md`
+**When** Story 34.1 is done
+**Then** five frames exist with the mock's class names and `tokens.css` and `components.css` untouched: (a) the Export dialog with the new blocking rows and the way out of each (open the Dados do relatório, open the ficha, mark "Não ensaiado"); (b) the reading field's confirmation of an ambiguous dot, with the value in words, and the "Gravar como > limite" action; (c) the list of drafts held on this device, with the owner of each, "Ir para", "Recuperar" and "Descartar", and the toast that no longer covers the bars; (d) the amber remark of a plate value out of its usual range, with "Você quis dizer 13,3 kV?"; (e) the badge of a device with no sync for X days
+
+**Given** `EXPERIENCE.md` and `DESIGN.md`
+**When** the frames are approved
+**Then** each gets one dated amendment line (strike-through rule), and `MOCK-GUIDE.md` lists the five frames
+
+**Definition of Done:** the frames approved by Matheus in the browser; the amendments merged; no code change. The Dev lines of 34.2, 34.4, 34.5, 34.6 and 34.10 name the frames they build from.
+
+### Story 34.2: Issuing is refused without the CREA number, the contractor's CNPJ, a numeric ART and a concluded or "Não ensaiado" ficha
+
+**Dev model:** opus · **Effort:** high · kernel (new blocking rows and words), api (the same rule through `preIssue`), web (the Export dialog's blocked reason and the way out); one batch; contract bump
+
+As the responsável técnico,
+I want the app to refuse to issue a relatório that carries a placeholder or an empty ficha,
+So that no document leaves with data that is legally or technically missing.
+
+**Items:** B1, D2, D3 (the code half: the profile's data is MT-2). **Left to the universalization proposal:** U7 (title and council of the profile required to issue).
+
+**Definition of Ready:** Matheus's decision 2 of 2026-12-11 (above). The frame 34.1 (a). `source-deltas.md` has the planned row for the reversal of Epic 27's decision 3 (Story 34.2 adds it). Open items that do not block the build, with their default: the format of a CREA number (default: it must hold at least one digit, so "A informar" and "---" are missing, and letters and a state prefix are allowed), whether a blank ART also blocks (default: as today, a pending row, and only a non-numeric one blocks), and whether the contractor with no CNPJ may be a private person (default: blocks; Bruno decides).
+
+**Acceptance Criteria:**
+
+**Given** a relatório whose responsável has no CREA number, or one with no digit ("A informar", "---")
+**When** `preIssue` runs
+**Then** it has a row of severity `blocking` and a new kind, the Export dialog's generate button is disabled with its reason, and the server answers `409 pre_issue_blocked` for the same snapshot (the rule is the kernel's, read by both)
+
+**Given** a relatório whose contratante has no CNPJ
+**When** `preIssue` runs
+**Then** the row that is `info` today ("CNPJ do contratante em branco") becomes `blocking`, and the cover is never printed with "-" in that place by a new issue
+
+**Given** an ART/TRT number that is not numeric (digits with the separators the councils use)
+**When** `preIssue` runs
+**Then** `art_trt_not_numeric` is `blocking`; a blank ART stays as it is today; the amber remark under the field stays
+
+**Given** a ficha in the state `vazia` (nothing typed, not marked "Não ensaiado")
+**When** `preIssue` runs
+**Then** each empty ficha gives a blocking row that names it, and the confirmation of the Export dialog about empty fichas is gone (the question is replaced by the block); a ficha marked "Não ensaiado" with its reason, and a concluded one, do not block
+
+**Given** a blocking row
+**When** the Export dialog or the Sumário shows it
+**Then** it offers the way out the frame 34.1 (a) draws (open the Dados do relatório, open the ficha, "Não ensaiado") and states the reason in plain words, with the words from the kernel (AD-1)
+
+**Given** an older client that does not know the new kinds
+**When** it pushes or generates
+**Then** the contract bump refuses it with 426, and a stale `serverBlockedRows` shows the generic line (the precedent of Stories 25.7, 28.4 and 31.6)
+
+**Given** a revision already issued
+**When** a new revision of the same relatório is made
+**Then** the new rows apply to the new revision only; nothing already issued changes and no print byte changes
+
+**Definition of Done:** kernel tests per kind (red first), the api test of `409 pre_issue_blocked` for each, E2E "34.2-E2E-001" (the dialog blocks, each way out leads to the place and clears the row, then it issues), "-002" (tablet and phone), axe clean; the dev and e2e fixtures that issue with empty fichas or a placeholder are updated, listed in the PR; `source-deltas.md` row and the dated notes on decision 3 of Epic 27 (see the proposal, section 4.2); `architecture/sync.md` line in the KB.
+
+### Story 34.3: The dates are checked: the end is not before the start and the year is plausible
+
+**Dev model:** opus · **Effort:** medium · kernel (one refusal beside `plate-date.ts` and `project.ts`), web (Etapa 1 and the new relatório dialog), api (the push guard); contract bump
+
+As a technician,
+I want a date that cannot be right to be refused where I type it,
+So that a cover never prints "07/12/2026-01/12/0007".
+
+**Items:** B2.
+
+**Definition of Ready:** the pattern of Story 27.2 (the impossible is refused where it is typed). Default for the open item: the lower bound 2020 and the upper bound the current year plus 1 are a refusal, not a remark (Bruno's numbers); an equal start and end is allowed. The second dialog of Story 34.7 uses the same function, so 34.3 comes after it in the same batch or the function is shared first.
+
+**Acceptance Criteria:**
+
+**Given** the Etapa 1 "Dados do relatório" with a service start and end
+**When** the user sets an end before the start, or a year before 2020 or after the current year plus 1
+**Then** the field is marked invalid with the kernel's text, the value is not written, and nothing is saved
+
+**Given** the "Novo relatório" dialog
+**When** the same values are typed
+**Then** "Criar" stays disabled with the same text (the dialog already refuses an end before the start; the year range is added)
+
+**Given** a push that carries a service date outside the rule
+**When** the server applies it
+**Then** it answers `op_value_invalid` (as Story 27.2 does for humidity); a stored value is never judged again, and a queued refused op lands in the rejected list
+
+**Given** a relatório whose stored dates already break the rule (the 0007 case)
+**When** `preIssue` runs
+**Then** it has a `pending` row that names the date (a block is not asked; see the proposal's open items)
+
+**Given** a start equal to the end
+**When** it is typed
+**Then** it is accepted
+
+**Definition of Done:** kernel tests (the year bounds on 2019, 2020, the current year plus 1 and plus 2, the equal and the inverted pair); push-route test; E2E "34.3-E2E-001" (both screens refuse, then accept a valid pair); the contract bump in the batch's number; nothing in the print changes.
+
+### Story 34.4: A reading typed with a thousands dot is confirmed in words, and a reading above the instrument's limit is offered as "> limite"
+
+**Dev model:** opus · **Effort:** high · kernel (a pure helper beside `parseDecimalPtBr`, the spelled-out text, `overRangeSuggestion` beside `over-range.ts`), web (the reading field); no contract, no seed
+
+As a technician,
+I want the app to ask before it reads "1.090" as a thousand and ninety,
+So that 1,09 GΩ never becomes 1.090 GΩ unseen.
+
+**Items:** B3, M5. **Related and untouched:** Story 22.10 already stores "OL" and "> limite" as `over_range`.
+
+**Definition of Ready:** frame 34.1 (b). The parse rule stays as the header comment of `parse/pt-br-number.ts` states it (a dot followed by three digits and no comma is a thousands separator). Open item for Bruno, with a default: the threshold. Default: the confirmation asks only for insulation-family units (kΩ, MΩ, GΩ, TΩ) when the typed text has a dot with exactly three digits and no comma and the interpreted value is above 1.000 of its unit or above the picked instrument's range; any other "x.xxx" is read as today without a question.
+
+**Acceptance Criteria:**
+
+**Given** a reading field of an insulation test
+**When** the user types "1.090" in GΩ
+**Then** the kernel marks the text ambiguous, the field shows "1.090 GΩ, mil e noventa gigaohms (1,09 TΩ). Confirmar?" (the words come from the kernel) with two actions, "Confirmar" and "Corrigir", and nothing is judged until one is chosen
+
+**Given** the same field
+**When** the user types "1,090" or "1.09" or "147G"
+**Then** no question is asked and the value is read as it is today
+
+**Given** a typed number at or above the top of the picked instrument's range
+**When** the instrument's range is known (`instrumentRangeFor`)
+**Then** the field offers "Gravar como > ⟨limite⟩" under it; choosing it stores the existing `over_range` value; a number strictly above the limit is offered, never refused
+
+**Given** a stored reading, a seeded reading or an imported one
+**When** the sheet is opened
+**Then** nothing is asked again (stored values are never re-judged)
+
+**Given** the tablet at 768 px and the phone at 390 px
+**When** the question shows
+**Then** it does not cover the field's own bar or the sticky bar
+
+**Definition of Done:** kernel tests for the helper (a table of typed texts and units), E2E "34.4-E2E-001" (confirm, correct, no question for the safe forms, the over-range action), "-002" (tablet and phone); `copy/pt-br.ts` strings marked `// authored:` and listed for Bruno; axe clean.
+
+### Story 34.5: The "Rascunho encontrado" offer says where the draft belongs, and sits where it covers nothing
+
+**Dev model:** sonnet · **Effort:** high · web (`state/drafts.tsx`, copy, `app.css`) with the derived words in the kernel; no contract, no seed
+
+As a user,
+I want to know which relatório a held draft is from and be taken to it,
+So that I recover it and the offer does not follow me on every screen.
+
+**Items:** B7, M1. **Done before this story, by hand:** MT-1 (Bruno recovers his three deadlines first).
+
+**Definition of Ready:** frame 34.1 (c). MT-1 done and confirmed by Matheus, because this story changes how drafts show. Open decision for Matheus (default: no change): whether "Fechar" drops a launch draft once a visible list exists (`deferred-work.md`, § fix batch e25x, the two rows on "Fechar").
+
+**Acceptance Criteria:**
+
+**Given** one or more drafts held on the device
+**When** the user is on a screen that cannot apply them
+**Then** no toast shows; a count shows in Sync status and on Conta ("Rascunhos neste aparelho"), where each row names its owner (relatório and point, from the row's `relatorio_id`) in a kernel-composed line, and offers "Ir para" (navigates to the owning surface), "Recuperar" and "Descartar"
+
+**Given** the user opens the relatório that owns a draft
+**When** the surface is mounted
+**Then** the offer shows there, names the relatório, and "Recuperar" writes through the editor's own path (the behaviour of `usePointDraftRecovery` stays)
+
+**Given** the offer or the toast
+**When** it shows on a phone or a tablet
+**Then** it does not cover a button of the screen or the sticky bar, and it does not come back after "Descartar" or "Recuperar"
+
+**Given** "Descartar"
+**When** the user confirms
+**Then** the draft row is deleted after a confirmation that names it (a draft is never deleted by "Fechar")
+
+**Given** a draft whose relatório is not on this device
+**When** the list shows it
+**Then** it says so and offers "Descartar" only
+
+**Definition of Done:** unit tests for the owner line; E2E "34.5-E2E-001" (two relatórios, a draft in one, the list, "Ir para", "Recuperar", "Descartar"), "-002" (no toast on an unrelated screen), "-003" (tablet and phone, nothing covered); the real-device check of Bruno's tablet is listed in the PR.
+
+### Story 34.6: A plate value that cannot be right is remarked where it is typed
+
+**Dev model:** opus · **Effort:** medium · kernel (a table of usual ranges by plate field and unit, the remark text, a pre-issue row), web (the amber remark beside the field); no contract, no seed
+
+As a technician,
+I want "13300 kV" to be questioned when I type it,
+So that a Table 100.1 row is never chosen from a wrong power of ten.
+
+**Items:** E1. **Manual:** the test relatório with a transformer at 13300 kV is corrected by hand (MT-2).
+
+**Definition of Ready:** frame 34.1 (d). The pattern is Story 27.2 (`checks/value-remarks.ts`, `temperatureRemarkText`). Open decision for Matheus, with a default: a remark and never a refusal (default); a hard ceiling is a later change.
+
+**Acceptance Criteria:**
+
+**Given** a plate field of voltage in kV on a transformer, a TP, a TC, a disjuntor, a seccionadora or a para-raios
+**When** the value is outside the usual range of the field (medium voltage: 1 to 69 kV; the field's own range for V of the secondary)
+**Then** an amber remark shows under the field, with the kernel's text and, when the value divided by a power of ten falls in the range, "Você quis dizer 13,3 kV?"
+
+**Given** such a remark
+**When** the user keeps the value
+**Then** it is saved as typed and one row of "Antes de emitir" (`pending`) names the field and the ficha; it never blocks
+
+**Given** a value inside the range
+**When** it is typed
+**Then** nothing shows
+
+**Given** a stored value outside the range (an older relatório)
+**When** the ficha opens
+**Then** the remark and the row show, and the value is not changed
+
+**Definition of Done:** kernel tests for the table (each field, each side of each bound), E2E "34.6-E2E-001" (the remark, the suggestion, the pre-issue row), "-002" (tablet); axe clean; the table of ranges is in the kernel, with the field keys, never in `apps/web`.
+
+### Story 34.7: A client and an obra are written only when the relatório is created, and a template with no blocks cannot start one
+
+**Dev model:** sonnet · **Effort:** high · web (the two dialogs and one `commitBatch`), kernel (`pickableTemplates`, `newRelatorioReason`); no contract, no seed
+
+As the office,
+I want cancelling "Novo relatório" to leave nothing in the registry,
+So that the clients stop duplicating and the obras stop appearing as clients.
+
+**Items:** E2, E3. **Manual:** the duplicated clients, the two templates with no blocks (MT-2, MT-3). **Optional, in this story:** a warning on a second client with the same CNPJ.
+
+**Definition of Ready:** the mechanism is on main as the survey says: the rows are written when the user presses "Criar “texto”" (`new-project-dialog.tsx`), not on typing. Open decision for Matheus, with a default: keep the two dialogs and carry the pending client and obra to the second one (default), or merge them into one (changes the F-28 flow). Also open: a template with no blocks is hidden from the picker (default) or shown disabled with its reason.
+
+**Acceptance Criteria:**
+
+**Given** the "Novo relatório" flow with a client or an obra typed and offered as "Criar ..."
+**When** the user cancels at either dialog
+**Then** no `registry/client` or `project` row was written and nothing reaches the server
+
+**Given** the user confirms "Criar relatório"
+**When** the batch is committed
+**Then** the client, the obra and the relatório are written in one `commitBatch`, offline-safe, and an existing client is not created twice (the dedupe by normalised name stays)
+
+**Given** a second client typed with a CNPJ that another client already holds
+**When** the user fills the CNPJ
+**Then** a remark names the existing client and offers to use it
+
+**Given** a template with no blocks (`templateBlockTotal` is 0)
+**When** the template picker opens
+**Then** it is not offered (or is disabled with "Template sem blocos"), `newRelatorioReason` also refuses it, and the Modelos list marks it "vazio"; "Novo template" still starts an empty one in the composer
+
+**Definition of Done:** kernel tests for the two refusals; E2E "34.7-E2E-001" (cancel at each dialog: the registry is unchanged; confirm: all three rows), "-002" (the empty template), "-003" (offline), tablet and phone; the PR states the choice of the two open items.
+
+### Story 34.8: The NC phrase registry learns only a phrase the user confirmed
+
+**Dev model:** opus · **Effort:** high · kernel (`learnedOptionCandidates`), api (`learnPushedOptions` input); no contract expected, no seed
+
+As the office,
+I want "Cordoal", "do" and "teste" never to become phrases,
+So that the NC list stays a list of sentences.
+
+**Items:** E4. **Manual:** E5 and the cleaning of about 25 junk rows are done after this story, in Cadastros, Frases de NC (MT-2). The ledger row it closes: `deferred-work.md` § Story 14.12 ("A partial text may be learned").
+
+**Definition of Ready:** the cause is known (the 500 ms commit, then the next push learns every remaining piece). Open decision for Matheus and Bruno, with a default: "confirmed" means the ficha is concluded or the checklist item's result was set after the text; a phrase has at least 12 characters.
+
+**Acceptance Criteria:**
+
+**Given** an observation typed on an NC item of a ficha not concluded
+**When** a push lands mid-sentence
+**Then** no `registry/nc_phrase` row is created
+
+**Given** the ficha is concluded (or the item's result was set after the text, by the chosen rule)
+**When** the next push lands
+**Then** the whole text becomes one phrase, once, cut at the phrases already offered as today, and a piece shorter than the minimum is not learned
+
+**Given** a removed phrase and the same text typed again
+**When** the rule above holds
+**Then** the existing rule of `known` for removed rows still applies
+
+**Given** the existing rows
+**When** the story is deployed
+**Then** none is changed or deleted (the cleaning is by hand)
+
+**Definition of Done:** kernel and api tests (the sequence of pushes that produced "Cordoal", "do", "dos cabo" no longer produces rows), E2E "34.8-E2E-001" (type, push, conclude, one phrase), the ledger row closed with a dated line.
+
+### Story 34.9: Three screen faults: the TAP combobox, the "Novo relatório" list over Cancelar and the page of criteria
+
+**Dev model:** opus · **Effort:** medium · web (the shared `Combobox`, the dialog), kernel (the derived text of the criteria page); no contract, no seed (the page reads the latest seed)
+
+As a technician and as the office,
+I want a field that shows its placeholder, a dialog that does not cancel on a stray tap, and a page of criteria that tells the truth,
+So that none of them gets in the way or misleads.
+
+**Items:** E7, M2, E14.
+
+**Definition of Ready:** the survey's causes: `tap-atual-field.tsx` selects the clear option, so "Selecione" is the text; the obra list portals over `.dialog-actions` and an outside press is the dialog's own. Frame 34.1 draws no new control here; the page of criteria follows `DESIGN.md`.
+
+**Acceptance Criteria:**
+
+**Given** the "TAP atual" combobox with nothing stored
+**When** the ficha opens
+**Then** the input is empty with a real placeholder ("Selecione"), typing "13" shows "13" and the list opens and filters; the option that clears the value is in the list and is not the selected key while empty
+
+**Given** the "Novo relatório" dialog with the obra list open
+**When** the user taps outside the list
+**Then** the first tap only closes the list; a tap on the scrim closes the dialog; the list never covers "Cancelar" and "Continuar" (placement and maximum height), on 390, 768 and 1280 px
+
+**Given** the page "Critérios de aceitação"
+**When** it shows the isolation criterion
+**Then** it no longer says "vale sempre" for a type judged by bands (the Quadro elétrico), its "usado por" sentence matches the latest seed, and an NBR 5410 table (nominal voltage, test voltage, minimum MΩ) is listed next to the NETA tables, from the seed's bands (numbers stay in the seed, NFR-14)
+
+**Definition of Done:** component tests for the combobox, kernel tests for the criteria view, E2E "34.9-E2E-001" (TAP typed and chosen), "-002" (the dialog on the three widths, a stray tap), "-003" (the page), axe clean; the page's sentence changes only for the latest seed.
+
+### Story 34.10: Instruments say Certificado when they are not RBC, voltage classes sort by number, and a device that has not synced is flagged
+
+**Dev model:** opus · **Effort:** medium · kernel (the certificate word, the numeric order, the stale-device rule), web (renders them), print (one word, additive); no seed, contract if the header flag needs it
+
+As the office,
+I want the instrument's certificate to be named for what it is,
+So that a non-RBC instrument never reads "RBC 37432/26".
+
+**Items:** E6, N7 (the order only), M6. **Manual:** MEG-1kV's flag and number, the spellings and the voltage classes (MT-2).
+
+**Definition of Ready:** frame 34.1 (e) for the badge. Open items with defaults: a stored header with no flag keeps "RBC" as today (default); when one instrument is RBC and another is not, the print column title is "CERTIFICADO" and each cell says "RBC ⟨n⟩" or "⟨n⟩"; the threshold of M6 is 7 days, office only (Matheus and Bruno decide).
+
+**Acceptance Criteria:**
+
+**Given** an instrument with `rbc_accredited` false and a certificate number
+**When** the Cadastros row, the setup picker and a ficha's header show it
+**Then** they read "Certificado ⟨n⟩" and never "RBC ⟨n⟩"; the word comes from one kernel function
+
+**Given** a ficha's stored instrument header
+**When** the instrument was picked after this story
+**Then** the header carries the flag (an additive key of the structured value); a header with no flag prints "RBC" as before
+
+**Given** a new revision
+**When** it is printed
+**Then** only the label word of the instrument line and column changes where the flag is stored; layout, widths and order are unchanged (the asked delta)
+
+**Given** the voltage classes registry
+**When** it is listed in Cadastros or in the ficha's picker
+**Then** it is ordered by number (2,5 before 13,8), manufacturers keep their order; the contents are not changed
+
+**Given** a device whose last push is older than the threshold
+**When** the Export dialog or Sync status shows the last sends
+**Then** a badge names the device or user and the days; none shows for a recent push
+
+**Definition of Done:** kernel tests (the word, the sort, the stale rule with dates), E2E "34.10-E2E-001" (the instrument texts), "-002" (the order), "-003" (the badge), the print test of the one word, goldens of v1 to v19 unchanged.
+
+### Story 34.11: Seed v20 opens and the v19 layout is locked
+
+**Dev model:** opus · **Effort:** high · seed (a new frozen version derived from v19, `V19_HASH` pinned as shipped), the golden lock of v19 added to the layout-lock; contract bump
+
+As the builder,
+I want one version to carry every rule and text that changes,
+So that every relatório already in the field keeps its rules and prints unchanged.
+
+**Items:** none (it serves 34.12 to 34.18).
+
+**Definition of Ready:** wave 2, after the wave 1 deploy. The precedents are Stories 25.5 and 30.3. Seed v19's hash and goldens are pinned.
+
+**Acceptance Criteria:**
+
+**Given** `SEED_VERSION`
+**When** Story 34.11 is merged
+**Then** it is `v20`, derived from v19 with no change of content, and `seed.test.ts` pins the v19 hash as shipped
+
+**Given** the layout-lock
+**When** its tests run
+**Then** the v19 goldens are in the lock beside v5, v11 to v18 and the fixture's golden documents, and every one is byte-identical
+
+**Given** a relatório on v1 to v19
+**When** it is opened, concluded and printed
+**Then** it behaves and prints exactly as before
+
+**Given** a new relatório
+**When** it is created
+**Then** it carries seed v20 and the contract bump refuses the older clients
+
+**Definition of Done:** the seed and lock tests, the contract number in the batch, `architecture/seed-versions.md` and `kernel-and-seed.md` in the KB, the plate-extraction prompt and its paid eval are left to 34.13 and 34.14 (run on Matheus's AWS login before the last deploy).
+
+### Story 34.12: Criteria carry their true source and rule: contact, cables, winding, the ground grid, thermography and the ratio
+
+**Dev model:** opus · **Effort:** max · seed v20 (criteria, sources, one optional plate field), kernel (the status word, a mean-based deviation, a second limit on the grid), print (the criterion text where it prints); contract bump with the batch
+
+As the responsável técnico,
+I want each criterion to say what it is and where it comes from,
+So that an internal value is never taken for a norm.
+
+**Items:** N1, N2, N3 (the page sentence only), N5, N6, N9, E15, D8. **Left to the universalization proposal:** U1 (the internal criterion per company), U10 (editions) and U8 (the concessionária registry). **Against Bruno's earlier answers** (the December review wins): N2 against P01, N5 against P14, N6 against P08.
+
+**Definition of Ready:** Story 34.11 merged. The wording of each source and each label is authored and listed for Bruno before the build. Defaults for the open items: the criterion status word ("padrão Fasor") is printed as a note after the criterion text, not as a second row; the cables use Table 100.1 by the class U0/U on the plate and, when the class is empty, 400 MΩ labelled "padrão Fasor"; the winding history is 1 % for oil and dry; the phase deviation is over the mean for the winding test only, and the HH fuses keep their rule; the utility's limit is an optional plate field "VALOR EXIGIDO PELA CONCESSIONÁRIA" and the stricter of the two wins; the method "ALICATE TERRÔMETRO" stays with a notice that it does not suffice alone.
+
+**Acceptance Criteria:**
+
+**Given** the seeded criteria of the contact resistance (250 µΩ) and the fallback of 400 MΩ
+**When** a v20 relatório shows or prints them
+**Then** the criterion text is labelled "padrão Fasor" (the kernel reads the criterion's status, which nothing reads today), the source "aceitável na ficha" is gone for v20, and the rule of 50 % between poles shows in "Critérios usados" and in the document's criterion text beside the absolute value
+
+**Given** a cable test on v20 with a class U0/U on the plate
+**When** the reading is judged
+**Then** Table 100.1 by that class applies, the Critérios page lists the cables under it, and with no class the 400 MΩ fallback applies with its label
+
+**Given** the winding test on v20
+**When** a deviation over the mean and a history are judged
+**Then** the history is 1 %, the phase deviation is computed over the mean (a per-criterion key in the strict schema, so the fuses keep theirs), the helpers say "sobre a média", and the sources cite the IEEE C57.152 item
+
+**Given** a ground-grid test on v20 with the optional utility value filled
+**When** it is judged
+**Then** the stricter of the project value (or 5 Ω) and the utility value is the limit, and the source reads "NETA MTS 7.13; IEEE 142" with no NBR 15751; with the method ALICATE TERRÔMETRO a notice shows
+
+**Given** the thermography on v20
+**When** the first band is split
+**Then** 0 to 1 °C is "normal" and 1 to 3 °C is "possível deficiência", both within; the within label is shown where the criterion prints, and the FO.SERV-02 rule of "worst of corrected ΔT and the percentage of the MTA" waits for Bruno's text
+
+**Given** the ratio criterion and the HH fuses criterion on v20
+**When** their source prints in a conclusion, a parecer or the Critérios page
+**Then** the ratio cites NBR 5356 and IEEE C57.12.00 with their editions, and the 15 % between fuses names its origin or reads "critério interno" (Bruno's answer); v19 keeps its text
+
+**Given** a relatório on v1 to v19
+**When** it is judged and printed
+**Then** it uses its own seed's criteria, byte-identical
+
+**Definition of Done:** kernel tests for each rule on both versions (a table of readings per criterion), the v20 goldens for the documents that print a changed criterion (the delta justified in the PR, nothing else moved), E2E "34.12-E2E-001" to "-004" (contact, cable, winding and grid on the ficha, then the Critérios page), the question of Bruno's earlier answers listed in the PR; the plate-reading prompt and eval if a plate field is added (paid, on Matheus's word).
+
+### Story 34.13: The lists on the plates and the checklist words follow the standards: accuracy classes, insulation type, thermal class and the spelling
+
+**Dev model:** opus · **Effort:** high · seed v20 (select lists, aliases, labels), kernel (`accuracy-class.ts` lists and aliases); contract bump with the batch
+
+As a technician,
+I want the plate's options to be the ones the standard has,
+So that I record what the plate says.
+
+**Items:** N4, N11 (the lists; section 6 is Story 34.16), M3, N10, E9. **Against Bruno's earlier answers** (the December review wins): N4 against P11, N11 against his answer 3 of 2026-11-22, M3 against his base, N10 against the 2026-10-08 list.
+
+**Definition of Ready:** Story 34.11 merged. The values are authored and listed for Bruno before the build, with the default: TC classes 0,2 · 0,2S · 0,5 · 0,5S · 1,2 · 3 and the protection classes 5P5 · 5P10 · 5P15 · 5P20 · 5P30 · 10P5 ... with a free factor and the old notation (10B50, 10B100, 10A) as aliases that land on a class; the TP list gains 0,2 and 0,5; one insulation-type list for the transformer, the TP and the TC (A SECO, A ÓLEO, ÓLEO MINERAL, ÓLEO VEGETAL, EPÓXI; the mapping of a stored "EPÓXI" and "A ÓLEO" is Bruno's); thermal class A (105), E (120), B (130), F (155), H (180), C (220); emergency lighting "autonomia mínima de 1 h" (or "conforme projeto / NBR 10898", Bruno's); "VAZAMENTO" on the TC and TP. The keys stay (a key rename is a contract bump and orphans stored answers); stored values still read through aliases.
+
+**Acceptance Criteria:**
+
+**Given** a v20 TC or TP
+**When** the class select opens
+**Then** it offers the standard classes (0,3S and 0,6S are not offered), a protection class takes its own factor and the judged deviation is the class's, and a plate read as "10B100" lands on its class
+
+**Given** a v20 relatório with a TC, a TP and a transformer
+**When** the insulation type is chosen
+**Then** one list serves the three types, the oil rule's `oil_values` and the `na_defaults` follow the value, and the NETA 100.5 column is chosen by it as today
+
+**Given** a v20 transformer
+**When** the thermal class opens
+**Then** A, E, B, F, H and C appear in that order
+
+**Given** the TC and TP checklist and the emergency lighting item on v20
+**When** they show and print
+**Then** the labels read "VAZAMENTO" and the new autonomy text, the keys are unchanged, the NC phrases follow, and the photo captions read the label of the relatório's own seed
+
+**Given** any relatório on v19 or older
+**When** it opens and prints
+**Then** its lists and labels are unchanged
+
+**Definition of Done:** kernel and seed tests (aliases, the stored old values readable), E2E "34.13-E2E-001" to "-003" (the selects of the TC, TP and transformer, the checklist label), the plate-extraction prompt follows the lists and its paid eval is recorded on Matheus's word before the last deploy, `docs/nc-chip-phrases.md` reviewed.
+
+### Story 34.14: The TC has a plate of its own and an insulation row for its secondary
+
+**Dev model:** opus · **Effort:** high · seed v20 (the TC nameplate and one insulation row), kernel (the row's criterion), print (the plate grid, the asked delta); contract bump
+
+As a technician,
+I want the TC's plate to ask for its primary and secondary current, its thermal factor and its burden,
+So that a TC is recorded as a TC.
+
+**Items:** E8. The ledger row it closes: `deferred-work.md` § Story 23.13 ("TC/TP secondaries at 1 kV").
+
+**Definition of Ready:** Story 34.11 merged. Open items for Bruno, with the defaults: the TC plate drops TAP ATUAL, TENSÃO NOMINAL BT, VOL. ÓLEO and LIGAÇÃO SECUNDÁRIA (the transformer's), keeps TIPO DE ISOLAÇÃO (it drives the NETA 100.5 column) and adds CORRENTE PRIMÁRIA, CORRENTE SECUNDÁRIA, FATOR TÉRMICO and CARGA NOMINAL (VA); RELAÇÃO stays one text such as "200/5". The TP has the same shape and is not part of this story.
+
+**Acceptance Criteria:**
+
+**Given** a v20 TC
+**When** its plate shows and prints
+**Then** it carries the fields above in an order that keeps the printed grid even (the plate grid is by order), and the TC no longer shows the four transformer fields
+
+**Given** the TC's insulation test on v20
+**When** the table shows
+**Then** it has the rows FASE R, S, T × MASSA and a row "Secundário × massa" at 1 kV, judged by the NETA 100.5 "up to 600 V" row, with the row's voltage default 1 kV
+
+**Given** a TC on v19 or older
+**When** it opens and prints
+**Then** its plate and table are unchanged
+
+**Definition of Done:** seed and kernel tests, E2E "34.14-E2E-001" (fill the new plate, read the secondary row), the v20 golden of the TC's plate and table (the delta only), the plate-reading prompt and eval if the TC plate is read from a photo.
+
+### Story 34.15: The disjuntor, the seccionadora and the cables: what does not apply is not asked, and the test voltage is required
+
+**Dev model:** opus · **Effort:** high · seed v20 (excused plate field, new table headers, the cable unit, a voltage rule), kernel (the required voltage count, the Quadro default), print (the headers of one table, the asked delta); contract bump
+
+As a technician,
+I want the sheet to ask only what the equipment has,
+So that a seccionadora never needs an extinction medium.
+
+**Items:** E10, E11, E12, M4, B4. **Not reproduced:** the oil sampling that Bruno saw active with the medium set to vacuum or SF6; the code applies it only when the field is empty or "Óleo". The story reproduces it with the relatório's id before a change (open item for Bruno).
+
+**Definition of Ready:** Story 34.11 merged. Open items for Bruno, with defaults: the seccionadora keeps MEIO DE EXTINÇÃO only for the type "SOB CARGA (INTERRUPTORA)" and "SOB CARGA COM FUSÍVEIS"; the contact table has the columns "Polo" and "Valor" (the rows keep their labels); both cables use MΩ; an empty MEIO DE EXTINÇÃO makes the oil sampling "sem valor" (not applicable) instead of applicable; the Quadro's row voltage defaults from the NBR 5410 band of its nominal voltage, and SELV 250 V gets a 0,25 kV option; the "required voltage" of B4 means that a row with a reading and no effective voltage counts as missing in the ficha's progress and stops "Concluir ficha", without a new blocking row at issue.
+
+**Acceptance Criteria:**
+
+**Given** a v20 seccionadora whose type is "SEM CARGA" or "CHAVE DE ATERRAMENTO"
+**When** the plate shows
+**Then** MEIO DE EXTINÇÃO is hidden, never missing, and prints "-" (the printed plate keeps its row); with the type empty or a load type it is shown and required
+
+**Given** a v20 disjuntor or seccionadora
+**When** the contact-resistance table shows and prints
+**Then** its columns are Polo and Valor, the stored values and the rules of the table are unchanged, and the insulation tables keep Linha, Terra and Guard
+
+**Given** a v20 relatório with the cables in and out
+**When** the insulation tables show
+**Then** both use one unit, the criterion is scaled to it, and the instrument's range text is converted
+
+**Given** a v20 Quadro elétrico with a nominal voltage on its plate
+**When** a row is read
+**Then** its test voltage is prefilled from the band of the nominal voltage and shown as "padrão da linha"; the user may change it
+
+**Given** a v20 ficha with a reading in a row whose effective voltage is empty
+**When** the progress shows
+**Then** the row counts as missing and "Concluir ficha" names it; a v19 ficha is unchanged
+
+**Definition of Done:** seed and kernel tests, E2E "34.15-E2E-001" to "-004", the v20 goldens for the contact table and the cables (the delta only), the reproduction note for the oil sampling in the PR.
+
+### Story 34.16: The fixed texts follow what was done: section 10, sections 2 and 6, the grounding paragraph and the empty-section notes
+
+**Dev model:** opus · **Effort:** high · seed v20 (texts, a rule flag), kernel (section 6 by the live blocks, section 10 by results, the notes of sections 7 and 8), print; contract bump
+
+As the client who reads the document,
+I want it to say only what was done,
+So that "Foram realizados os ensaios" never sits beside fichas that were not.
+
+**Items:** B5, B6, D1, D5, D6, N11 (the section 6 text by insulation type). **Left to the universalization proposal:** U4 (the texts per company) and U9 (ABNT citations); this story corrects the Fasor texts only.
+
+**Definition of Ready:** Story 34.11 merged; Story 34.2 deployed (so an empty ficha no longer reaches the print, and the cases of section 10 are the fichas tested and the fichas "Não ensaiado"). The wording is authored and listed for Bruno before the build; nothing prints from a guess. Recommended defaults: the empty sections 7 and 8 are reworded ("Não há registro fotográfico nesta revisão", "Não houve pontos de atenção"), not omitted, because omitting renumbers references in sections 6, 10 and the photo captions. The templates that carry an old own text (the NBR 5419 paragraph the test relatório printed) are fixed by hand in Modelos (MT-3).
+
+**Acceptance Criteria:**
+
+**Given** a v20 relatório with fichas tested and fichas "Não ensaiado"
+**When** section 10 prints
+**Then** its first bullet names what was done (all tested, some not tested with their count, none tested) and the app's internal counts ("15 ainda não concluídas") never print; the Não apto rule of Story 22.6 stays
+
+**Given** a v20 relatório with a Malha de aterramento sheet
+**When** section 2 prints its grounding paragraph
+**Then** it cites the design value, the utility's value and NETA 7.13 / IEEE 142, never NBR 5419 and never NBR 15751 as a source of the value
+
+**Given** a v20 relatório
+**When** section 2 prints
+**Then** it defines winding resistance, IP/DAR and thermography (and oil sampling and the HH fuses where the relatório has them)
+
+**Given** a v20 relatório
+**When** section 6 prints
+**Then** it lists only the equipment present, names the transformer's insulation type from the plate (a seco, a óleo), omits the "Relé de Proteção" paragraph when the relatório has none, and names the tests the app already runs for each
+
+**Given** a v20 relatório with no photos for section 7 or no points for section 8
+**When** the section prints
+**Then** its single line is the reworded note, not "(sem conteúdo nesta revisão)"
+
+**Given** a relatório on v1 to v19 or one whose section text is its own
+**When** it prints
+**Then** the text is unchanged
+
+**Definition of Done:** kernel and layout tests, the v20 goldens (each changed paragraph justified), print-fit tests green, E2E "34.16-E2E-001" (generate and read the document), the wording list for Bruno attached to the PR.
+
+### Story 34.17: The insulation test prints a result on each row
+
+**Dev model:** opus · **Effort:** high · print (one column on one test, behind a v20 flag), kernel (the verdict per row from the reading evaluation); contract bump
+
+As the client who reads the document,
+I want each insulation row to say satisfatório or insatisfatório,
+So that it reads like the ratio and winding tables.
+
+**Items:** D7.
+
+**Definition of Ready:** Story 34.11 merged. Open item for Bruno, with a default: IP/DAR cells have no per-row verdict and print "-". Protected layout: only the asked column changes; Story 22.3's fit rules apply.
+
+**Acceptance Criteria:**
+
+**Given** a v20 insulation test
+**When** it prints
+**Then** it has a RESULTADO column with SATISFATÓRIO, COM RESTRIÇÃO or INSATISFATÓRIO from the reading's verdict, the widths still fit the page, and the order of the other columns is unchanged
+
+**Given** a relatório on v1 to v19
+**When** it prints
+**Then** the table is byte-identical
+
+**Definition of Done:** kernel and print-fit tests, the v20 golden (the column only), E2E "34.17-E2E-001" (generate and read).
+
+### Story 34.18: The suggested conclusion follows the checklist and the corrected value, and a reading out of its criterion without a point is shown before issuing
+
+**Dev model:** opus · **Effort:** high · kernel (`conclusion.ts`, `measurement-evaluation.ts`, a pre-issue row), web (the confirm gate and the row); contract bump with the batch
+
+As the engineer,
+I want a conclusion that cites the value that was judged,
+So that "1,3 Ω" never sits next to a criterion at 75 °C.
+
+**Items:** E13, D9.
+
+**Definition of Ready:** Story 34.11 merged. Open items, with defaults: the confirmation of a conclusion text needs a checklist with at least one item set (default: warned, not refused, until Bruno decides); no automatic point is created and no list of suggestions is restored (the decision of fix batch e24h stands; Matheus may restore it).
+
+**Acceptance Criteria:**
+
+**Given** a v20 ficha with readings and an empty checklist
+**When** the suggested conclusion is composed
+**Then** it does not say "sem itens verificados registrados" as a finished sentence; it asks for the checklist, and "Confirmar texto" is warned (or refused, by the open item)
+
+**Given** a winding reading judged at 75 °C
+**When** the conclusion cites it
+**Then** it cites the corrected value beside the criterion at 75 °C (the history note already does), and the measured value is named as measured
+
+**Given** a ficha with a reading out of its criterion and no point of attention that names it
+**When** `preIssue` runs
+**Then** an `info` row lists the fichas and the Export dialog shows it with a link to "Criar ponto de atenção"; no point is created by itself
+
+**Given** a relatório on v1 to v19
+**When** a conclusion is composed
+**Then** its text is byte-identical to today's and no confirmed text becomes stale
+
+**Definition of Done:** kernel tests for both clauses and the row, E2E "34.18-E2E-001" (the checklist gate, the corrected value, the row and its link), the v20 goldens untouched by the row (it is screen only).
+
 ## Backlog: deferred stories
 
 Stories moved out of their epic with a dated decision, so the epic can close. Each keeps its text, number and Definition of Ready where it was written; this list is where they wait. A story leaves this list when a dated line schedules it into an epic.

@@ -18,7 +18,7 @@ All under `_bmad-output/` unless stated. Layout as of 2026-11-28 (the repository
 
 - `planning-artifacts/epics.md`: the requirements inventory, the model and effort guide, the definitions of ready and done, the epic list, the epics in work (31 and 32, with their stories) and the backlog of deferred stories. A closed epic keeps only its heading here.
 - `planning-artifacts/epics-archive.md`: Epics 1 to 30 with every story, text unchanged, same headings (`### Story N.M:`). Map of both: [epics-map](/planning/epics-map.md).
-- `planning-artifacts/sprint-change-proposals/`: one `sprint-change-proposal-<date>.md` per course correction. 2026-09-24: the Epic 12 reorder. 2026-10-08: Epic 14 (locals, the site checklist, office-created types). 2026-11-04: test speed (chores T2 to T4). 2026-11-08: Epic 23 (Bruno's test base as the product's criteria), with its open items for Bruno and Matheus. 2026-11-10: Epic 24. 2026-11-11: Epic 25 (Bruno's 33 improvements, M01 to M33), with the table of each item against main, the waves, and the open items for Bruno (B-1 to B-17) and Matheus (M-1 to M-10). 2026-11-26: Epic 31 (voice input).
+- `planning-artifacts/sprint-change-proposals/`: one `sprint-change-proposal-<date>.md` per course correction. 2026-09-24: the Epic 12 reorder. 2026-10-08: Epic 14 (locals, the site checklist, office-created types). 2026-11-04: test speed (chores T2 to T4). 2026-12-11: Epic 34 (Bruno's review of production of 2026-12-07, Matheus's six decisions, the items table, the manual tasks and the open items). 2026-11-08: Epic 23 (Bruno's test base as the product's criteria), with its open items for Bruno and Matheus. 2026-11-10: Epic 24. 2026-11-11: Epic 25 (Bruno's 33 improvements, M01 to M33), with the table of each item against main, the waves, and the open items for Bruno (B-1 to B-17) and Matheus (M-1 to M-10). 2026-11-26: Epic 31 (voice input).
 - `planning-artifacts/prds/prd-fasor-2026-09-19/`: `prd.md` (outdated in places), `addendum.md` (section 9 holds the seed content of the eight block types, decoded from FO.SERV-03 in gitignored `docs/context/`).
 - `planning-artifacts/briefs/`, `research/`: early inputs and research notes.
 
@@ -50,4 +50,4 @@ In folders:
 - `docs/concorrentes/` (competitor reading, cite by path only), `docs/archive/display-reading-spike.md`, `docs/nc-chip-phrases.md`, `docs/tablet-https-setup.md`, `docs/observability.md`, `docs/ai-quality-rubric.md`, `docs/DEVELOPMENT.md`, `docs/TESTING.md`.
 - Gitignored, absent on other machines, cite by path only: `docs/context/` (among it `docs/context/epic-25/respostas-bruno-2026-11-22.md`, the answers behind Epic 28) and `docs/media/`.
 
-Status of every epic and story is in `sprint-status.yaml` only. On 2026-11-30 Epics 1 to 33 are delivered; production runs v0.18.0 (`6968b8da`).
+Status of every epic and story is in `sprint-status.yaml` only. On 2026-12-11 Epics 1 to 33 are delivered and Epic 34 is planned; production runs v0.18.0 (`6968b8da`).
