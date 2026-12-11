@@ -137,7 +137,7 @@ Migrations
 
 Print
 - Section 9 shows the floor line and, when different, the company line "criterion of <company>" with norm, edition and item for the floor. The "Critérios usados" list and the DOCX follow the same resolved list (the DOCX and PDF share one renderer, AD-15).
-- Relatório layout is protected (Bruno's note of 2026-11-06): only these lines change; photo grouping and page layout do not. Old relatórios regenerate byte-equal (a golden test per frozen seed, as the Porto Seguro golden documents do today).
+- Relatório layout is protected (Bruno's note of 2026-11-06): only these lines change; photo grouping and page layout do not. Old relatórios regenerate byte-equal (a golden test per frozen seed, as the golden documents under `packages/domain/fixtures/` do today).
 - Sections 1 to 6 and 10 come from the company text templates; the factory default must be reviewed by Bruno before another company sees it.
 
 Playwright
