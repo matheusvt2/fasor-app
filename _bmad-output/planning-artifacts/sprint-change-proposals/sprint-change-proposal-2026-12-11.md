@@ -1,6 +1,6 @@
 # Sprint change proposal: Bruno's review of production, Epic 34 (2026-12-11)
 
-Prepared in the correct-course workflow on 2026-12-11, in batch mode, with John (`bmad-agent-pm`). Bruno reviewed production on 2026-12-07 (v0.18.0, seed v19) and Matheus decided the scope on 2026-12-11. This proposal records his decisions and turns them into Epic 34. Where a point is still undecided it is an open item (section 6), never a guess. Status: **the decisions are Matheus's; the story list and the waves wait for his approval of this pull request (M-1)**. The stories are in `epics.md` § Epic 34. Nothing is built before this PR is merged.
+Prepared in the correct-course workflow on 2026-12-11, in batch mode, with John (`bmad-agent-pm`). Bruno reviewed production on 2026-12-07 (v0.18.0, seed v19) and Matheus decided the scope on 2026-12-11. This proposal records his decisions and turns them into Epic 34. Where a point is still undecided it is an open item (section 6), never a guess. Status: ~~**the decisions are Matheus's; the story list and the waves wait for his approval of this pull request (M-1)**.~~ **2026-12-11: Matheus approved the story list and the waves (M-1, "ok" in the planning session).** The stories are in `epics.md` § Epic 34. Nothing is built before this PR is merged.
 
 **Sources (gitignored, pt-BR, absent on other machines).** This document cites them by item and in its own words. It names no client, site, person, CNPJ, serial or city; the relatório Bruno made is "the test relatório of 2026-12-07".
 
@@ -285,7 +285,7 @@ Each has a default; nothing waits on them unless said.
 
 | Item | Decision needed | Default until he decides |
 | --- | --- | --- |
-| M-1 | The story list, the waves and the batches | Nothing is built |
+| M-1 | ~~The story list, the waves and the batches~~ Approved by Matheus on 2026-12-11 | ~~Nothing is built~~ Unblocked |
 | O-M1 | E1: only a remark, or a hard ceiling | A remark (Story 34.6) |
 | O-M2 | E2: keep the two dialogs with a deferred write, or merge them | Keep two, carry the pending client and obra (Story 34.7) |
 | O-M3 | B7: should "Fechar" drop a launch draft once a visible list exists | No (Story 34.5) |
@@ -353,4 +353,4 @@ Everything under U1 to U11 and N8: the separate proposal. The No-break's tests s
 | 4.3 MVP review | Not needed | Post-MVP |
 | 4.4 Path | [x] | Direct adjustment, in waves |
 | 5.1 to 5.5 Proposal | [x] | Sections 1 to 6 |
-| 6.1 to 6.5 Final review and handoff | [!] | The decisions are Matheus's; the story list waits for his approval of this PR (M-1) |
+| 6.1 to 6.5 Final review and handoff | [x] | ~~The decisions are Matheus's; the story list waits for his approval of this PR (M-1)~~ 2026-12-11: approved by Matheus (M-1) |
