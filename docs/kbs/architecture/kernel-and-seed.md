@@ -22,6 +22,8 @@ This file was split on 2026-11-28. Open the one file that matches the task:
 - [seed-v15-v19](/architecture/seed-v15-v19.md) what v15 to v19 added and the deploy that froze each.
 - [company-types](/architecture/company-types.md) learned options, company equipment types and versions, "nominal ± %".
 
+Planned, not built (2026-12-11, Epic 34): seed v20 carries the corrections Bruno asked in his review of 2026-12-07 (criteria sources and rules, plate lists, the TC's plate, fixed texts, one print column); Story 34.11 opens it and locks the v19 layout. See `_bmad-output/planning-artifacts/sprint-change-proposals/sprint-change-proposal-2026-12-11.md` and [epics-map](/planning/epics-map.md).
+
 Related: [measurement-table](/architecture/measurement-table.md) (seed v5 grammar), [rendering](/architecture/rendering.md) (print functions), [suggestions-and-reading](/architecture/suggestions-and-reading.md) and [files-and-photos](/architecture/files-and-photos.md) (readings, audio and AI answers), [domain-package](/code/domain-package.md) (folders).
 
 ## Canonical sources
