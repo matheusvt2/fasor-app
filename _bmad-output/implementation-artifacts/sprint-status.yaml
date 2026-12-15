@@ -416,13 +416,13 @@ development_status:
   34-9-three-screen-faults-the-tap-combobox-the-novo-relatorio-list-over-cancelar-and-the-page-of-criteria: backlog  # 2026-12-11: written, not built
   34-10-instruments-say-certificado-when-they-are-not-rbc-voltage-classes-sort-by-number-and-a-device-that-has-not-synced-is-flagged: backlog  # 2026-12-11: written, not built
   34-11-seed-v20-opens-and-the-v19-layout-is-locked: backlog  # 2026-12-11: written, not built
-  34-12-criteria-carry-their-true-source-and-rule-contact-cables-winding-the-ground-grid-thermography-and-the-ratio: backlog  # 2026-12-11: written, not built
+  34-12-on-seed-v20-a-criterion-recommends-and-never-judges: backlog  # 2026-12-11: written, not built; 2026-12-15: rewritten on decision 7 (key renamed from 34-12-criteria-carry-their-true-source-and-rule-...; not built)
   34-13-the-lists-on-the-plates-and-the-checklist-words-follow-the-standards: backlog  # 2026-12-11: written, not built
   34-14-the-tc-has-a-plate-of-its-own-and-an-insulation-row-for-its-secondary: backlog  # 2026-12-11: written, not built
   34-15-the-disjuntor-the-seccionadora-and-the-cables-what-does-not-apply-is-not-asked-and-the-test-voltage-is-required: backlog  # 2026-12-11: written, not built
   34-16-the-fixed-texts-follow-what-was-done-section-10-sections-2-and-6-the-grounding-paragraph-and-the-empty-section-notes: backlog  # 2026-12-11: written, not built
-  34-17-the-insulation-test-prints-a-result-on-each-row: backlog  # 2026-12-11: written, not built
-  34-18-the-suggested-conclusion-follows-the-checklist-and-the-corrected-value-and-a-reading-out-of-its-criterion-without-a-point-is-shown-before-issuing: backlog  # 2026-12-11: written, not built
+  34-18-the-suggested-conclusion-follows-the-checklist-and-the-corrected-value-and-a-reading-out-of-its-criterion-without-a-point-is-shown-before-issuing: backlog  # 2026-12-11: written, not built; 2026-12-15: the pre-issue row reads "Leituras a revisar" on v20 (decision 7), key kept
+  34-19-on-seed-v20-the-document-prints-the-recommendation-never-a-verdict-from-a-value: backlog  # 2026-12-15: written on decision 7, not built
   epic-34-retrospective: optional
 
   # Deferred or dropped stories (not tracked as keys). No script status means "deferred" or "dropped", so these two are
@@ -431,6 +431,8 @@ development_status:
   # on 2026-11-24 because the validator rejects it). The full original comments are in sprint-status-archive.yaml.
   #   13-9-dictation-on-behind-one-line-of-consent: deferred 2026-10-21 (Bruno via Matheus, answer 11; first deferred 2026-10-07
   #     by Matheus); source epics.md "Backlog: deferred stories" and Story 13.9; the consent wording is Matheus's, DoR unchanged
+  #   34-17-the-insulation-test-prints-a-result-on-each-row: dropped 2026-12-15 (Matheus, Epic 34 decision 7, on Bruno's audio of
+  #     2026-12-11): on seed v20 a value gives no verdict; D7 goes to Story 34.19; source epics.md Story 34.17 (struck through)
   #   25-17-the-no-break-de-comando-is-tested: dropped 2026-11-22 (Bruno B-1, B-2 and his follow-up; Matheus); the No-break de
   #     comando keeps its inspection items only, its tests wait for a future "painéis" (panels) module; source epics.md Story
   #     25.17 and epic-28-context.md; Epic 25 closed without it

@@ -1,6 +1,6 @@
 # Sprint change proposal: Bruno's review of production, Epic 34 (2026-12-11)
 
-Prepared in the correct-course workflow on 2026-12-11, in batch mode, with John (`bmad-agent-pm`). Bruno reviewed production on 2026-12-07 (v0.18.0, seed v19) and Matheus decided the scope on 2026-12-11. This proposal records his decisions and turns them into Epic 34. Where a point is still undecided it is an open item (section 6), never a guess. Status: ~~**the decisions are Matheus's; the story list and the waves wait for his approval of this pull request (M-1)**.~~ **2026-12-11: Matheus approved the story list and the waves (M-1, "ok" in the planning session).** The stories are in `epics.md` § Epic 34. Nothing is built before this PR is merged.
+Prepared in the correct-course workflow on 2026-12-11, in batch mode, with John (`bmad-agent-pm`). Bruno reviewed production on 2026-12-07 (v0.18.0, seed v19) and Matheus decided the scope on 2026-12-11. This proposal records his decisions and turns them into Epic 34. Where a point is still undecided it is an open item (section 6), never a guess. Status: ~~**the decisions are Matheus's; the story list and the waves wait for his approval of this pull request (M-1)**.~~ **2026-12-11: Matheus approved the story list and the waves (M-1, "ok" in the planning session).** The stories are in `epics.md` § Epic 34. Nothing is built before this PR is merged. *(2026-12-15: amended by § 7, Matheus's decision on Bruno's audio of 2026-12-11: on seed v20 a criterion recommends and never judges.)*
 
 **Sources (gitignored, pt-BR, absent on other machines).** This document cites them by item and in its own words. It names no client, site, person, CNPJ, serial or city; the relatório Bruno made is "the test relatório of 2026-12-07".
 
@@ -66,15 +66,15 @@ The engine's calculations, the NETA 100.1 and 100.5 tables, the temperature corr
 
 | Item | What it asks | On main | Goes to |
 | --- | --- | --- | --- |
-| N1 | 250 µΩ labelled "Padrão Fasor"; the 50 % rule shown | Confirmed. The status word is never read; the rule shows only as a finding | Story 34.12 (U1 left) |
-| N2 | Cables by Table 100.1 or 400 MΩ declared internal | Confirmed; reverses his answer P01 of 2026-11-08 | Story 34.12 |
+| N1 | 250 µΩ labelled "Padrão Fasor"; the 50 % rule shown | Confirmed. The status word is never read; the rule shows only as a finding | Story 34.12 (U1 left); stands as a label of the recommendation *(2026-12-15: § 7)* |
+| N2 | Cables by Table 100.1 or 400 MΩ declared internal | Confirmed; reverses his answer P01 of 2026-11-08 | ~~Story 34.12~~ 400 MΩ labelled "padrão Fasor" in Story 34.12; Table 100.1 on the cables waits for the U proposal *(2026-12-15: § 7)* |
 | N3 | TP ratio by the plate class | Partly. The class path exists since v12 (Story 22.9); the fixed ± 0,5 % is the fallback and the page's sentence | Already done (Story 22.9); the page sentence in Story 34.12 |
 | N4 | TC classes: drop 0,3S and 0,6S, add 0,2, 0,5, 0,2S, 0,5S, free factor, old notation | Confirmed; reverses his answer P11 | Story 34.13 |
-| N5 | Winding: history 1 %, cite IEEE C57.152, deviation over the mean | Confirmed; reverses his answer P14 | Story 34.12 |
-| N6 | Ground grid: no NBR 15751 as source, accept the utility's value, clamp method alone is not enough | Confirmed; reverses P08 in part | Story 34.12 (U8 left) |
+| N5 | Winding: history 1 %, cite IEEE C57.152, deviation over the mean | Confirmed; reverses his answer P14 | ~~Story 34.12~~ the IEEE C57.152 citation in Story 34.12; 1 % and the mean wait for the U proposal *(2026-12-15: § 7)* |
+| N6 | Ground grid: no NBR 15751 as source, accept the utility's value, clamp method alone is not enough | Confirmed; reverses P08 in part | Story 34.12 (U8 left): the source and the clamp notice; ~~the utility's value~~ waits for the U proposal *(2026-12-15: § 7)* |
 | N7 | Voltage classes: fix and order | The order is a code defect (text order); the contents are data | Story 34.10 (order); contents are MT-2 |
 | N8 | The NR-10 text swap before 2027-06 | Slot ready, nothing broken | U proposal (decision 1 of 2026-12-11) |
-| N9 | Thermography label "normal" for 0 to 1 °C | Partly. The label exists only in the seed data and is never drawn | Story 34.12; where Bruno saw it is open |
+| N9 | Thermography label "normal" for 0 to 1 °C | Partly. The label exists only in the seed data and is never drawn | ~~Story 34.12; where Bruno saw it is open~~ the U proposal *(2026-12-15: § 7)* |
 | N10 | Emergency lighting "2 h": confirm or 1 h | Confirmed; it was in his 2026-10-08 list | Story 34.13 |
 | N11 | One insulation type list; section 6 by type | Confirmed; it is his own answer 3 of 2026-11-22 | Stories 34.13 (list) and 34.16 (section 6) |
 
@@ -119,9 +119,9 @@ The engine's calculations, the NETA 100.1 and 100.5 tables, the temperature corr
 | D4 | Section 11 empty with 3 instruments ticked | Not reproduced by the code | Open item O-4 (investigation) |
 | D5 | Section 6 fixed (relay, "a seco") and without the new tests | Confirmed | Story 34.16 |
 | D6 | Section 2 lacks the new definitions | Confirmed | Story 34.16 |
-| D7 | No result per row on the insulation test | Confirmed | Story 34.17 |
+| D7 | No result per row on the insulation test | Confirmed | ~~Story 34.17~~ Story 34.19 prints the recommendation; no verdict from a value *(2026-12-15: § 7)* |
 | D8 | The HH fuse criterion has no source | Partly. The seed has a source; the print never shows any criterion source | Story 34.12 |
-| D9 | A reading out of its criterion gives no suggestion | By decision of fix batch e24h; his description is right | Story 34.18 (a pre-issue row, no automatic point) |
+| D9 | A reading out of its criterion gives no suggestion | By decision of fix batch e24h; his description is right | Story 34.18 (a pre-issue row, no automatic point; on v20 "Leituras a revisar") *(2026-12-15: § 7)* |
 
 #### Usability
 
@@ -140,7 +140,7 @@ The engine's calculations, the NETA 100.1 and 100.5 tables, the temperature corr
 
 - **Epic 27** decision 3 ("validation refuses the impossible and remarks the improbable without blocking") is reversed for four things: the CREA number, the contractor's CNPJ, the ART number and an empty ficha (Story 34.2). The rest of Story 27.2 stands.
 - **Bruno's earlier answers** (P01, P08, P11, P14, his answer 3 of 2026-11-22, his base and the list of 2026-10-08) are reversed on the points of decision 3 below, for seed v20 only.
-- **Epic 34** is new: 18 stories in four waves (0 to 3).
+- **Epic 34** is new: 18 stories in four waves (0 to 3). *(2026-12-15: 18 stories, with 34.17 cancelled and 34.19 new; § 7.)*
 - **Not planned:** automatic points (fix batch e24h's decision stands).
 
 ### Artifact conflicts
@@ -154,7 +154,8 @@ The engine's calculations, the NETA 100.1 and 100.5 tables, the temperature corr
 | `deferred-work.md` § Story 14.12 ("A partial text may be learned") | Open since 2026-10 | Story 34.8 closes it |
 | `deferred-work.md` § Story 23.13 (TC/TP secondaries) | Open, owner Bruno | Story 34.14 closes the TC half |
 | Rev08 answers P01, P08, P11, P14; the answer 3 of 2026-11-22; the base's thermal classes; the 2026-10-08 list (the emergency lighting) | Bruno's December review differs | Seed v20 (decision 3) |
-| Story 22.2 (the criterion's source is not printed) | D8 asks a source | Story 34.12 prints a source only where the criterion text prints; nothing new is added to the document's layout |
+| Story 22.2 (the criterion's source is not printed) | D8 asks a source | ~~Story 34.12~~ Story 34.19 prints a source only where the criterion text prints; nothing new is added to the document's layout *(2026-12-15: § 7)* |
+| Stories 17.5, 22.4 and 24.3 (`epics-archive.md`): a reading out of its criterion sets the floor of the conclusion and the parecer count | Decision 7 (2026-12-15): on v20 a value recommends and never judges | A dated note beside each; Story 34.12 builds it for v20 only (§ 7) |
 | `EXPERIENCE.md`, `DESIGN.md`, mocks | No frame for the new controls | Story 34.1 |
 
 ### Technical impact
@@ -162,7 +163,7 @@ The engine's calculations, the NETA 100.1 and 100.5 tables, the temperature corr
 - **Seed gate.** Everything that changes a verdict, a seeded text or a printed page applies to seed v20 (Story 34.11 opens it). Seeds v1 to v19 and their goldens stay frozen. Screen and write rules (B1, B2, B3, B7, E1 to E4, E6, E7, E14, M1, M2, M5, M6) apply to every seed.
 - **Contract.** Main is at 62. The next number is 63. Story 34.2 (new blocking kinds), Story 34.3 (the date guard) and every seed batch bump it, taken in merge order (the rule of 2026-11-11).
 - **Layout lock.** Story 34.11 adds the v19 goldens to the lock. Every later story keeps them.
-- **Print.** Changed only where Bruno asked: the sentence of section 10, the notes of sections 7 and 8, the text of sections 2 and 6, one column on the insulation test, the headers of one table, the instrument's certificate word. Photo grouping, order, numbering and sizes do not move (the protected layout).
+- **Print.** Changed only where Bruno asked: the sentence of section 10, the notes of sections 7 and 8, the text of sections 2 and 6, ~~one column on the insulation test,~~ *(2026-12-15)* the criterion's label and the result cells of a value (Story 34.19), the headers of one table, the instrument's certificate word. Photo grouping, order, numbering and sizes do not move (the protected layout).
 - **Paid checks** on Matheus's AWS login before the last deploy: the plate eval if Stories 34.13 or 34.14 change the options the prompt reads.
 - **Deploys.** Wave 1 alone, after MT-1. Then one deploy after waves 2 and 3, where seed v20 freezes. Each on Matheus's word.
 
@@ -175,7 +176,7 @@ The engine's calculations, the NETA 100.1 and 100.5 tables, the temperature corr
 - **Risk.**
   - High on issuing (Story 34.2): it makes many test fixtures unissuable until they carry their data. The stories list the fixtures they change.
   - High on print. Bruno likes the document, so the print stories change the asked delta only, from authored wording he reads first, on v20 only.
-  - Medium on criteria (Story 34.12): a rule over the mean and a second limit on the grid are new kernel code beside the old.
+  - ~~Medium on criteria (Story 34.12): a rule over the mean and a second limit on the grid are new kernel code beside the old.~~ *(2026-12-15)* High on criteria (Story 34.12): the review state reaches the floor, the parecer, the points, the audit and the screen, beside the v19 rules that stay.
   - Low on data: no relatório migrates; no stored choice is rewritten.
 - **What waits for Bruno.** No story is blocked, because each carries a default. The texts of Stories 34.16, 34.13 and 34.12 are authored and listed for him before they are built; he can change a word without changing the code.
 
@@ -198,13 +199,14 @@ The full text of each story, with its Definition of Ready, acceptance criteria a
 | 34.9 | Three screen faults: the TAP combobox, the dialog's list over "Cancelar", the page of criteria | E7, M2, E14 | every seed | no | opus · medium |
 | 34.10 | Certificado when not RBC; voltage classes by number; a device that has not synced | E6, N7, M6 | every seed | if the header flag needs it | opus · medium |
 | 34.11 | Seed v20 opens and the v19 layout is locked | none | v20 | yes | opus · high |
-| 34.12 | Criteria carry their true source and rule | N1, N2, N3, N5, N6, N9, E15, D8 | v20 | the batch's | opus · max |
+| 34.12 | ~~Criteria carry their true source and rule~~ On v20 a criterion recommends and never judges (kernel and screen) *(2026-12-15: § 7)* | ~~N1, N2, N3, N5, N6, N9, E15, D8~~ decision 7, N1, N3, N5 and N6 (texts), E15, D8 | v20 | the batch's | opus · max |
 | 34.13 | Plate lists and checklist words follow the standards | N4, N11, M3, N10, E9 | v20 | the batch's | opus · high |
 | 34.14 | The TC has a plate of its own and a secondary row | E8 | v20 | yes | opus · high |
 | 34.15 | Disjuntor, seccionadora, cables: what does not apply is not asked; the voltage is required | E10, E11, E12, M4, B4 | v20 | the batch's | opus · high |
 | 34.16 | The fixed texts follow what was done | B5, B6, D1, D5, D6, N11 | v20 | yes | opus · high |
-| 34.17 | The insulation test prints a result on each row | D7 | v20 | the batch's | opus · high |
-| 34.18 | The conclusion follows the checklist and the corrected value; a reading out without a point is shown | E13, D9 | v20 for the text | the batch's | opus · high |
+| ~~34.17~~ | ~~The insulation test prints a result on each row~~ cancelled *(2026-12-15: § 7)* | ~~D7~~ | ~~v20~~ | ~~the batch's~~ | ~~opus · high~~ |
+| 34.18 | The conclusion follows the checklist and the corrected value; ~~a reading out without a point is shown~~ the readings to review are shown *(2026-12-15: § 7)* | E13, D9 | v20 for the text | the batch's | opus · high |
+| 34.19 | On v20 the document prints the recommendation, never a verdict from a value *(new 2026-12-15)* | decision 7, D7, D8 | v20 | the batch's | opus · high |
 
 **Ledger rows the stories close:** § Story 14.12 (a partial NC text is learned): Story 34.8. § Story 23.13 (TC secondaries at 1 kV): Story 34.14. The two rows on "Fechar" of fix batch e25x stay open until Matheus decides (O-M3).
 
@@ -217,7 +219,7 @@ The full text of each story, with its Definition of Ready, acceptance criteria a
 | 1 | e34b | 34.3, 34.5, 34.7, 34.8, 34.9, 34.10 | yes, for the date guard of 34.3 | The screen lane, beside e34a. 34.3 and 34.7 share the "Novo relatório" dialog, so they go in this order inside the batch. |
 | 2 | e34c | 34.11, 34.12, 34.13, 34.15 | yes | Opens seed v20. After the wave 1 deploy. |
 | 3 | e34d | 34.14 | yes | Beside e34e; stacked on e34c. |
-| 3 | e34e | 34.16, 34.17, 34.18 | yes | The print lane, stacked on e34c. 34.16 also needs Story 34.2 deployed. |
+| 3 | e34e | 34.16, ~~34.17~~, 34.18, 34.19 *(2026-12-15: § 7)* | yes | The print lane, stacked on e34c. 34.16 also needs Story 34.2 deployed. |
 
 Each wave ends with its gate on the integrated main, one review per wave and its records PR (AGENTS.md, decision of 2026-11-12). Wave 1 is deployed alone; waves 2 and 3 in one deploy.
 
@@ -274,7 +276,7 @@ The other rows of `source-deltas.md` for Epic 34 are added by each build PR, mar
 - A relatório with a CREA with no digit, no contractor CNPJ, a non-numeric ART or an empty ficha cannot be issued, in the app or by the server.
 - A date outside the rule, a "1.090" in GΩ, a plate of 13300 kV and a reading with no voltage are caught where they are typed (the last on v20).
 - Cancelling "Novo relatório" leaves the registry as it was.
-- On a new relatório (v20): the criteria Bruno corrected carry the right values and sources; the plates carry the standard lists; the document prints only what was done.
+- On a new relatório (v20): ~~the criteria Bruno corrected carry the right values and sources;~~ *(2026-12-15)* a criterion is a recommendation with its true source, a value never fails a ficha by itself, and "Recomenda-se revisão" shows on the screen only; the plates carry the standard lists; the document prints only what was done.
 - Every relatório on v1 to v19 concludes and prints byte-identical to its goldens.
 
 ## 6. Open items
@@ -305,11 +307,11 @@ One message. Each line can be answered by its number. None holds a story; the an
 | B-1 | The wording of section 10 in three cases (all tested; some not tested; none), of the grounding paragraph, of sections 2 and 6 and of the notes of sections 7 and 8: read the list attached to Story 34.16 |
 | B-2 | N4: in November you confirmed the classes 0,3S and 0,6S from your base; now you say only 0,2S and 0,5S exist. Confirm the new list, the free factor (5P5, 5P10, 5P15, 5P20, 5P30) and the old notation as an alias |
 | B-3 | N11: the one list for the transformer, TP and TC; what does a stored "EPÓXI" become; does the TP/TC keep EPÓXI |
-| B-4 | N2: the cables by Table 100.1 when the class U0/U is on the plate, and 400 MΩ labelled "padrão Fasor" when it is not. Is that what you mean (your answer of 2026-11-08 asked 400 MΩ) |
+| B-4 | ~~N2: the cables by Table 100.1 when the class U0/U is on the plate, and 400 MΩ labelled "padrão Fasor" when it is not. Is that what you mean (your answer of 2026-11-08 asked 400 MΩ)~~ *(2026-12-15: moot, N2's table on the cables waits for the U proposal; § 7)* |
 | B-5 | N5: history 1 % for oil and dry, deviation over the mean for the winding test only; the HH fuses stay as they are? The edition of IEEE C57.152 |
-| B-6 | N6: when the utility gives a limit, the stricter wins; the clamp method stays with a notice? (In November you said "nothing by utility") |
+| B-6 | ~~N6: when the utility gives a limit, the stricter wins; the clamp method stays with a notice? (In November you said "nothing by utility")~~ *(2026-12-15: moot, the utility's value waits for the U proposal; the clamp notice stays; § 7)* |
 | B-7 | N10: 1 h, or "conforme projeto / NBR 10898" instead of 2 h (you approved 2 h on 2026-10-08) |
-| B-8 | N9: on which screen or page did you see "possível deficiência" for 0 to 1 °C; the text of the FO.SERV-02 criterion |
+| B-8 | ~~N9: on which screen or page did you see "possível deficiência" for 0 to 1 °C; the text of the FO.SERV-02 criterion~~ *(2026-12-15: moot, N9 waits for the U proposal; § 7)* |
 | B-9 | N3: which TP did you test (class empty, or an older seed) |
 | B-10 | E8: which of TAP ATUAL, TENSÃO NOMINAL BT, VOL. ÓLEO and LIGAÇÃO SECUNDÁRIA leave the TC plate; RELAÇÃO as one text "200/5" or two numbers |
 | B-11 | E10: which seccionadora types keep MEIO DE EXTINÇÃO; E11: the contact table as "Polo" and "Valor"; the relatório where the oil sampling was active with the medium vacuum or SF6; E12: MΩ or GΩ for both cables |
@@ -319,8 +321,10 @@ One message. Each line can be answered by its number. None holds a story; the an
 | B-15 | M3: the order and spelling of the thermal classes (A 105, E 120, B 130, F 155, H 180, C 220) |
 | B-16 | E13: a ficha with an empty checklist cannot confirm its conclusion, or only a warning |
 | B-17 | D8: the origin of 15 % between HH fuses (item and edition), or "critério interno" |
-| B-18 | D7: IP/DAR rows have no verdict; they print "-" |
+| B-18 | ~~D7: IP/DAR rows have no verdict; they print "-"~~ *(2026-12-15: moot, Story 34.17 is cancelled; § 7)* |
 | B-19 | N7: also the ANSI classes (15, 25,8, 38) in the seeded list for a new company |
+| B-20 | *(2026-12-15)* The words of the recommendation (Story 34.12): the helper "Recomendado: … Recomenda-se revisão.", the label "padrão Fasor", the reason lines; and of the document (Story 34.19): RECOMENDADO in place of ACEITÁVEL, "-" in a result cell of a value, the measurement clause of the conclusion. Read the lists attached to the two PRs |
+| B-21 | *(2026-12-15)* Story 34.19: keep the CONDIÇÕES and RESULTADO columns with "-", or remove them on v20 (the default keeps them, so the layout does not move) |
 
 ### Investigation, no story
 
@@ -331,6 +335,37 @@ One message. Each line can be answered by its number. None holds a story; the an
 ### Not done
 
 Everything under U1 to U11 and N8: the separate proposal. The No-break's tests stay with the future panels module.
+
+## 7. Amendment of 2026-12-15: on seed v20 a criterion recommends and never judges
+
+**Trigger.** Bruno's WhatsApp audio of 2026-12-11 (gitignored: `docs/context/epic-34/audio-bruno-2026-12-11.md`, transcribed on 2026-12-15): the norm values are in conflict and the rest is simple; take out the update of the values, show only the recommendation, and when the product is sold ask each company which value it accepts.
+
+**Matheus's decision 7 (2026-12-15).**
+1. The norm values diverge a lot from the data the app uses.
+2. On seed v20 the acceptance values stop judging. The app accepts the typed value, shows the recommended value with its source and, where the reading is beyond it, "Recomenda-se revisão".
+3. "Recomenda-se revisão" is on the screen only, never in the document.
+4. No acceptance number changes in v20; today's values stay, labelled honestly.
+5. A choice rule that is not a norm number (POLARIDADE INVERTIDA, DESLIGADOR ÍNTEGRO = NÃO) still fails the ficha.
+6. A recommendation only, with no normative floor for now; it evolves later in the universalization proposal (PR #420), which loses its "equal or stricter" floor as a near-term rule.
+7. Story 34.13 (the plate lists) stays.
+
+**Survey.** A read-only map of main `032c4426` on 2026-12-15: seed v19 has about 59 judging rules over 12 equipment types. The verdict of a value (`within`, `restricted`, `out`) reaches the floor of the conclusion (`relatorio/conclusion.ts` `computeFloor`), the parecer (`relatorio/parecer.ts` `derivedParecer`), the progress (`sheet-progress.ts`), the points' start reason (`points/priority.ts`), the AI audit (`audit/rules.ts` `stored_result_looser`), the voice context (`audio/context.ts`), the screen (`measurement-field.tsx`, the conclusão and parecer surfaces, the Critérios page) and the print (`print/section-9.ts`, `print/history-note.ts`). The criterion status words that exist in the seed (`PADRÃO FASOR`, `CONFIRMADO`) are read by no code. Every v20 change goes behind one rule flag of `seedRulesSchema` (AD-21).
+
+**Changes to the plan** (`epics.md` § Epic 34, struck through and dated):
+
+| Story | Change |
+| --- | --- |
+| 34.12 | Rewritten: on v20 every rule over a number gives a review state with its recommendation; choice rules still judge; the engineer chooses the conclusion and the parecer; the source texts of N1, N3, N5, N6, E15 and D8 stay. Effort stays opus · max |
+| 34.19 | New, print lane e34e: RECOMENDADO in place of ACEITÁVEL, "-" in a result cell of a value, no verdict word from a value, nothing of the review printed |
+| 34.17 | Cancelled |
+| 34.18 | The pre-issue row reads "Leituras a revisar" on v20; the conclusion cites the recommendation at 75 °C |
+| 34.13, 34.14, 34.15 | "Judged by" becomes "recommended by"; nothing else |
+| 34.16 | The grounding paragraph cites the design value and NETA 7.13 / IEEE 142; the utility's value waits |
+| Preface | Goal, decision 3 amended, decision 7 added, the waves table |
+
+**Left to the universalization proposal:** the normative floor, the accepted value per company, the number changes N2 (Table 100.1 on the cables), N5 (1 % and the mean), N6 (the utility's value), N9 (the thermography band).
+
+**Bruno's message.** B-4, B-6, B-8 and B-18 are moot; B-20 and B-21 are new (§ 6). The message of 2026-12-11 was already handed over, so the two new questions go in the next one.
 
 ## Checklist record
 
@@ -353,4 +388,5 @@ Everything under U1 to U11 and N8: the separate proposal. The No-break's tests s
 | 4.3 MVP review | Not needed | Post-MVP |
 | 4.4 Path | [x] | Direct adjustment, in waves |
 | 5.1 to 5.5 Proposal | [x] | Sections 1 to 6 |
+| 7 Amendment of 2026-12-15 | [x] | Decision 7, Stories 34.12, 34.17, 34.18 and 34.19 |
 | 6.1 to 6.5 Final review and handoff | [x] | ~~The decisions are Matheus's; the story list waits for his approval of this PR (M-1)~~ 2026-12-11: approved by Matheus (M-1) |
