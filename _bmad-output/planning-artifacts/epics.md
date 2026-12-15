@@ -1379,17 +1379,18 @@ A higher step sets the lower numbers to 0. The number never carries a `v` (only 
 
 *(Planned on 2026-12-11 in `_bmad-output/planning-artifacts/sprint-change-proposals/sprint-change-proposal-2026-12-11.md`, with John (`bmad-agent-pm`). Bruno reviewed production v0.18.0 (seed v19) on 2026-12-07 with a relatório of test made from scratch, and Matheus decided the scope on 2026-12-11. The sources are gitignored and cited by item: `docs/context/epic-34/revisao-bruno-2026-12-07.md` (B, U, N, E items, the registry data, the document bullets "D1 to D9" in the order of its section "Documento gerado", the usability bullets "M1 to M6" in the order of "Melhorias de usabilidade"), `levantamento-b-docx-2026-12-11.md` and `levantamento-e-n-m-2026-12-11.md`. Not built.)*
 
-**Goal:** a relatório cannot be issued without the data the law and the client need; a value that cannot be right is caught where it is typed; the criteria Bruno found wrong carry the right source and value on every new relatório; and the document prints only what was done.
+**Goal:** a relatório cannot be issued without the data the law and the client need; a value that cannot be right is caught where it is typed; ~~the criteria Bruno found wrong carry the right source and value on every new relatório;~~ *(2026-12-15, Matheus, on Bruno's audio of 2026-12-11)* on every new relatório a criterion is a recommendation with its true source, never a verdict from a value; and the document prints only what was done.
 
 **What exists today:** the app issues after one confirmation, with a CREA of "A informar", no contractor CNPJ, a non-numeric ART and 11 of 15 fichas empty (only `conclusion_stale`, `utility_name_missing` and a pending audio block today). Dates, plate voltages and readings with a thousands dot go through unchecked. Several criteria and lists differ from the norms Bruno quotes. Bruno's engine checks were all right: temperature and winding corrections, the ratio, the NETA tables 100.1 and 100.5 matched the norm.
 
 **Decisions of Matheus, 2026-12-11** (the full list is in the proposal, section "Matheus's decisions"):
 1. Scope: B1 to B7, E1 to E15, the document bullets D1 to D9, the usability bullets M1 to M6 and N1 to N7, N9 to N11. Out, to the proposal being written in parallel (the universalization): U1 to U11 and N8.
 2. B1 blocks issuing. **This reverses decision 3 of Epic 27 ("the improbable never blocks") for four things only:** the CREA number, the contractor's CNPJ, the ART number and an empty ficha. Everything else in Story 27.2 stands.
-3. Where a norm point contradicts Bruno's own earlier answer (N2 against P01, N4 against P11, N5 against P14, N6 against P08, N11 against his answer 3 of 2026-11-22, M3 against his base, N10 against the 2026-10-08 list), the December review wins. It goes in seed v20; every relatório on v19 or older keeps its rules and prints unchanged.
+3. Where a norm point contradicts Bruno's own earlier answer (N2 against P01, N4 against P11, N5 against P14, N6 against P08, N11 against his answer 3 of 2026-11-22, M3 against his base, N10 against the 2026-10-08 list), the December review wins. It goes in seed v20; every relatório on v19 or older keeps its rules and prints unchanged. *(2026-12-15, amended by decision 7: on seed v20 no acceptance number changes, so N2, N5 and N6 no longer change a value; their source texts still follow the December review, and their numbers wait for the universalization proposal. N4, N11, M3 and N10 are lists and labels and stand.)*
 4. Production data (duplicated clients, clients that are obras, missing CNPJ, instrument spellings, the profile's name and CREA, the relatórios with no fichas or 13300 kV) is fixed by hand, not by a story.
 5. B7: before anything ships, Bruno recovers the three unsaved deadlines with the no-loss recipe (a manual task, not a story).
 6. D4 (section 11 empty with three instruments ticked) is not reproducible from the code. It is an investigation item, not a story.
+7. *(2026-12-15, Matheus, on Bruno's WhatsApp audio of 2026-12-11, `docs/context/epic-34/audio-bruno-2026-12-11.md`.)* The norm values diverge too much from the data the app uses, so on seed v20 **an acceptance value recommends and never judges**. The app accepts the typed value, shows the recommended value with its source and, where the reading is beyond it, "Recomenda-se revisão" **on the screen only, never in the document**. No acceptance number changes in v20 (today's values stay, labelled honestly: "padrão Fasor" where the value is internal). The corrections to 20 °C and 75 °C stay. A choice rule that is not a norm number (POLARIDADE INVERTIDA, DESLIGADOR ÍNTEGRO = NÃO, any choice that fails today) still fails the ficha. The engineer chooses the conclusion and the parecer. It is a recommendation only, with no normative floor for now; the floor and the values per company are the universalization proposal's. Effect: Story 34.12 is rewritten (screen and kernel), the new Story 34.19 carries the print, Story 34.17 is cancelled, Stories 34.13, 34.14, 34.15, 34.16 and 34.18 change a few words. This reverses, for seed v20 only, the rule that a reading out of its criterion sets the conclusion's floor (Stories 22.4 and 24.3 as built, and the parecer count of Story 17.5); seeds v1 to v19 keep it. The proposal, `sprint-change-proposal-2026-12-11.md` § 7, records the amendment.
 
 **Standing rules for every story of this epic** (they bind the Definition of Ready and of Done below):
 - *The layout is protected.* Print changes only the asked delta. Photo grouping, order, numbering, sizes and the table structure stay. Any golden diff beyond the delta is justified in the PR or reverted. Seeds v1 to v19 print unchanged (their goldens and the v19 layout lock stay green).
@@ -1406,9 +1407,9 @@ A higher step sets the lower numbers to 0. The number never carries a `v` (only 
 | 0 | coordinator, `bmad-ux` | 34.1 | none | no |
 | 1 | e34a (rules lane) | 34.2, 34.4, 34.6 | yes (63 or later) | no |
 | 1 | e34b (screen lane, beside e34a) | 34.3, 34.5, 34.7, 34.8, 34.9, 34.10 | yes, for the dates guard of 34.3 | no |
-| 2 | e34c | 34.11, 34.12, 34.13, 34.15 | yes | opens |
+| 2 | e34c | 34.11, 34.12 *(rewritten 2026-12-15)*, 34.13, 34.15 | yes | opens |
 | 3 | e34d | 34.14 | yes | yes |
-| 3 | e34e (print, after e34c merges) | 34.16, 34.17, 34.18 | yes | yes |
+| 3 | e34e (print, after e34c merges) | 34.16, ~~34.17~~ *(cancelled 2026-12-15)*, 34.18, 34.19 *(new 2026-12-15)* | yes | yes |
 
 Wave 1 is deployed alone (data safety, no seed). Waves 2 and 3 go in one deploy, where seed v20 freezes. Each deploy is on Matheus's word. The manual tasks MT-1 (Bruno's three deadlines) before the wave 1 deploy, and MT-2 to MT-4 (the registry data) before Bruno repeats his review, are in the proposal.
 
@@ -1780,49 +1781,99 @@ So that every relatório already in the field keeps its rules and prints unchang
 
 **Definition of Done:** the seed and lock tests, the contract number in the batch, `architecture/seed-versions.md` and `kernel-and-seed.md` in the KB, the plate-extraction prompt and its paid eval are left to 34.13 and 34.14 (run on Matheus's AWS login before the last deploy).
 
-### Story 34.12: Criteria carry their true source and rule: contact, cables, winding, the ground grid, thermography and the ratio
+### Story 34.12: ~~Criteria carry their true source and rule: contact, cables, winding, the ground grid, thermography and the ratio~~ On seed v20 a criterion recommends and never judges: the readings, the conclusion, the parecer and the screen *(2026-12-15)*
 
-**Dev model:** opus · **Effort:** max · seed v20 (criteria, sources, one optional plate field), kernel (the status word, a mean-based deviation, a second limit on the grid), print (the criterion text where it prints); contract bump with the batch
+**Dev model:** opus · **Effort:** max · seed v20 (one rule flag, the recommendation labels and source texts), kernel (a review state in place of a value's out and restricted verdicts, the floor, the parecer, the points' reason, the audit and voice inputs), web (the field state and helper, the conclusão segments, "Critérios usados", the Critérios page); contract bump with the batch
+
+*(2026-12-15, Matheus, decision 7 of the preface: the text of 2026-12-11 is kept struck through below this one. What it did to the numbers (N2 cables by Table 100.1, N5 history 1 % and the deviation over the mean, N6 the utility's value as a second limit, N9 the split of the first thermography band) waits for the universalization proposal; its source texts stay here.)*
 
 As the responsável técnico,
-I want each criterion to say what it is and where it comes from,
-So that an internal value is never taken for a norm.
+I want the app to show what the norm or Fasor recommends and leave the judgement to me,
+So that a value that differs from a recommendation never fails a ficha by itself, and an internal value is never taken for a norm.
 
-**Items:** N1, N2, N3 (the page sentence only), N5, N6, N9, E15, D8. **Left to the universalization proposal:** U1 (the internal criterion per company), U10 (editions) and U8 (the concessionária registry). **Against Bruno's earlier answers** (the December review wins): N2 against P01, N5 against P14, N6 against P08.
+**Items:** decision 7 of the preface; N1 (the label and the 50 % rule shown), N3 (the page sentence), N5 and N6 (the source texts only), E15, D8. **Left to the universalization proposal:** the normative floor, the values per company (U1), editions (U10), the concessionária registry (U8), and the number changes of N2, N5, N6 and N9. **Not here:** the document (Story 34.19).
 
-**Definition of Ready:** Story 34.11 merged. The wording of each source and each label is authored and listed for Bruno before the build. Defaults for the open items: the criterion status word ("padrão Fasor") is printed as a note after the criterion text, not as a second row; the cables use Table 100.1 by the class U0/U on the plate and, when the class is empty, 400 MΩ labelled "padrão Fasor"; the winding history is 1 % for oil and dry; the phase deviation is over the mean for the winding test only, and the HH fuses keep their rule; the utility's limit is an optional plate field "VALOR EXIGIDO PELA CONCESSIONÁRIA" and the stricter of the two wins; the method "ALICATE TERRÔMETRO" stays with a notice that it does not suffice alone.
+**Definition of Ready:** Story 34.11 merged. The words are authored and listed for Bruno before the build: the helper (default "Recomendado: {criterion} ({source}). Recomenda-se revisão."), the label of an internal value (default "padrão Fasor"), the reason line of the conclusion and of the parecer, the start reason of a point ("leitura a revisar"), each source text. Defaults for the open items:
+- *What recommends.* Every rule over a number: an absolute value, a NETA table row, the NBR 5410 bands, the class deviation of the ratio, the deviation between poles or phases, the history drop or rise, IP and DAR, a `max_field` limit, the CTA times and resistances. On v20 each gives the review state where today it gives out or restricted.
+- *What still judges.* Every choice rule (`choice_pass`, a column's `fails_on`, a `prerequisite`): POLARIDADE INVERTIDA, DESLIGADOR ÍNTEGRO = NÃO, the CTA class. Their floors and words stay as on v19.
+- *The value compared* is the corrected one where a correction applies (20 °C, 75 °C), as today; the reading above the instrument's limit (Story 34.4) is not a criterion and is unchanged.
+- *The kernel owns it.* The review state, its helper and its counts are computed in `packages/domain` behind one v20 rule flag (AD-21, never a version comparison); `apps/web` only renders them.
 
 **Acceptance Criteria:**
 
-**Given** the seeded criteria of the contact resistance (250 µΩ) and the fallback of 400 MΩ
-**When** a v20 relatório shows or prints them
-**Then** the criterion text is labelled "padrão Fasor" (the kernel reads the criterion's status, which nothing reads today), the source "aceitável na ficha" is gone for v20, and the rule of 50 % between poles shows in "Critérios usados" and in the document's criterion text beside the absolute value
+**Given** a v20 ficha with an insulation reading of 300 MΩ against the seeded "> 400 MΩ"
+**When** the field shows
+**Then** it is in the review state (the warning look of the frame from Story 34.1, never the out-of-limit look), its helper reads "Recomendado: > 400 MΩ (padrão Fasor). Recomenda-se revisão.", the step does not count it as out of limit, and the conclusion offers Aprovado and Sem restrições
 
-**Given** a cable test on v20 with a class U0/U on the plate
-**When** the reading is judged
-**Then** Table 100.1 by that class applies, the Critérios page lists the cables under it, and with no class the 400 MΩ fallback applies with its label
+**Given** a v20 ficha whose readings differ from a relative rule (50 % between poles, a history drop or rise, the winding deviation, IP below 2,0)
+**When** it is evaluated
+**Then** each such reading is in the review state with its recommendation, and no segment of the conclusion is disabled by it
 
-**Given** the winding test on v20
-**When** a deviation over the mean and a history are judged
-**Then** the history is 1 %, the phase deviation is computed over the mean (a per-criterion key in the strict schema, so the fuses keep theirs), the helpers say "sobre a média", and the sources cite the IEEE C57.152 item
+**Given** a v20 TP with POLARIDADE INVERTIDA, or a para-raio with DESLIGADOR ÍNTEGRO = NÃO
+**When** the ficha is evaluated
+**Then** it is Reprovado and the floor and words are those of v19
 
-**Given** a ground-grid test on v20 with the optional utility value filled
-**When** it is judged
-**Then** the stricter of the project value (or 5 Ω) and the utility value is the limit, and the source reads "NETA MTS 7.13; IEEE 142" with no NBR 15751; with the method ALICATE TERRÔMETRO a notice shows
+**Given** a v20 relatório whose fichas have readings in review and no failed choice
+**When** the parecer is chosen
+**Then** apto, apto com restrições and não apto are all offered, and the reason line names the fichas with readings to review
 
-**Given** the thermography on v20
-**When** the first band is split
-**Then** 0 to 1 °C is "normal" and 1 to 3 °C is "possível deficiência", both within; the within label is shown where the criterion prints, and the FO.SERV-02 rule of "worst of corrected ΔT and the percentage of the MTA" waits for Bruno's text
+**Given** the criteria of a v20 relatório
+**When** the ficha, "Critérios usados" or the Critérios page show them
+**Then** the numbers are those of v19; 250 µΩ, 400 MΩ, the 50 % and the 15 % read "padrão Fasor" (or the origin Bruno gives for the 15 %); the 50 % between poles shows beside the absolute value; "aceitável na ficha" is gone; the winding between phases cites IEEE C57.152; the ground grid reads "NETA MTS 7.13; IEEE 142" with no NBR 15751, and with the method ALICATE TERRÔMETRO a notice shows; the ratio cites NBR 5356 and IEEE C57.12.00 with their editions; and the page's sentence on the TP ratio says the plate class applies
 
-**Given** the ratio criterion and the HH fuses criterion on v20
-**When** their source prints in a conclusion, a parecer or the Critérios page
-**Then** the ratio cites NBR 5356 and IEEE C57.12.00 with their editions, and the 15 % between fuses names its origin or reads "critério interno" (Bruno's answer); v19 keeps its text
+**Given** a v20 ficha with a reading in review
+**When** a point of attention is created by hand from it, the AI audit runs or the voice context is built
+**Then** the point's start reason is "leitura a revisar", the audit's `stored_result_looser` reads only the floors of choice rules, and the voice context says "Leituras a revisar"
 
 **Given** a relatório on v1 to v19
-**When** it is judged and printed
-**Then** it uses its own seed's criteria, byte-identical
+**When** it is evaluated, concluded and its parecer composed
+**Then** every verdict, floor and text is byte-identical to today
 
-**Definition of Done:** kernel tests for each rule on both versions (a table of readings per criterion), the v20 goldens for the documents that print a changed criterion (the delta justified in the PR, nothing else moved), E2E "34.12-E2E-001" to "-004" (contact, cable, winding and grid on the ficha, then the Critérios page), the question of Bruno's earlier answers listed in the PR; the plate-reading prompt and eval if a plate field is added (paid, on Matheus's word).
+**Definition of Done:** kernel tests per rule kind on v19 and v20 (a table of readings per criterion), a test that no v20 rule over a number sets a floor and every choice rule still does, E2E "34.12-E2E-001" to "-004" (the 300 MΩ reading with its helper and Aprovado offered; a relative rule; POLARIDADE INVERTIDA still Reprovado; the parecer and the Critérios page) at 768 and 390 px, the touched durability specs on the matrix projects (the field state is a live query on the ficha), the wording list attached to the PR for Bruno.
+
+*The text of 2026-12-11, superseded on 2026-12-15:*
+
+~~**Dev model:** opus · **Effort:** max · seed v20 (criteria, sources, one optional plate field), kernel (the status word, a mean-based deviation, a second limit on the grid), print (the criterion text where it prints); contract bump with the batch~~
+
+~~As the responsável técnico,
+I want each criterion to say what it is and where it comes from,
+So that an internal value is never taken for a norm.~~
+
+~~**Items:** N1, N2, N3 (the page sentence only), N5, N6, N9, E15, D8. **Left to the universalization proposal:** U1 (the internal criterion per company), U10 (editions) and U8 (the concessionária registry). **Against Bruno's earlier answers** (the December review wins): N2 against P01, N5 against P14, N6 against P08.~~
+
+~~**Definition of Ready:** Story 34.11 merged. The wording of each source and each label is authored and listed for Bruno before the build. Defaults for the open items: the criterion status word ("padrão Fasor") is printed as a note after the criterion text, not as a second row; the cables use Table 100.1 by the class U0/U on the plate and, when the class is empty, 400 MΩ labelled "padrão Fasor"; the winding history is 1 % for oil and dry; the phase deviation is over the mean for the winding test only, and the HH fuses keep their rule; the utility's limit is an optional plate field "VALOR EXIGIDO PELA CONCESSIONÁRIA" and the stricter of the two wins; the method "ALICATE TERRÔMETRO" stays with a notice that it does not suffice alone.~~
+
+~~**Acceptance Criteria:**~~
+
+~~**Given** the seeded criteria of the contact resistance (250 µΩ) and the fallback of 400 MΩ
+**When** a v20 relatório shows or prints them
+**Then** the criterion text is labelled "padrão Fasor" (the kernel reads the criterion's status, which nothing reads today), the source "aceitável na ficha" is gone for v20, and the rule of 50 % between poles shows in "Critérios usados" and in the document's criterion text beside the absolute value~~
+
+~~**Given** a cable test on v20 with a class U0/U on the plate
+**When** the reading is judged
+**Then** Table 100.1 by that class applies, the Critérios page lists the cables under it, and with no class the 400 MΩ fallback applies with its label~~
+
+~~**Given** the winding test on v20
+**When** a deviation over the mean and a history are judged
+**Then** the history is 1 %, the phase deviation is computed over the mean (a per-criterion key in the strict schema, so the fuses keep theirs), the helpers say "sobre a média", and the sources cite the IEEE C57.152 item~~
+
+~~**Given** a ground-grid test on v20 with the optional utility value filled
+**When** it is judged
+**Then** the stricter of the project value (or 5 Ω) and the utility value is the limit, and the source reads "NETA MTS 7.13; IEEE 142" with no NBR 15751; with the method ALICATE TERRÔMETRO a notice shows~~
+
+~~**Given** the thermography on v20
+**When** the first band is split
+**Then** 0 to 1 °C is "normal" and 1 to 3 °C is "possível deficiência", both within; the within label is shown where the criterion prints, and the FO.SERV-02 rule of "worst of corrected ΔT and the percentage of the MTA" waits for Bruno's text~~
+
+~~**Given** the ratio criterion and the HH fuses criterion on v20
+**When** their source prints in a conclusion, a parecer or the Critérios page
+**Then** the ratio cites NBR 5356 and IEEE C57.12.00 with their editions, and the 15 % between fuses names its origin or reads "critério interno" (Bruno's answer); v19 keeps its text~~
+
+~~**Given** a relatório on v1 to v19
+**When** it is judged and printed
+**Then** it uses its own seed's criteria, byte-identical~~
+
+~~**Definition of Done:** kernel tests for each rule on both versions (a table of readings per criterion), the v20 goldens for the documents that print a changed criterion (the delta justified in the PR, nothing else moved), E2E "34.12-E2E-001" to "-004" (contact, cable, winding and grid on the ficha, then the Critérios page), the question of Bruno's earlier answers listed in the PR; the plate-reading prompt and eval if a plate field is added (paid, on Matheus's word).~~
 
 ### Story 34.13: The lists on the plates and the checklist words follow the standards: accuracy classes, insulation type, thermal class and the spelling
 
@@ -1840,7 +1891,7 @@ So that I record what the plate says.
 
 **Given** a v20 TC or TP
 **When** the class select opens
-**Then** it offers the standard classes (0,3S and 0,6S are not offered), a protection class takes its own factor and the judged deviation is the class's, and a plate read as "10B100" lands on its class
+**Then** it offers the standard classes (0,3S and 0,6S are not offered), a protection class takes its own factor and the ~~judged~~ *(2026-12-15)* recommended deviation is the class's, and a plate read as "10B100" lands on its class
 
 **Given** a v20 relatório with a TC, a TP and a transformer
 **When** the insulation type is chosen
@@ -1880,7 +1931,7 @@ So that a TC is recorded as a TC.
 
 **Given** the TC's insulation test on v20
 **When** the table shows
-**Then** it has the rows FASE R, S, T × MASSA and a row "Secundário × massa" at 1 kV, judged by the NETA 100.5 "up to 600 V" row, with the row's voltage default 1 kV
+**Then** it has the rows FASE R, S, T × MASSA and a row "Secundário × massa" at 1 kV, ~~judged~~ *(2026-12-15)* recommended by the NETA 100.5 "up to 600 V" row, with the row's voltage default 1 kV
 
 **Given** a TC on v19 or older
 **When** it opens and prints
@@ -1912,7 +1963,7 @@ So that a seccionadora never needs an extinction medium.
 
 **Given** a v20 relatório with the cables in and out
 **When** the insulation tables show
-**Then** both use one unit, the criterion is scaled to it, and the instrument's range text is converted
+**Then** both use one unit, the ~~criterion~~ *(2026-12-15)* recommendation is scaled to it, and the instrument's range text is converted
 
 **Given** a v20 Quadro elétrico with a nominal voltage on its plate
 **When** a row is read
@@ -1944,7 +1995,7 @@ So that "Foram realizados os ensaios" never sits beside fichas that were not.
 
 **Given** a v20 relatório with a Malha de aterramento sheet
 **When** section 2 prints its grounding paragraph
-**Then** it cites the design value, the utility's value and NETA 7.13 / IEEE 142, never NBR 5419 and never NBR 15751 as a source of the value
+**Then** it cites the design value~~, the utility's value~~ and NETA 7.13 / IEEE 142, never NBR 5419 and never NBR 15751 as a source of the value *(2026-12-15: the utility's value waits for the universalization proposal; the value is the recommendation of Story 34.12)*
 
 **Given** a v20 relatório
 **When** section 2 prints
@@ -1964,41 +2015,43 @@ So that "Foram realizados os ensaios" never sits beside fichas that were not.
 
 **Definition of Done:** kernel and layout tests, the v20 goldens (each changed paragraph justified), print-fit tests green, E2E "34.16-E2E-001" (generate and read the document), the wording list for Bruno attached to the PR.
 
-### Story 34.17: The insulation test prints a result on each row
+### Story 34.17: ~~The insulation test prints a result on each row~~ *(cancelled 2026-12-15)*
 
-**Dev model:** opus · **Effort:** high · print (one column on one test, behind a v20 flag), kernel (the verdict per row from the reading evaluation); contract bump
+*(2026-12-15, Matheus, decision 7 of the preface: on seed v20 a value never gives a verdict, so there is no result to print on an insulation row. D7 is answered by Story 34.19, which prints the recommendation. Not built; the text is kept struck through.)*
 
-As the client who reads the document,
+~~**Dev model:** opus · **Effort:** high · print (one column on one test, behind a v20 flag), kernel (the verdict per row from the reading evaluation); contract bump~~
+
+~~As the client who reads the document,
 I want each insulation row to say satisfatório or insatisfatório,
-So that it reads like the ratio and winding tables.
+So that it reads like the ratio and winding tables.~~
 
-**Items:** D7.
+~~**Items:** D7.~~
 
-**Definition of Ready:** Story 34.11 merged. Open item for Bruno, with a default: IP/DAR cells have no per-row verdict and print "-". Protected layout: only the asked column changes; Story 22.3's fit rules apply.
+~~**Definition of Ready:** Story 34.11 merged. Open item for Bruno, with a default: IP/DAR cells have no per-row verdict and print "-". Protected layout: only the asked column changes; Story 22.3's fit rules apply.~~
 
-**Acceptance Criteria:**
+~~**Acceptance Criteria:**~~
 
-**Given** a v20 insulation test
+~~**Given** a v20 insulation test
 **When** it prints
-**Then** it has a RESULTADO column with SATISFATÓRIO, COM RESTRIÇÃO or INSATISFATÓRIO from the reading's verdict, the widths still fit the page, and the order of the other columns is unchanged
+**Then** it has a RESULTADO column with SATISFATÓRIO, COM RESTRIÇÃO or INSATISFATÓRIO from the reading's verdict, the widths still fit the page, and the order of the other columns is unchanged~~
 
-**Given** a relatório on v1 to v19
+~~**Given** a relatório on v1 to v19
 **When** it prints
-**Then** the table is byte-identical
+**Then** the table is byte-identical~~
 
-**Definition of Done:** kernel and print-fit tests, the v20 golden (the column only), E2E "34.17-E2E-001" (generate and read).
+~~**Definition of Done:** kernel and print-fit tests, the v20 golden (the column only), E2E "34.17-E2E-001" (generate and read).~~
 
-### Story 34.18: The suggested conclusion follows the checklist and the corrected value, and a reading out of its criterion without a point is shown before issuing
+### Story 34.18: The suggested conclusion follows the checklist and the corrected value, and ~~a reading out of its criterion without a point is shown~~ *(2026-12-15)* the readings to review are shown before issuing
 
 **Dev model:** opus · **Effort:** high · kernel (`conclusion.ts`, `measurement-evaluation.ts`, a pre-issue row), web (the confirm gate and the row); contract bump with the batch
 
 As the engineer,
 I want a conclusion that cites the value that was judged,
-So that "1,3 Ω" never sits next to a criterion at 75 °C.
+So that "1,3 Ω" never sits next to a ~~criterion~~ *(2026-12-15)* recommendation at 75 °C.
 
 **Items:** E13, D9.
 
-**Definition of Ready:** Story 34.11 merged. Open items, with defaults: the confirmation of a conclusion text needs a checklist with at least one item set (default: warned, not refused, until Bruno decides); no automatic point is created and no list of suggestions is restored (the decision of fix batch e24h stands; Matheus may restore it).
+**Definition of Ready:** Story 34.11 merged; *(2026-12-15)* Story 34.12 merged (the review state). Open items, with defaults: the confirmation of a conclusion text needs a checklist with at least one item set (default: warned, not refused, until Bruno decides); no automatic point is created and no list of suggestions is restored (the decision of fix batch e24h stands; Matheus may restore it).
 
 **Acceptance Criteria:**
 
@@ -2008,17 +2061,61 @@ So that "1,3 Ω" never sits next to a criterion at 75 °C.
 
 **Given** a winding reading judged at 75 °C
 **When** the conclusion cites it
-**Then** it cites the corrected value beside the criterion at 75 °C (the history note already does), and the measured value is named as measured
+**Then** it cites the corrected value beside the ~~criterion~~ *(2026-12-15)* recommendation at 75 °C (the history note already does), and the measured value is named as measured
 
-**Given** a ficha with a reading out of its criterion and no point of attention that names it
+~~**Given** a ficha with a reading out of its criterion and no point of attention that names it
 **When** `preIssue` runs
-**Then** an `info` row lists the fichas and the Export dialog shows it with a link to "Criar ponto de atenção"; no point is created by itself
+**Then** an `info` row lists the fichas and the Export dialog shows it with a link to "Criar ponto de atenção"; no point is created by itself~~
+
+**Given** *(2026-12-15)* a v20 ficha with a reading in the review state of Story 34.12 and no point of attention that names it (on v19 or older: a reading out of its criterion)
+**When** `preIssue` runs
+**Then** an `info` row "Leituras a revisar" lists the fichas and the Export dialog shows it with a link to "Criar ponto de atenção"; no point is created by itself, and nothing of it prints
 
 **Given** a relatório on v1 to v19
 **When** a conclusion is composed
 **Then** its text is byte-identical to today's and no confirmed text becomes stale
 
 **Definition of Done:** kernel tests for both clauses and the row, E2E "34.18-E2E-001" (the checklist gate, the corrected value, the row and its link), the v20 goldens untouched by the row (it is screen only).
+
+### Story 34.19: On seed v20 the document prints the recommendation, never a verdict from a value *(new 2026-12-15)*
+
+**Dev model:** opus · **Effort:** high · print (section 9's criterion label and value, the result columns, the conclusion's measurement clause, the history note's words), seed v20 (the rule flag of Story 34.12); contract bump with the batch
+
+*(2026-12-15, Matheus, decision 7 of the preface. Takes the print half of the rewritten Story 34.12 and answers D7 in place of the cancelled Story 34.17.)*
+
+As the client who reads the document,
+I want the document to say what was measured and what is recommended,
+So that it never states a verdict the engineer did not give.
+
+**Items:** decision 7, D7, D8 (the source where the criterion prints). **Left to the universalization proposal:** the values per company and the citations order (U9).
+
+**Definition of Ready:** Stories 34.11 and 34.12 merged. The printed words are authored and listed for Bruno before the build. Protected layout: only the asked delta changes; photo grouping, order, numbering, sizes and the table structure stay; Story 22.3's fit rules apply. Defaults for the open items (Bruno):
+- the column ACEITÁVEL reads RECOMENDADO, with the same value and its label ("padrão Fasor" or the norm);
+- a result column that prints a verdict from a value (CONDIÇÕES on the ratio, RESULTADO of the per-row result) stays in place and prints "-" on a row judged only by a value; a failed choice rule prints its word as today;
+- the conclusion's measurement clause names the values as recorded and compared with the recommendation, with no "dentro dos critérios de aceitação" and no "fora do critério";
+- the history note names the deviation and the recommendation, with no "dentro" or "fora do critério";
+- "Recomenda-se revisão" never prints (decision 7: screen only);
+- the boxes APROVADO, REPROVADO, SEM and COM RESTRIÇÕES and the parecer print the engineer's choice, as today.
+
+**Acceptance Criteria:**
+
+**Given** a v20 relatório with a reading beyond its recommendation
+**When** the DOCX and the PDF are generated
+**Then** section 9 shows the value under RECOMENDADO with its label, the row's result cell reads "-", and neither file contains "Recomenda-se revisão", "fora do critério" or "dentro dos critérios de aceitação"
+
+**Given** a v20 relatório with POLARIDADE INVERTIDA on a TP
+**When** it is generated
+**Then** the row and the conclusion print the failure as on v19
+
+**Given** a v20 relatório
+**When** it is generated
+**Then** the widths still fit the page, the order of the columns is unchanged, and the stored printed verdicts on the revision follow the printed words
+
+**Given** a relatório on v1 to v19
+**When** it is generated
+**Then** both files are byte-identical to their goldens, and the v19 layout lock stays green
+
+**Definition of Done:** print and print-fit tests, the v20 goldens (each change justified in the PR, nothing else moved), E2E "34.19-E2E-001" (generate both files and read their text for the words above), the wording list attached to the PR for Bruno.
 
 ## Backlog: deferred stories
 
