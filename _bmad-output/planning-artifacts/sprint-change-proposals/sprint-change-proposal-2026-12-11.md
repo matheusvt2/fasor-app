@@ -323,8 +323,8 @@ One message. Each line can be answered by its number. None holds a story; the an
 | B-17 | D8: the origin of 15 % between HH fuses (item and edition), or "critério interno" |
 | B-18 | ~~D7: IP/DAR rows have no verdict; they print "-"~~ *(2026-12-15: moot, Story 34.17 is cancelled; § 7)* |
 | B-19 | N7: also the ANSI classes (15, 25,8, 38) in the seeded list for a new company |
-| B-20 | *(2026-12-15)* The words of the recommendation (Story 34.12): the helper "Recomendado: … Recomenda-se revisão.", the label "padrão Fasor", the reason lines; and of the document (Story 34.19): RECOMENDADO in place of ACEITÁVEL, "-" in a result cell of a value, the measurement clause of the conclusion. Read the lists attached to the two PRs |
-| B-21 | *(2026-12-15)* Story 34.19: keep the CONDIÇÕES and RESULTADO columns with "-", or remove them on v20 (the default keeps them, so the layout does not move) |
+| B-20 | *(2026-12-15)* The words of the recommendation (Story 34.12): the helper "Recomendado: … Recomenda-se revisão.", the label "padrão Fasor", the reason lines; and of the document (Story 34.19): RECOMENDADO in place of ACEITÁVEL, "-" in a result cell of a value, the measurement clause of the conclusion. Read the lists attached to the two PRs | *(2026-12-16: answered, see § 7.1)*
+| B-21 | *(2026-12-15)* Story 34.19: keep the CONDIÇÕES and RESULTADO columns with "-", or remove them on v20 (the default keeps them, so the layout does not move) | *(2026-12-16: answered, see § 7.1)*
 
 ### Investigation, no story
 
@@ -366,6 +366,21 @@ Everything under U1 to U11 and N8: the separate proposal. The No-break's tests s
 **Left to the universalization proposal:** the normative floor, the accepted value per company, the number changes N2 (Table 100.1 on the cables), N5 (1 % and the mean), N6 (the utility's value), N9 (the thermography band).
 
 **Bruno's message.** B-4, B-6, B-8 and B-18 are moot; B-20 and B-21 are new (§ 6). The message of 2026-12-11 was already handed over, so the two new questions go in the next one.
+
+### 7.1 Bruno's answers to B-20 and B-21 (2026-12-16), with Matheus's word
+
+Source (gitignored): `docs/context/epic-34/respostas-bruno-b20-b21-2026-12-16.md`. Matheus accepted each of them on 2026-12-16, including the three that change his decision of 2026-12-15 (the document now states the facts, a justification is required, the result columns are filled).
+
+| Item | Bruno's answer | Goes to |
+| --- | --- | --- |
+| B-20a | "Abaixo da referência: > 400 MΩ (critério interno da {empresa}). Confira a leitura."; "Acima da referência" for a maximum; the source's name comes from the data, never a fixed string; no "revisão" (confused with the document's revision) | Story 34.12 |
+| B-20b | "Leituras fora da referência nas fichas X e Y."; concluding Aprovado with a reading out of its reference requires a justification, printed in OBSERVAÇÕES | Story 34.12 (the existing required observation extended on v20) |
+| B-20c | "Leitura a revisar" looks unfinished in the client's document; the point's title is prefilled "{ensaio} fora da referência em {fase/linha}: {valor} (referência {valor}, {fonte})" | Story 34.12 (prefilled, the point still made by hand) |
+| B-20d | REFERÊNCIA in place of RECOMENDADO | Story 34.19 |
+| B-20e | Agreed, adding "Os valores fora da referência nas fichas X e Y estão tratados nos pontos de atenção." when there are values out | Story 34.19 (for the fichas a point names; a ficha with no point is shown before issuing by Story 34.18) |
+| B-21 | A column always "-" reads as a test not evaluated; fill it, or else remove it | Story 34.19: DENTRO DA REFERÊNCIA or FORA DA REFERÊNCIA (Matheus) |
+
+**Product name.** The default "padrão Fasor" of 2026-12-15 was a fixed string with the company's name, against the AGENTS.md rule on the product name. B-20a removes it: the name is the registered company's, read as data.
 
 ## Checklist record
 
