@@ -1390,7 +1390,8 @@ A higher step sets the lower numbers to 0. The number never carries a `v` (only 
 4. Production data (duplicated clients, clients that are obras, missing CNPJ, instrument spellings, the profile's name and CREA, the relatórios with no fichas or 13300 kV) is fixed by hand, not by a story.
 5. B7: before anything ships, Bruno recovers the three unsaved deadlines with the no-loss recipe (a manual task, not a story).
 6. D4 (section 11 empty with three instruments ticked) is not reproducible from the code. It is an investigation item, not a story.
-7. *(2026-12-15, Matheus, on Bruno's WhatsApp audio of 2026-12-11, `docs/context/epic-34/audio-bruno-2026-12-11.md`.)* The norm values diverge too much from the data the app uses, so on seed v20 **an acceptance value recommends and never judges**. The app accepts the typed value, shows the recommended value with its source and, where the reading is beyond it, "Recomenda-se revisão" **on the screen only, never in the document**. No acceptance number changes in v20 (today's values stay, labelled honestly: "padrão Fasor" where the value is internal). The corrections to 20 °C and 75 °C stay. A choice rule that is not a norm number (POLARIDADE INVERTIDA, DESLIGADOR ÍNTEGRO = NÃO, any choice that fails today) still fails the ficha. The engineer chooses the conclusion and the parecer. It is a recommendation only, with no normative floor for now; the floor and the values per company are the universalization proposal's. Effect: Story 34.12 is rewritten (screen and kernel), the new Story 34.19 carries the print, Story 34.17 is cancelled, Stories 34.13, 34.14, 34.15, 34.16 and 34.18 change a few words. This reverses, for seed v20 only, the rule that a reading out of its criterion sets the conclusion's floor (Stories 22.4 and 24.3 as built, and the parecer count of Story 17.5); seeds v1 to v19 keep it. The proposal, `sprint-change-proposal-2026-12-11.md` § 7, records the amendment.
+7. *(2026-12-15, Matheus, on Bruno's WhatsApp audio of 2026-12-11, `docs/context/epic-34/audio-bruno-2026-12-11.md`.)* The norm values diverge too much from the data the app uses, so on seed v20 **an acceptance value recommends and never judges**. The app accepts the typed value, shows the recommended value with its source and, where the reading is beyond it, ~~"Recomenda-se revisão" **on the screen only, never in the document**~~ *(2026-12-16)* "Abaixo da referência" or "Acima da referência" with its criterion and source and "Confira a leitura" on the screen; the document states the fact ("fora da referência") and never a verdict from a value. No acceptance number changes in v20 ~~(today's values stay, labelled honestly: "padrão Fasor" where the value is internal)~~ *(2026-12-16)* (today's values stay, with their true source: an internal value reads "critério interno da {company}" with the company's registered name, never a fixed string). The corrections to 20 °C and 75 °C stay. A choice rule that is not a norm number (POLARIDADE INVERTIDA, DESLIGADOR ÍNTEGRO = NÃO, any choice that fails today) still fails the ficha. The engineer chooses the conclusion and the parecer. It is a recommendation only, with no normative floor for now; the floor and the values per company are the universalization proposal's. Effect: Story 34.12 is rewritten (screen and kernel), the new Story 34.19 carries the print, Story 34.17 is cancelled, Stories 34.13, 34.14, 34.15, 34.16 and 34.18 change a few words. This reverses, for seed v20 only, the rule that a reading out of its criterion sets the conclusion's floor (Stories 22.4 and 24.3 as built, and the parecer count of Story 17.5); seeds v1 to v19 keep it. The proposal, `sprint-change-proposal-2026-12-11.md` § 7, records the amendment.
+   *(2026-12-16, Bruno's answers B-20 and B-21, Matheus's word; `docs/context/epic-34/respostas-bruno-b20-b21-2026-12-16.md`.)* The word is "referência", never "recomendação" or "revisão" (it is confused with the document's revision). The source's name comes from the data: the company's registered name for an internal criterion, the norm's name from the criterion's source. Concluding a ficha as Aprovado with a reading out of its reference requires a justification, printed in the ficha's OBSERVAÇÕES, so the decision is on record as the engineer's. The document states the facts: the column REFERÊNCIA, DENTRO DA REFERÊNCIA or FORA DA REFERÊNCIA in the result columns, a sentence in the conclusion naming the fichas whose values out of reference are handled in the points of attention, and the prefilled title of a point made from such a reading. It still never prints a verdict word from a value.
 
 **Standing rules for every story of this epic** (they bind the Definition of Ready and of Done below):
 - *The layout is protected.* Print changes only the asked delta. Photo grouping, order, numbering, sizes and the table structure stay. Any golden diff beyond the delta is justified in the PR or reverted. Seeds v1 to v19 print unchanged (their goldens and the v19 layout lock stay green).
@@ -1793,7 +1794,7 @@ So that a value that differs from a recommendation never fails a ficha by itself
 
 **Items:** decision 7 of the preface; N1 (the label and the 50 % rule shown), N3 (the page sentence), N5 and N6 (the source texts only), E15, D8. **Left to the universalization proposal:** the normative floor, the values per company (U1), editions (U10), the concessionária registry (U8), and the number changes of N2, N5, N6 and N9. **Not here:** the document (Story 34.19).
 
-**Definition of Ready:** Story 34.11 merged. The words are authored and listed for Bruno before the build: the helper (default "Recomendado: {criterion} ({source}). Recomenda-se revisão."), the label of an internal value (default "padrão Fasor"), the reason line of the conclusion and of the parecer, the start reason of a point ("leitura a revisar"), each source text. Defaults for the open items:
+**Definition of Ready:** Story 34.11 merged. The words are authored and listed for Bruno before the build: ~~the helper (default "Recomendado: {criterion} ({source}). Recomenda-se revisão."), the label of an internal value (default "padrão Fasor"), the reason line of the conclusion and of the parecer, the start reason of a point ("leitura a revisar"), each source text.~~ *(2026-12-16)* the helper ("Abaixo da referência: {criterion} ({source}). Confira a leitura.", "Acima da referência" for a maximum, Bruno B-20a), the label of an internal value ("critério interno da {company}", the company's registered name read from its record, never a fixed string), the reason line of the conclusion and of the parecer ("Leituras fora da referência nas fichas X e Y.", B-20b), the prefilled title of a point made from such a reading ("{ensaio} fora da referência em {fase/linha}: {valor} (referência {valor}, {fonte})", B-20c), each source text. They are Bruno's and approved; a new word still goes to him. Defaults for the open items:
 - *What recommends.* Every rule over a number: an absolute value, a NETA table row, the NBR 5410 bands, the class deviation of the ratio, the deviation between poles or phases, the history drop or rise, IP and DAR, a `max_field` limit, the CTA times and resistances. On v20 each gives the review state where today it gives out or restricted.
 - *What still judges.* Every choice rule (`choice_pass`, a column's `fails_on`, a `prerequisite`): POLARIDADE INVERTIDA, DESLIGADOR ÍNTEGRO = NÃO, the CTA class. Their floors and words stay as on v19.
 - *The value compared* is the corrected one where a correction applies (20 °C, 75 °C), as today; the reading above the instrument's limit (Story 34.4) is not a criterion and is unchanged.
@@ -1803,7 +1804,15 @@ So that a value that differs from a recommendation never fails a ficha by itself
 
 **Given** a v20 ficha with an insulation reading of 300 MΩ against the seeded "> 400 MΩ"
 **When** the field shows
-**Then** it is in the review state (the warning look of the frame from Story 34.1, never the out-of-limit look), its helper reads "Recomendado: > 400 MΩ (padrão Fasor). Recomenda-se revisão.", the step does not count it as out of limit, and the conclusion offers Aprovado and Sem restrições
+**Then** it is in the review state (the warning look of the frame from Story 34.1, never the out-of-limit look), ~~its helper reads "Recomendado: > 400 MΩ (padrão Fasor). Recomenda-se revisão.", the step does not count it as out of limit, and the conclusion offers Aprovado and Sem restrições~~ *(2026-12-16)* its helper reads "Abaixo da referência: > 400 MΩ (critério interno da {company}). Confira a leitura.", the step does not count it as out of limit, and the conclusion offers Aprovado and Sem restrições
+
+**Given** *(2026-12-16, B-20b)* a v20 ficha with a reading out of its reference
+**When** the technician concludes it as Aprovado
+**Then** a justification is required, as an observation is today for Reprovado and Com restrições (`observationRequiredFor`, extended behind the v20 flag); the ficha cannot be concluded without it; it prints in the ficha's OBSERVAÇÕES as observations do; Reprovado and Com restrições keep their own rule
+
+**Given** a contact-resistance reading of 300 µΩ against the seeded "< 250 µΩ" on v20
+**When** the field shows
+**Then** its helper reads "Acima da referência: < 250 µΩ (critério interno da {company}). Confira a leitura."
 
 **Given** a v20 ficha whose readings differ from a relative rule (50 % between poles, a history drop or rise, the winding deviation, IP below 2,0)
 **When** it is evaluated
@@ -1815,21 +1824,21 @@ So that a value that differs from a recommendation never fails a ficha by itself
 
 **Given** a v20 relatório whose fichas have readings in review and no failed choice
 **When** the parecer is chosen
-**Then** apto, apto com restrições and não apto are all offered, and the reason line names the fichas with readings to review
+**Then** apto, apto com restrições and não apto are all offered, ~~and the reason line names the fichas with readings to review~~ *(2026-12-16)* and the reason line reads "Leituras fora da referência nas fichas X e Y."
 
 **Given** the criteria of a v20 relatório
 **When** the ficha, "Critérios usados" or the Critérios page show them
-**Then** the numbers are those of v19; 250 µΩ, 400 MΩ, the 50 % and the 15 % read "padrão Fasor" (or the origin Bruno gives for the 15 %); the 50 % between poles shows beside the absolute value; "aceitável na ficha" is gone; the winding between phases cites IEEE C57.152; the ground grid reads "NETA MTS 7.13; IEEE 142" with no NBR 15751, and with the method ALICATE TERRÔMETRO a notice shows; the ratio cites NBR 5356 and IEEE C57.12.00 with their editions; and the page's sentence on the TP ratio says the plate class applies
+**Then** the numbers are those of v19; 250 µΩ, 400 MΩ, the 50 % and the 15 % ~~read "padrão Fasor" (or the origin Bruno gives for the 15 %)~~ *(2026-12-16)* read "critério interno da {company}" with the registered name (or the origin Bruno gives for the 15 %); the 50 % between poles shows beside the absolute value; "aceitável na ficha" is gone; the winding between phases cites IEEE C57.152; the ground grid reads "NETA MTS 7.13; IEEE 142" with no NBR 15751, and with the method ALICATE TERRÔMETRO a notice shows; the ratio cites NBR 5356 and IEEE C57.12.00 with their editions; and the page's sentence on the TP ratio says the plate class applies
 
 **Given** a v20 ficha with a reading in review
 **When** a point of attention is created by hand from it, the AI audit runs or the voice context is built
-**Then** the point's start reason is "leitura a revisar", the audit's `stored_result_looser` reads only the floors of choice rules, and the voice context says "Leituras a revisar"
+~~**Then** the point's start reason is "leitura a revisar", the audit's `stored_result_looser` reads only the floors of choice rules, and the voice context says "Leituras a revisar"~~ *(2026-12-16)* **Then** the point's title is prefilled as "{ensaio} fora da referência em {fase/linha}: {valor} (referência {valor}, {fonte})" and stays editable, no point is created by itself, the audit's `stored_result_looser` reads only the floors of choice rules, and the voice context says "Leituras fora da referência"
 
 **Given** a relatório on v1 to v19
 **When** it is evaluated, concluded and its parecer composed
 **Then** every verdict, floor and text is byte-identical to today
 
-**Definition of Done:** kernel tests per rule kind on v19 and v20 (a table of readings per criterion), a test that no v20 rule over a number sets a floor and every choice rule still does, E2E "34.12-E2E-001" to "-004" (the 300 MΩ reading with its helper and Aprovado offered; a relative rule; POLARIDADE INVERTIDA still Reprovado; the parecer and the Critérios page) at 768 and 390 px, the touched durability specs on the matrix projects (the field state is a live query on the ficha), the wording list attached to the PR for Bruno.
+**Definition of Done:** kernel tests per rule kind on v19 and v20 (a table of readings per criterion), a test that no v20 rule over a number sets a floor and every choice rule still does, ~~E2E "34.12-E2E-001" to "-004" (the 300 MΩ reading with its helper and Aprovado offered; a relative rule; POLARIDADE INVERTIDA still Reprovado; the parecer and the Critérios page)~~ *(2026-12-16)* E2E "34.12-E2E-001" to "-005" (the 300 MΩ reading with its helper and Aprovado offered; Aprovado refused without the justification, then concluded with it; a relative rule and the "Acima" helper of a contact reading; POLARIDADE INVERTIDA still Reprovado; the parecer, a point made from the reading with its title, and the Critérios page) at 768 and 390 px, the touched durability specs on the matrix projects (the field state is a live query on the ficha), the wording list attached to the PR for Bruno.
 
 *The text of 2026-12-11, superseded on 2026-12-15:*
 
@@ -2069,7 +2078,7 @@ So that "1,3 Ω" never sits next to a ~~criterion~~ *(2026-12-15)* recommendatio
 
 **Given** *(2026-12-15)* a v20 ficha with a reading in the review state of Story 34.12 and no point of attention that names it (on v19 or older: a reading out of its criterion)
 **When** `preIssue` runs
-**Then** an `info` row "Leituras a revisar" lists the fichas and the Export dialog shows it with a link to "Criar ponto de atenção"; no point is created by itself, and nothing of it prints
+~~**Then** an `info` row "Leituras a revisar" lists the fichas~~ *(2026-12-16)* **Then** an `info` row "Leituras fora da referência" lists the fichas and the Export dialog shows it with a link to "Criar ponto de atenção"; ~~no point is created by itself, and nothing of it prints~~ *(2026-12-16)* no point is created by itself; the row is screen only (the document's sentence is Story 34.19)
 
 **Given** a relatório on v1 to v19
 **When** a conclusion is composed
@@ -2090,18 +2099,22 @@ So that it never states a verdict the engineer did not give.
 **Items:** decision 7, D7, D8 (the source where the criterion prints). **Left to the universalization proposal:** the values per company and the citations order (U9).
 
 **Definition of Ready:** Stories 34.11 and 34.12 merged. The printed words are authored and listed for Bruno before the build. Protected layout: only the asked delta changes; photo grouping, order, numbering, sizes and the table structure stay; Story 22.3's fit rules apply. Defaults for the open items (Bruno):
-- the column ACEITÁVEL reads RECOMENDADO, with the same value and its label ("padrão Fasor" or the norm);
-- a result column that prints a verdict from a value (CONDIÇÕES on the ratio, RESULTADO of the per-row result) stays in place and prints "-" on a row judged only by a value; a failed choice rule prints its word as today;
-- the conclusion's measurement clause names the values as recorded and compared with the recommendation, with no "dentro dos critérios de aceitação" and no "fora do critério";
-- the history note names the deviation and the recommendation, with no "dentro" or "fora do critério";
-- "Recomenda-se revisão" never prints (decision 7: screen only);
+~~- the column ACEITÁVEL reads RECOMENDADO, with the same value and its label ("padrão Fasor" or the norm);~~ *(2026-12-16)* - the column ACEITÁVEL reads REFERÊNCIA (B-20d), with the same value and its source ("critério interno da {company}" or the norm);
+- a result column that prints a verdict from a value (CONDIÇÕES on the ratio, RESULTADO of the per-row result) ~~stays in place and prints "-" on a row judged only by a value; a failed choice rule prints its word as today;~~ *(2026-12-16)* stays in place and prints DENTRO DA REFERÊNCIA or FORA DA REFERÊNCIA on a row compared only with a value (B-21: a "-" reads as a test not evaluated); a failed choice rule prints its word as today;
+~~- the conclusion's measurement clause names the values as recorded and compared with the recommendation, with no "dentro dos critérios de aceitação" and no "fora do critério";~~ *(2026-12-16)* - the conclusion's measurement clause reads "Os valores medidos foram registrados e comparados com os valores de referência de cada ensaio." (B-20e), with no "dentro dos critérios de aceitação" and no "fora do critério"; when a ficha has a value out of its reference it adds "Os valores fora da referência nas fichas X e Y estão tratados nos pontos de atenção." for the fichas a point names (open item: a ficha with such a value and no point is shown before issuing by Story 34.18 and is left out of the sentence);
+~~- the history note names the deviation and the recommendation, with no "dentro" or "fora do critério";~~ *(2026-12-16)* - the history note names the deviation and the reference, with "dentro da referência" or "fora da referência" and never "do critério";
+~~- "Recomenda-se revisão" never prints (decision 7: screen only);~~ *(2026-12-16)* - the screen's "Confira a leitura" never prints; the justification of an Aprovado (Story 34.12) prints in OBSERVAÇÕES as observations do;
 - the boxes APROVADO, REPROVADO, SEM and COM RESTRIÇÕES and the parecer print the engineer's choice, as today.
 
 **Acceptance Criteria:**
 
 **Given** a v20 relatório with a reading beyond its recommendation
 **When** the DOCX and the PDF are generated
-**Then** section 9 shows the value under RECOMENDADO with its label, the row's result cell reads "-", and neither file contains "Recomenda-se revisão", "fora do critério" or "dentro dos critérios de aceitação"
+~~**Then** section 9 shows the value under RECOMENDADO with its label, the row's result cell reads "-", and neither file contains "Recomenda-se revisão", "fora do critério" or "dentro dos critérios de aceitação"~~ *(2026-12-16)* **Then** section 9 shows the value under REFERÊNCIA with its source, the row's result cell reads FORA DA REFERÊNCIA, the conclusion carries the sentence on the values out of reference for the fichas a point names, and neither file contains "Confira a leitura", "fora do critério" or "dentro dos critérios de aceitação"
+
+**Given** *(2026-12-16)* a v20 ficha concluded as Aprovado with a reading out of its reference and its justification
+**When** it is generated
+**Then** the justification prints in the ficha's OBSERVAÇÕES and the result cell reads FORA DA REFERÊNCIA
 
 **Given** a v20 relatório with POLARIDADE INVERTIDA on a TP
 **When** it is generated

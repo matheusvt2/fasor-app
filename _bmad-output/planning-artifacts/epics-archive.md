@@ -4020,7 +4020,7 @@ So that a ponto de atenção or a reader can point at "Imagem 12" and find it un
 
 ### Story 17.5: A failed ratio feeds the conclusion suggestion, the pre-issue rows and the parecer count
 
-*(2026-12-15, Matheus, Epic 34 decision 7 (`epics.md` § Epic 34): on seed v20 a value out of its criterion no longer sets a floor; it shows as a recommendation to review, on the screen only (Story 34.12, planned). Choice rules keep their floor. Seeds v1 to v19 keep this story's rules. Not struck through yet: the change is planned, and Story 34.12's build PR records it.)*
+*(2026-12-15, Matheus, Epic 34 decision 7 (`epics.md` § Epic 34): on seed v20 a value out of its criterion no longer sets a floor; it shows as a recommendation to review, on the screen only (Story 34.12, planned). *(2026-12-16: as a reading out of its reference; the document states the fact, never a verdict; an Aprovado with such a reading needs a justification.)* Choice rules keep their floor. Seeds v1 to v19 keep this story's rules. Not struck through yet: the change is planned, and Story 34.12's build PR records it.)*
 
 **Dev model:** opus · **Effort:** medium · kernel: `relatorio/conclusion.ts`, `reading-evaluation.ts`, `pre-issue.ts`, `parecer.ts`; closes E15-A2 and the UX-pass F42 deferred row
 
@@ -5337,7 +5337,7 @@ So that the relatório reads like a finished document.
 
 ### Story 22.4: The ficha's conclusion follows Bruno's rules (contract 31)
 
-*(2026-12-15, Matheus, Epic 34 decision 7 (`epics.md` § Epic 34): on seed v20 a value out of its criterion no longer sets a floor; it shows as a recommendation to review, on the screen only (Story 34.12, planned). Choice rules keep their floor. Seeds v1 to v19 keep this story's rules. Not struck through yet: the change is planned, and Story 34.12's build PR records it.)*
+*(2026-12-15, Matheus, Epic 34 decision 7 (`epics.md` § Epic 34): on seed v20 a value out of its criterion no longer sets a floor; it shows as a recommendation to review, on the screen only (Story 34.12, planned). *(2026-12-16: as a reading out of its reference; the document states the fact, never a verdict; an Aprovado with such a reading needs a justification.)* Choice rules keep their floor. Seeds v1 to v19 keep this story's rules. Not struck through yet: the change is planned, and Story 34.12's build PR records it.)*
 
 *(2026-11-10, coordinator: one rule of this story is overridden. Text in OBSERVAÇÕES, or in the observation of a row that is not NC, no longer gives Com restrições: an observation never forces a restriction, on every seed (Bruno through Matheus, 2026-11-10; fix batch e24h, item H9, `spec-e24h-points-on-click.md`). The floor's other sources stay. Row in `source-deltas.md`.)*
 
@@ -7150,7 +7150,7 @@ So that the new rules reach only the relatórios created after them.
 
 ### Story 24.3: Out of criterion gives Reprovado only; a restriction is the technician's choice; an observation gives none
 
-*(2026-12-15, Matheus, Epic 34 decision 7 (`epics.md` § Epic 34): on seed v20 a value out of its criterion no longer sets a floor; it shows as a recommendation to review, on the screen only (Story 34.12, planned). Choice rules keep their floor. Seeds v1 to v19 keep this story's rules. Not struck through yet: the change is planned, and Story 34.12's build PR records it.)*
+*(2026-12-15, Matheus, Epic 34 decision 7 (`epics.md` § Epic 34): on seed v20 a value out of its criterion no longer sets a floor; it shows as a recommendation to review, on the screen only (Story 34.12, planned). *(2026-12-16: as a reading out of its reference; the document states the fact, never a verdict; an Aprovado with such a reading needs a justification.)* Choice rules keep their floor. Seeds v1 to v19 keep this story's rules. Not struck through yet: the change is planned, and Story 34.12's build PR records it.)*
 
 *(2026-11-10, later, coordinator: the observation half of this story is already built, for every seed and not only v14. Bruno reported the same day, through Matheus, that he could not write an observation on a ficha Aprovado · Sem restrições, and Matheus decided it is fixed at once for every relatório: an observation never forces a restriction, on every seed (Bruno through Matheus, 2026-11-10; fix batch e24h, item H9, `spec-e24h-points-on-click.md`). What stays in this story: the reading out of its criterion gives Reprovado only, on v14; the restriction boxes of a Reprovado ficha; the technician's choice; the arrester's prerequisite; the "Marcar Com restrições" action. The acceptance criterion on a v14 ficha with observations stays as a check that the rule holds on v14 too. Where a sentence below says an observation gives Com restrições on v13 or older, it no longer does.)*
 
